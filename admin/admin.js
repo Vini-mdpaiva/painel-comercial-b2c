@@ -42,7 +42,7 @@ async function api(caminho, opts = {}) {
 }
 
 let eu = null, contas = [], geradoEm = null;
-const estado = { resp: '', vend: '', motivo: '', mes: '', aberta: '' };
+const estado = { resp: '', vend: '', motivo: '', mes: '', bd: '', aberta: '' };
 
 function mostrarLogin(texto) {
   $('#tela-app').hidden = true; $('#tela-login').hidden = false;
@@ -74,7 +74,7 @@ async function carregarPendencias() {
   try { const j = await api('pendencias'); contas = j.contas.sort((a, b) => (a.data_adesao < b.data_adesao ? 1 : -1)); geradoEm = j.gerado_em; desenharPendencias(); }
   catch (e) { $('#pend-sub').textContent = e.message; }
 }
-const filtradas = () => contas.filter((r) => (!estado.resp || r.responsavel === estado.resp) && (!estado.vend || r.vendedor === estado.vend) && (!estado.motivo || r.motivo === estado.motivo) && (!estado.mes || r.mes === estado.mes));
+const filtradas = () => contas.filter((r) => (!estado.resp || r.responsavel === estado.resp) && (!estado.vend || r.vendedor === estado.vend) && (!estado.motivo || r.motivo === estado.motivo) && (!estado.mes || r.mes === estado.mes) && (!estado.bd || (r.situacao_bd || '') === estado.bd));
 function desenharPendencias() {
   const dt = geradoEm ? new Date(geradoEm) : null;
   $('#pend-sub').textContent = `Contas com alguma vida fora do BD desde o início da janela do relatório · dados de ${dt ? dt.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—'}`;
@@ -85,8 +85,8 @@ function desenharPendencias() {
   );
   const uniq = (f) => [...new Set(contas.map((r) => r[f]))].filter(Boolean).sort();
   const sel = (key, rot, vals, fmt = (x) => x) => { const s = el('select', { 'aria-label': rot }); s.append(el('option', { value: '', textContent: rot + ': todos' })); vals.forEach((x) => s.append(el('option', { value: x, textContent: fmt(x), selected: estado[key] === x }))); s.onchange = () => { estado[key] = s.value; estado.aberta = ''; desenharLista(); }; return s; };
-  const limpar = el('button', { className: 'btn', textContent: 'Limpar filtros', onclick: () => { Object.assign(estado, { resp: '', vend: '', motivo: '', mes: '', aberta: '' }); desenharPendencias(); } });
-  $('#filtros').replaceChildren(sel('resp', 'Responsável', ['Vendedor', 'Operações']), sel('vend', 'Vendedor', uniq('vendedor')), sel('motivo', 'Motivo', uniq('motivo')), sel('mes', 'Mês', uniq('mes'), mesNome), limpar);
+  const limpar = el('button', { className: 'btn', textContent: 'Limpar filtros', onclick: () => { Object.assign(estado, { resp: '', vend: '', motivo: '', mes: '', bd: '', aberta: '' }); desenharPendencias(); } });
+  $('#filtros').replaceChildren(sel('resp', 'Responsável', ['Vendedor', 'Operações']), sel('vend', 'Vendedor', uniq('vendedor')), sel('motivo', 'Motivo', uniq('motivo')), sel('mes', 'Mês', uniq('mes'), mesNome), sel('bd', 'Situação no BD', uniq('situacao_bd').filter(Boolean)), limpar);
   desenharLista();
 }
 function desenharLista() {
@@ -98,12 +98,13 @@ function desenharLista() {
     const id = r.cpf + r.data_adesao + r.nome;
     const tr = el('tr', { className: 'click' });
     const tag = el('span', { className: 'tag ' + (r.responsavel === 'Vendedor' ? 'v' : 'o'), textContent: r.responsavel });
-    tr.append(el('td', { textContent: fmtData(r.data_adesao) }), el('td', { textContent: r.nome }), el('td', { textContent: r.vendedor }), el('td', {}, tag), el('td', { textContent: r.motivo }), el('td', { className: 'n', textContent: fmtInt(r.vidas_pendentes) }), el('td', { textContent: r.celular }));
+    const bdTag = r.situacao_bd ? el('span', { className: 'tag ' + (/^Ativa/.test(r.situacao_bd) ? 'a' : 'o'), textContent: r.situacao_bd, style: 'margin-left:6px' }) : null;
+    tr.append(el('td', { textContent: fmtData(r.data_adesao) }), el('td', { textContent: r.nome }), el('td', { textContent: r.vendedor }), el('td', {}, ...[tag, bdTag].filter(Boolean)), el('td', { textContent: r.motivo }), el('td', { className: 'n', textContent: fmtInt(r.vidas_pendentes) }), el('td', { textContent: r.celular }));
     tr.onclick = () => { estado.aberta = estado.aberta === id ? '' : id; desenharLista(); };
     tb.append(tr);
     if (estado.aberta === id) {
       const dl = el('dl');
-      [['CPF', r.cpf], ['Celular', r.celular], ['E-mail', r.email], ['Plano', r.plano], ['Forma de pagamento', r.forma_pagamento], ['Status do pagamento', r.status_pagamento], ['Status da assinatura', r.status_assinatura], ['Contas na venda', r.tipo], ['Enviado ao BD', r.enviado_bd]].forEach(([k, v]) => dl.append(el('dt', { textContent: k }), el('dd', { textContent: v || '—' })));
+      [['CPF', r.cpf], ['Celular', r.celular], ['E-mail', r.email], ['Plano', r.plano], ['Forma de pagamento', r.forma_pagamento], ['Status do pagamento', r.status_pagamento], ['Status da assinatura', r.status_assinatura], ['Contas na venda', r.tipo], ['Enviado ao BD', r.enviado_bd], ['Situação no BD Connect', r.situacao_bd]].forEach(([k, v]) => dl.append(el('dt', { textContent: k }), el('dd', { textContent: v || '—' })));
       if (/^https?:\/\//.test(r.link_pagamento || '')) dl.append(el('dt', { textContent: 'Link de pagamento' }), el('dd', {}, el('a', { href: r.link_pagamento, target: '_blank', rel: 'noopener noreferrer', textContent: 'abrir' })));
       tb.append(el('tr', { className: 'det' }, el('td', { colSpan: 7 }, dl)));
     }
@@ -112,7 +113,7 @@ function desenharLista() {
   $('#pend-lista').replaceChildren(el('p', { className: 'note', textContent: `${fmtInt(rows.length)} contas · ${fmtInt(soma(rows, (r) => r.vidas_pendentes))} vidas` + (rows.length ? '' : ' · nenhuma conta com esses filtros') }), t);
 }
 
-const COLS = [['Data de adesão', (r) => fmtData(r.data_adesao) + '/' + r.data_adesao.slice(0, 4)], ['Responsável', 'responsavel'], ['Motivo', 'motivo'], ['Cliente', 'nome'], ['CPF', 'cpf'], ['Celular', 'celular'], ['E-mail', 'email'], ['Plano', 'plano'], ['Forma de pagamento', 'forma_pagamento'], ['Status do pagamento', 'status_pagamento'], ['Status da assinatura', 'status_assinatura'], ['Vidas pendentes', (r) => r.vidas_pendentes], ['Enviado ao BD', 'enviado_bd'], ['Link de pagamento', 'link_pagamento']];
+const COLS = [['Data de adesão', (r) => fmtData(r.data_adesao) + '/' + r.data_adesao.slice(0, 4)], ['Responsável', 'responsavel'], ['Motivo', 'motivo'], ['Cliente', 'nome'], ['CPF', 'cpf'], ['Celular', 'celular'], ['E-mail', 'email'], ['Plano', 'plano'], ['Forma de pagamento', 'forma_pagamento'], ['Status do pagamento', 'status_pagamento'], ['Status da assinatura', 'status_assinatura'], ['Vidas pendentes', (r) => r.vidas_pendentes], ['Enviado ao BD', 'enviado_bd'], ['Situação no BD Connect', (r) => r.situacao_bd || ''], ['Link de pagamento', 'link_pagamento']];
 const toRows = (list, withVend) => [[...(withVend ? ['Vendedor'] : []), ...COLS.map((c) => c[0])], ...list.map((r) => [...(withVend ? [r.vendedor] : []), ...COLS.map(([, f]) => (typeof f === 'function' ? f(r) : r[f] ?? ''))])];
 const ordemVend = (a, b) => (a === 'Outros') - (b === 'Outros') || a.localeCompare(b);
 function aviso(texto, tipo = 'ok') { msg('#pend-copy', texto, tipo); if (tipo === 'ok') setTimeout(() => msg('#pend-copy', ''), 6000); }
@@ -135,7 +136,7 @@ function textoTeams() {
   const vends = [...new Set(v.map((r) => r.vendedor))].sort(ordemVend);
   if (vends.length) L.push('**Para o time de vendas** (cartão/PIX sem pagamento ou folha sem assinatura):');
   vends.forEach((vd) => { const x = v.filter((r) => r.vendedor === vd); L.push(`• **${vd}**: ${x.length} ${x.length === 1 ? 'conta' : 'contas'}`); x.forEach((r) => L.push(`   – ${r.nome} (${fmtData(r.data_adesao)}): ${r.motivo}`)); });
-  if (o.length) { L.push('', `**Para Operações** (pagas ou assinadas e não integradas no BD): ${o.length} contas`); const m = {}; o.forEach((r) => { m[r.motivo] = (m[r.motivo] || 0) + 1; }); Object.entries(m).forEach(([k, n]) => L.push(`• ${k}: ${n}`)); }
+  if (o.length) { L.push('', `**Para Operações** (pagas ou assinadas e não integradas no BD): ${o.length} contas`); const m = {}; o.forEach((r) => { m[r.motivo] = (m[r.motivo] || 0) + 1; }); Object.entries(m).forEach(([k, n]) => L.push(`• ${k}: ${n}`)); const at = o.filter((r) => /^Ativa/.test(r.situacao_bd || '')).length; if (at) L.push(`• Dessas, ${at} já estão ativas no BD Connect: falta só atualizar o Exacttus`); }
   L.push('', 'Detalhes e contatos na planilha em anexo.');
   return L.join('\n');
 }
