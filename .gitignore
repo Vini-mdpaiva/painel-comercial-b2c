@@ -5,3 +5,7 @@ node_modules/
 # Dados pessoais de clientes: ficam só no painel privado do Claude
 data/prev_pend_contas.csv
 *pend_contas*
+# Lista de clientes sem criptografia nunca entra no repositório
+*.csv.tmp
+pcc.txt
+secure/*.csv

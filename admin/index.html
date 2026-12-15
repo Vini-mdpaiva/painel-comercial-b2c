@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Área do administrador · Painel comercial B2C</title>
+<style>
+:root { --bg: #f3f6f9; --card: #fff; --fg: #10233a; --muted: #5b6b7d; --line: #d8e0e8; --brand: #1f4e89; --brand2: #2b7bd6; --ok: #1d7a3e; --bad: #b42318; --warn: #a15c07; --panel: #eef2f6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 14px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+h1 { margin: 4px 0 0; font-size: 26px; font-weight: 700; }
+h2 { margin: 0; font-size: 18px; font-weight: 700; }
+.who { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); align-self: flex-start; flex-wrap: wrap; }
+.tab { border: 0; background: transparent; padding: 8px 16px; border-radius: 8px; font: inherit; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { background: #fff; color: var(--fg); font-weight: 700; box-shadow: 0 0 0 1px var(--line); }
+.btn { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--fg); cursor: pointer; font-weight: 700; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--brand); color: #fff; border-color: transparent; }
+.btn.danger { color: var(--bad); }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--fg); }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.kpi b { font-size: 28px; display: block; margin-top: 4px; }
+.kpi small { color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.msg { font-size: 13px; padding: 8px 12px; border-radius: 8px; }
+.msg.erro { background: #fdecea; color: var(--bad); }
+.msg.ok { background: #e7f5ec; color: var(--ok); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+td.n, th.n { text-align: right; }
+.tw { overflow-x: auto; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel); }
+tr.det td { white-space: normal; background: var(--panel); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; margin: 4px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 700; word-break: break-word; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.tag.v { background: #fbeedd; color: var(--warn); } .tag.o { background: #e3eefb; color: var(--brand2); } .tag.a { background: #e7f5ec; color: var(--ok); }
+textarea { width: 100%; min-height: 180px; font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.login { max-width: 380px; margin: 80px auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="tela-login" class="card login" hidden>
+    <div><div class="eyebrow">Painel comercial B2C</div><h1>Área do administrador</h1></div>
+    <form id="f-login" class="row" style="flex-direction:column;align-items:stretch">
+      <label>Usuário<input name="usuario" autocomplete="username" required></label>
+      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Entrar</button>
+      <div id="login-msg"></div>
+    </form>
+    <p class="note">Acesso restrito. Contém dados pessoais de clientes: não compartilhe a sua senha.</p>
+  </section>
+
+  <section id="tela-app" hidden>
+    <header>
+      <div><div class="eyebrow">Painel comercial B2C · Prevident e Simplus</div><h1>Área do administrador</h1></div>
+      <div class="who"><span id="quem"></span><a class="btn" href="/">Painel</a><button class="btn" id="sair">Sair</button></div>
+    </header>
+    <div id="aviso-senha" class="msg erro" hidden>Este é o seu primeiro acesso ou sua senha foi redefinida: troque a senha na aba "Minha senha".</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="pend" aria-selected="true">Contas pendentes</button>
+      <button class="tab" data-tab="qual" aria-selected="false">Qualidade dos dados</button>
+      <button class="tab" data-tab="users" aria-selected="false" id="tab-users" hidden>Usuários</button>
+      <button class="tab" data-tab="senha" aria-selected="false">Minha senha</button>
+    </nav>
+
+    <div id="sec-pend" class="sec" style="display:flex;flex-direction:column;gap:16px">
+      <div class="grid" id="pend-kpis"></div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div><h2>Contas pendentes · Prevident</h2><div class="note" id="pend-sub">Carregando…</div></div>
+          <div class="row"><button class="btn primary" id="b-xlsx">Baixar planilha por vendedor</button><button class="btn" id="b-teams">Copiar resumo para o Teams</button></div>
+        </div>
+        <div class="row" id="filtros"></div>
+        <div id="pend-copy"></div>
+        <div class="tw" id="pend-lista"></div>
+        <p class="note">Regra: venda no cartão ou PIX precisa estar PAGA; em desconto em folha, ASSINADA. Até aí é do vendedor e não conta como efetivada. Paga ou assinada e fora do BD é de Operações e já conta como efetivada para vendas. Os botões exportam o que estiver filtrado.</p>
+      </div>
+    </div>
+
+    <div id="sec-qual" class="sec" hidden style="flex-direction:column;gap:16px">
+      <div class="grid" id="qual-kpis"></div>
+      <div class="card"><h2>Lacunas que limitam o painel hoje</h2><ul id="qual-lacunas"></ul></div>
+    </div>
+
+    <div id="sec-users" class="sec" hidden style="flex-direction:column;gap:16px">
+      <div class="card">
+        <h2>Novo usuário</h2>
+        <form id="f-novo" class="row">
+          <label>Nome<input name="nome" required maxlength="80"></label>
+          <label>Usuário<input name="usuario" required pattern="[a-z0-9._\-]{3,32}" title="3 a 32 letras minúsculas, números, ponto, hífen ou sublinhado"></label>
+          <label>Senha inicial (mín. 10)<input name="senha" required minlength="10"></label>
+          <button class="btn" type="button" id="gerar">Gerar senha</button>
+          <button class="btn primary" type="submit">Criar usuário</button>
+        </form>
+        <div id="novo-msg"></div>
+        <p class="note">O usuário novo entra com a senha inicial e é convidado a trocá-la. Envie a senha por um canal diferente do usuário (ex.: usuário por e-mail, senha por mensagem).</p>
+      </div>
+      <div class="card"><h2>Usuários com acesso</h2><div id="users-msg"></div><div class="tw" id="users-lista"></div></div>
+    </div>
+
+    <div id="sec-senha" class="sec" hidden>
+      <div class="card" style="max-width:460px">
+        <h2>Trocar minha senha</h2>
+        <form id="f-senha" class="row" style="flex-direction:column;align-items:stretch">
+          <label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
+          <label>Nova senha (mín. 10)<input name="nova" type="password" autocomplete="new-password" required minlength="10"></label>
+          <label>Repita a nova senha<input name="nova2" type="password" autocomplete="new-password" required minlength="10"></label>
+          <button class="btn primary" type="submit">Salvar nova senha</button>
+          <div id="senha-msg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
