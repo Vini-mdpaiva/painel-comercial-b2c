@@ -121,7 +121,7 @@
         <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas efetivadas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta_efetivo" data-row="0" data-fmt="pct"></span> da meta</span></div>
         <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_mom_efetivadas" data-ref="ref_mes"></span>
         <div class="gc-split" id="prev-split">
-          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></b><small><span data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span> já no BD · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pend_operacoes" data-row="0" data-fmt="int"></span> com Operações</small></div>
+          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></b><small><span data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span> integradas no Exacttus · <span data-draw="num" data-source="c_ops_bd" data-field="ativas" data-row="0" data-fmt="int"></span> já ativas no BD sem baixa no Exacttus · <span data-draw="num" data-source="c_ops_bd" data-field="aguardando" data-row="0" data-fmt="int"></span> aguardando ativação</small></div>
           <div><span class="gc-label">Pendência do vendedor</span><b data-draw="num" data-source="c_prev_kpi" data-field="contas_pend_vendedor" data-row="0" data-fmt="int"></b><small>contas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pend_vendedor" data-row="0" data-fmt="int"></span> vidas sem pagamento ou assinatura</small></div>
           <div><span class="gc-label">Total fechado</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></b><small>vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_canceladas" data-row="0" data-fmt="int"></span> canceladas</small></div>
         </div>
@@ -203,7 +203,8 @@
       <div class="gc-card" id="pend-resp-o" data-embeddable data-source="c_pend_resp">
         <span class="gc-label">Com Operações (relatório operacional)</span>
         <b data-draw="num" data-source="c_pend_resp" data-field="contas" data-row="1" data-fmt="int"></b>
-        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="1" data-fmt="int"></span> vidas no mês · pagas ou assinadas, ainda fora do BD · já contam como efetivadas: pendência operacional</small>
+        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="1" data-fmt="int"></span> vidas no mês · pagas ou assinadas, sem integração no Exacttus · já contam como efetivadas: pendência operacional</small>
+        <small>Conferido no BD Connect: <b data-draw="num" data-source="c_ops_bd" data-field="ativas" data-row="0" data-fmt="int"></b> já ativas (só falta o Exacttus atualizar) · <b data-draw="num" data-source="c_ops_bd" data-field="aguardando" data-row="0" data-fmt="int"></b> ainda aguardando ativação</small>
       </div>
     </div>
     <div class="gc-card" id="pend-motivo" data-embeddable data-source="c_pend">
@@ -376,6 +377,7 @@
       <dl>
         <dt>Venda efetiva</dt><dd>Vida efetivada pelo time de vendas: integrada no BD, ou paga (cartão/PIX) ou assinada (desconto em folha) e esperando Operações. Só ficam de fora as pendências do vendedor e as canceladas. É a base da meta.</dd>
         
+        <dt>Conferência no BD Connect</dt><dd>Toda manhã, cada vida paga ou assinada que o Exacttus ainda não marcou como integrada é consultada por CPF no BD Connect, onde a venda é ativada. Se já estiver ativa lá, conta como "já ativa no BD sem baixa no Exacttus": a venda está entregue e só falta o Exacttus atualizar. Se não estiver, segue "aguardando ativação" com Operações.</dd>
         <dt>Pendência e responsável</dt><dd>Venda fechada ainda não integrada no BD. É do vendedor quando a venda no cartão ou PIX não está PAGA, a venda em desconto em folha (ou margem) não está ASSINADA, ou não há forma de pagamento. Paga ou assinada e não integrada é de Operações (enviada ao BD ou ainda não enviada). Venda cancelada fica à parte.</dd>
         <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de efetivação dos dois meses anteriores (efetivadas ÷ fechadas não canceladas, hoje cerca de 90%).</dd>
         <dt>Comparações</dt><dd>Sempre no mesmo período: o mês atual do dia 1 até a data de corte contra o mês anterior do dia 1 até o mesmo dia; o trimestre até hoje contra o trimestre anterior até o mesmo mês e dia. Assim um mês aberto não é comparado com um mês fechado.</dd>
@@ -532,6 +534,17 @@ dash.calc('c_pend', {
     const cur = d3.max(pend, (r) => r.mes), ord = { Vendedor: 0, 'Operações': 1, '—': 2 };
     return d3.rollups(pend.filter((r) => r.mes === cur), (v) => ({ responsavel: v[0].responsavel || '—', vidas: d3.sum(v, (r) => +r.vidas), contas: d3.sum(v, (r) => +r.contratos), mrr: Math.round(d3.sum(v, (r) => +r.mrr)) }), (r) => r.motivo)
       .map(([motivo, o]) => ({ motivo, ...o })).sort((a, b) => ord[a.responsavel] - ord[b.responsavel] || b.vidas - a.vidas);
+  },
+});
+
+dash.calc('c_ops_bd', {
+  title: 'Pendências com Operações conferidas no BD Connect',
+  description: 'Vidas do mês pagas ou assinadas e sem integração no Exacttus, consultadas uma a uma por CPF no BD Connect: quantas já estão ativas lá (Exacttus desatualizado) e quantas ainda aguardam ativação.',
+  inputs: ['prev_ops_bd'],
+  fn: (ops) => {
+    const cur = d3.max(ops, (r) => r.mes); const v = ops.filter((r) => r.mes === cur);
+    const vidas = d3.sum(v, (r) => +r.vidas), ativas = d3.sum(v, (r) => +r.vidas_ativas_bd);
+    return [{ mes: cur, vidas, ativas, aguardando: vidas - ativas, mrr_ativo: Math.round(d3.sum(v, (r) => +r.mrr_ativo_bd)) }];
   },
 });
 
