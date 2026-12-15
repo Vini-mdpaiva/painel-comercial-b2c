@@ -108,7 +108,7 @@ export function parseCsv(text) {
 }
 
 export async function lerPendencias() {
-  const raw = JSON.parse(await arquivo('secure', 'pend_contas.enc.json'));
+  const raw = JSON.parse(await arquivo('secure', 'lista_admin.enc.json'));
   const pk = process.env.ADMIN_DATA_KEY;
   if (!pk) throw new HttpError(503, 'A chave dos dados (ADMIN_DATA_KEY) não está configurada no Vercel.');
   const key = crypto.privateDecrypt({ key: pk.replace(/\\n/g, '\n'), padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(raw.ek, 'base64'));

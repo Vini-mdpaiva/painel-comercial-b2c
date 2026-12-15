@@ -1,6 +1,6 @@
 """Criptografa a lista de contas pendentes (dados de clientes) para a área do administrador.
 
-Uso: python3 tools/encrypt_admin.py prev_pend_contas.csv secure/pend_contas.enc.json
+Uso: python3 tools/encrypt_admin.py prev_pend_contas.csv secure/lista_admin.enc.json
 
 A lista é trancada com AES-256-GCM e a chave AES é trancada com a chave pública RSA
 (tools/admin_pubkey.pem). Só o site, com a chave privada guardada no Vercel
