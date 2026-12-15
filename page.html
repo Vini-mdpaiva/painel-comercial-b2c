@@ -97,7 +97,7 @@
         </div>
         <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas efetivadas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta_efetivo" data-row="0" data-fmt="pct"></span> da meta</span></div>
         <div class="gc-split" id="prev-split">
-          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></b><small><span data-draw="num" data-source="c_prev_kpi" data-field="contratos_integrados" data-row="0" data-fmt="int"></span> contas integradas no BD</small></div>
+          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></b><small data-draw="compef"></small></div>
           <div><span class="gc-label">Com pendência</span><b data-draw="num" data-source="c_prev_kpi" data-field="contas_pendentes" data-row="0" data-fmt="int"></b><small>contas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pendentes" data-row="0" data-fmt="int"></span> vidas</small></div>
           <div><span class="gc-label">Total fechado</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></b><small>vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_canceladas" data-row="0" data-fmt="int"></span> canceladas</small></div>
         </div>
@@ -179,6 +179,20 @@
         </div>
         <span class="gc-note">Venda efetiva = integrada no BD. "Enviado, aguardando integração" é o atraso normal de poucos dias; os demais motivos pedem ação do vendedor ou do backoffice.</span>
       </div>
+
+    <h2 class="gc-h2" id="h-comp">Composição das vidas <small>contas novas, dependentes vendidos junto e inclusões em contas que já existiam</small></h2>
+    <div class="gc-grid2">
+      <div class="gc-card" id="comp-mes" data-embeddable data-source="c_comp">
+        <div class="gc-card-h"><span class="gc-card-t">De onde vêm as vidas do mês · Prevident</span><span class="gc-card-s">Fechadas no mês por origem; efetivadas e MRR ao passar o mouse</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="compmes" role="img" aria-label="Vidas do mês por origem: conta nova, dependente de conta nova e inclusão em conta existente"></div>
+        <span class="gc-note" data-draw="compnote"></span>
+      </div>
+      <div class="gc-card" id="comp-meses" data-embeddable data-source="c_comp_meses">
+        <div class="gc-card-h"><span class="gc-card-t">Composição por mês</span><span class="gc-card-s">Vidas fechadas por origem; o mês atual vai até a data de corte. Em outubro as inclusões saem um pouco altas, porque dependentes de titulares de fim de setembro contam como inclusão</span></div>
+        <div class="gc-legend"><span><i data-draw="sw0"></i>Contas novas</span><span><i data-draw="sw1"></i>Dependentes de conta nova</span><span><i data-draw="sw2"></i>Inclusões em conta existente</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="compmeses" role="img" aria-label="Vidas por mês e origem"></div>
+      </div>
+    </div>
 
     <h2 class="gc-h2" id="h-praca">Praças <small>onde as vidas estão vindo</small></h2>
     <div class="gc-grid2">
@@ -268,6 +282,17 @@
       <span class="gc-note">Meta individual = 540 ÷ 4 vendedores = 135 vidas (super meta 140). "Outros" reúne corretoras, site e vendedores fora do time atual.</span>
     </div>
 
+    <div class="gc-card" id="comp-vend" data-embeddable>
+      <div class="gc-card-h"><span class="gc-card-t">Contas novas e inclusões por vendedor</span><span class="gc-card-s">Mês atual, vidas fechadas (efetivadas entre parênteses)</span></div>
+      <div class="gc-tw">
+        <table class="gc-table" data-source="c_comp_vend" data-row-key="vendedor">
+          <thead><tr><th data-field="vendedor">Vendedor</th><th data-field="contas">Contas novas</th><th data-field="dep_novas">Dependentes de conta nova</th><th data-field="dep_por_conta">Dependentes por conta</th><th data-field="inclusoes">Inclusões em conta existente</th><th data-field="efetivadas">Vidas efetivadas</th></tr></thead>
+          <tbody data-draw="compvend"></tbody>
+        </table>
+      </div>
+      <span class="gc-note">Dependente de conta nova = entrou até 3 dias depois do titular. Inclusão = dependente cujo titular aderiu antes (ou antes da janela de 3 meses do relatório).</span>
+    </div>
+
     <div class="gc-grid2">
       <div class="gc-card" id="vend-dia" data-embeddable data-source="prev_dez_vendedor_dia">
         <div class="gc-card-h"><span class="gc-card-t">Produção diária por vendedor</span><span class="gc-card-s">Vidas Prevident por dia no mês</span></div>
@@ -340,6 +365,7 @@
         <dt>Venda efetiva</dt><dd>Vida com Integração BD = INTEGRADO no Exacttus. É a base da meta. "Total fechado" inclui também as vendas com pendência e as canceladas.</dd>
         <dt>Pendência</dt><dd>Venda fechada ainda não integrada no BD. Motivo, nesta ordem: venda cancelada, pagamento não realizado, checkout não finalizado, contrato não assinado, enviado e aguardando integração, aguardando aprovação/envio ao BD.</dd>
         <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de integração dos dois meses anteriores (hoje cerca de 89%).</dd>
+        <dt>Conta nova, dependente de conta nova e inclusão</dt><dd>Cada titular é uma conta nova. O dependente cujo titular aderiu até 3 dias antes conta como dependente de conta nova; o que entrou depois disso, ou cujo titular aderiu antes da janela do relatório (dois meses antes do atual), conta como inclusão em conta existente. A ligação é pelo CPF do titular.</dd>
         <dt>Vidas</dt><dd>Beneficiários (titulares e dependentes) com adesão no período, pelo relatório de Adesões do Exacttus.</dd>
         <dt>Contratos</dt><dd>Titulares com adesão no período; cada titular é uma venda.</dd>
         <dt>MRR novo</dt><dd>Soma da mensalidade do plano de cada vida vendida. Planos anuais entram divididos por 12.</dd>
@@ -423,6 +449,41 @@ dash.calc('c_prev_kpi', {
       pct_integrado: vidas ? integ / vidas : null, taxa_integracao_hist: Math.round(taxa * 1000) / 1000,
       pct_meta_efetivo: integ / META, falta_efetiva: Math.max(0, META - integ), projecao_efetiva: projEf,
     }];
+  },
+});
+
+dash.calc('c_comp', {
+  title: 'Composição das vidas do mês',
+  description: 'Vidas do mês por origem: titular de conta nova, dependente que entrou junto com a conta nova (até 3 dias depois do titular) e inclusão de dependente em conta que já existia. Fechadas, efetivadas (integradas no BD), MRR e o mesmo período do mês anterior não entram aqui: o mês anterior é o mês inteiro.',
+  inputs: ['prev_composicao'],
+  fn: (comp) => {
+    const meses = [...new Set(comp.map((r) => r.mes))].sort(), cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const TIPOS = ['Conta nova (titular)', 'Dependente de conta nova', 'Inclusão em conta existente'];
+    const sum = (mes, t, f) => d3.sum(comp.filter((r) => r.mes === mes && r.tipo === t), (r) => +r[f]);
+    const tot = d3.sum(comp.filter((r) => r.mes === cur), (r) => +r.vidas);
+    return TIPOS.map((t) => ({ tipo: t, vidas: sum(cur, t, 'vidas'), efetivadas: sum(cur, t, 'vidas_integradas'), mrr: Math.round(sum(cur, t, 'mrr')), fatia: tot ? sum(cur, t, 'vidas') / tot : null, vidas_mes_anterior: ant ? sum(ant, t, 'vidas') : null }));
+  },
+});
+
+dash.calc('c_comp_meses', {
+  title: 'Composição das vidas por mês',
+  description: 'Vidas fechadas por mês e origem (conta nova, dependente de conta nova, inclusão em conta existente); o mês atual vai até a data de corte.',
+  inputs: ['prev_composicao'],
+  fn: (comp) => d3.rollups(comp, (v) => ({ contas: d3.sum(v.filter((r) => r.tipo === 'Conta nova (titular)'), (r) => +r.vidas), dep_novas: d3.sum(v.filter((r) => r.tipo === 'Dependente de conta nova'), (r) => +r.vidas), inclusoes: d3.sum(v.filter((r) => r.tipo === 'Inclusão em conta existente'), (r) => +r.vidas) }), (r) => r.mes)
+    .map(([mes, o]) => ({ mes, ...o, dep_por_conta: o.contas ? Math.round(o.dep_novas / o.contas * 100) / 100 : null })).sort((a, b) => d3.ascending(a.mes, b.mes)),
+});
+
+dash.calc('c_comp_vend', {
+  title: 'Composição das vidas por vendedor no mês',
+  description: 'Por vendedor no mês: contas novas (titulares), dependentes vendidos junto, inclusões em contas existentes e dependentes por conta nova; fechadas e efetivadas.',
+  inputs: ['prev_composicao'],
+  fn: (comp) => {
+    const cur = d3.max(comp, (r) => r.mes);
+    return d3.rollups(comp.filter((r) => r.mes === cur), (v) => {
+      const g = (t, f) => d3.sum(v.filter((r) => r.tipo === t), (r) => +r[f]);
+      const contas = g('Conta nova (titular)', 'vidas'), dep = g('Dependente de conta nova', 'vidas');
+      return { contas, contas_efetivadas: g('Conta nova (titular)', 'vidas_integradas'), dep_novas: dep, inclusoes: g('Inclusão em conta existente', 'vidas'), inclusoes_efetivadas: g('Inclusão em conta existente', 'vidas_integradas'), dep_por_conta: contas ? dep / contas : null, efetivadas: d3.sum(v, (r) => +r.vidas_integradas) };
+    }, (r) => r.vendedor).map(([vendedor, o]) => ({ vendedor, ...o })).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.contas - a.contas);
   },
 });
 
@@ -861,6 +922,33 @@ dash.draw('ranking', (el) => {
     const td = tr.children[3];
     if (r.pct_meta != null) { const b = document.createElement('span'); b.className = 'gc-bar'; const t = document.createElement('span'); t.className = 't'; const i = document.createElement('i'); i.style.width = Math.min(100, r.pct_meta * 100) + '%'; i.style.background = r.projecao >= 135 ? 'var(--color-ok)' : dash.colors[0]; t.append(i); const v = document.createElement('span'); v.textContent = gc.fmt('pct', r.pct_meta); b.append(t, v); td.append(b); } else td.textContent = '—';
     if (r.projecao != null) tr.children[4].className = r.projecao >= 135 ? 'gc-good' : 'gc-bad'; return tr; }));
+});
+dash.draw('compef', (el) => {
+  const d = dash.data('c_comp'); if (d.status !== 'ok') { el.textContent = ''; return; }
+  const g = (t) => (d.data.find((r) => r.tipo === t) || {}).efetivadas || 0;
+  el.textContent = `${gc.fmt('int', g('Conta nova (titular)'))} contas novas + ${gc.fmt('int', g('Dependente de conta nova') + g('Inclusão em conta existente'))} dependentes`;
+});
+dash.draw('compmes', (el) => {
+  const d = dash.data('c_comp'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.map((r, i) => ({ label: r.tipo, value: r.vidas, color: dash.colors[i], note: '· ' + gc.fmt('pct', r.fatia), tip: `${gc.fmt('int', r.efetivadas)} efetivadas · ${gc.fmt('brl0', r.mrr)} de MRR · mês anterior inteiro ${gc.fmt('int', r.vidas_mes_anterior)}` })));
+});
+dash.draw('compnote', (el) => {
+  const d = dash.data('c_comp'); if (d.status !== 'ok') { el.textContent = ''; return; }
+  const g = (t) => d.data.find((r) => r.tipo === t) || {};
+  const c = g('Conta nova (titular)'), dn = g('Dependente de conta nova'), inc = g('Inclusão em conta existente');
+  el.textContent = `Efetivadas: ${gc.fmt('int', c.efetivadas)} contas novas, ${gc.fmt('int', dn.efetivadas)} dependentes de conta nova e ${gc.fmt('int', inc.efetivadas)} inclusões. Cada conta nova trouxe ${gc.fmt('dec2', c.vidas ? dn.vidas / c.vidas : null)} dependentes em média.`;
+});
+dash.draw('compmeses', (el) => {
+  const d = dash.data('c_comp_meses'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.cols(el, d.data.map((r) => gc.mesNome(r.mes)), [
+    { name: 'Contas novas', color: dash.colors[0], values: d.data.map((r) => r.contas) },
+    { name: 'Dependentes de conta nova', color: dash.colors[1], values: d.data.map((r) => r.dep_novas) },
+    { name: 'Inclusões em conta existente', color: dash.colors[2], values: d.data.map((r) => r.inclusoes) },
+  ]);
+});
+dash.draw('compvend', (el) => {
+  const d = dash.data('c_comp_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.vendedor; cells(tr, [r.vendedor, `${gc.fmt('int', r.contas)} (${gc.fmt('int', r.contas_efetivadas)})`, gc.fmt('int', r.dep_novas), gc.fmt('dec2', r.dep_por_conta), `${gc.fmt('int', r.inclusoes)} (${gc.fmt('int', r.inclusoes_efetivadas)})`, gc.fmt('int', r.efetivadas)]); return tr; }));
 });
 dash.draw('pendmotivo', (el) => {
   const d = dash.data('c_pend'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
