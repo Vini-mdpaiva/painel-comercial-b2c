@@ -6,11 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Performance comercial · Prevident e Simplus</title>
 <link rel="stylesheet" href="assets/tokens.css">
+<script>(function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="assets/dash.js"></script>
 </head>
 <body>
 <div id="dash-root">
+<button type="button" class="tema-btn" id="tema-btn"></button>
+<script>(function(){var b=document.getElementById('tema-btn');function r(){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'☀ Tema claro':'☾ Tema escuro';b.setAttribute('aria-label',d?'Mudar para tema claro':'Mudar para tema escuro');}b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}r();});r();})();</script>
 <style>
 .gc { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
 .gc-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
