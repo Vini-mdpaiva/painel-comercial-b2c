@@ -1,4 +1,6 @@
 mes,vendedor,tipo,vidas,mrr,vidas_integradas,mrr_integrado,vidas_efetivadas,mrr_efetivado
+2026-10,Digital,Conta nova (titular),1,30,0,0,0,0
+2026-10,Digital,Inclusão em conta existente,4,120,4,120,4,120
 2026-10,Jefferson,Conta nova (titular),60,2356.88,51,2012.58,51,2012.58
 2026-10,Jefferson,Dependente de conta nova,38,1462,31,1172.6,32,1227.5
 2026-10,Jefferson,Inclusão em conta existente,24,843.8,23,813.8,23,813.8
@@ -11,9 +13,8 @@ mes,vendedor,tipo,vidas,mrr,vidas_integradas,mrr_integrado,vidas_efetivadas,mrr_
 2026-10,Natalia,Conta nova (titular),42,1617.05,34,1312.75,34,1312.75
 2026-10,Natalia,Dependente de conta nova,31,1242.6,24,968.2,26,1053.1
 2026-10,Natalia,Inclusão em conta existente,39,1297.4,39,1297.4,39,1297.4
-2026-10,Outros,Conta nova (titular),24,833.2,15,523.9,15,523.9
-2026-10,Outros,Dependente de conta nova,15,478.8,8,254.5,8,254.5
-2026-10,Outros,Inclusão em conta existente,22,858.4,22,858.4,22,858.4
+2026-11,Digital,Conta nova (titular),4,149.8,0,0,0,0
+2026-11,Digital,Inclusão em conta existente,10,349.8,10,349.8,10,349.8
 2026-11,Jefferson,Conta nova (titular),72,2873.47,62,2484.37,62,2484.37
 2026-11,Jefferson,Dependente de conta nova,50,1816.5,45,1647,45,1647
 2026-11,Jefferson,Inclusão em conta existente,21,704.1,19,614.3,21,704.1
@@ -26,9 +27,7 @@ mes,vendedor,tipo,vidas,mrr,vidas_integradas,mrr_integrado,vidas_efetivadas,mrr_
 2026-11,Natalia,Conta nova (titular),53,2199.17,44,1799.97,44,1799.97
 2026-11,Natalia,Dependente de conta nova,35,1527.1,26,1157.5,31,1382.2
 2026-11,Natalia,Inclusão em conta existente,22,819.2,20,759.2,21,789.2
-2026-11,Outros,Conta nova (titular),12,369.1,2,34.9,3,64.8
-2026-11,Outros,Dependente de conta nova,7,124.6,4,34.9,5,64.8
-2026-11,Outros,Inclusão em conta existente,12,419.6,12,419.6,12,419.6
+2026-12,Digital,Conta nova (titular),2,84.9,0,0,0,0
 2026-12,Jefferson,Conta nova (titular),21,775.68,17,644.3,18,674.3
 2026-12,Jefferson,Dependente de conta nova,11,424,8,309.3,9,364.2
 2026-12,Jefferson,Inclusão em conta existente,12,404.5,12,404.5,12,404.5
@@ -41,5 +40,3 @@ mes,vendedor,tipo,vidas,mrr,vidas_integradas,mrr_integrado,vidas_efetivadas,mrr_
 2026-12,Natalia,Conta nova (titular),23,868.4,17,628.9,20,748.7
 2026-12,Natalia,Dependente de conta nova,16,669,12,449.4,15,614.1
 2026-12,Natalia,Inclusão em conta existente,12,513.9,9,414.1,12,513.9
-2026-12,Outros,Conta nova (titular),8,269.4,1,0,4,119.7
-2026-12,Outros,Dependente de conta nova,4,104.7,1,0,4,104.7

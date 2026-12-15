@@ -335,7 +335,17 @@
           <tbody data-draw="ranking"></tbody>
         </table>
       </div>
-      <span class="gc-note">Meta individual = 540 ÷ 4 vendedores = 135 vidas (super meta 140). "Outros" reúne corretoras, site e vendedores fora do time atual.</span>
+      <span class="gc-note">Meta individual = 540 ÷ 4 vendedores = 135 vidas (super meta 140). "Digital" são as vendas feitas pelo próprio cliente no app (autocontratação): somam no total do time, sem meta individual. Vendas de outros canais e de vendedores fora do time não entram no painel.</span>
+    </div>
+
+    <div class="gc-card" id="fora-time" data-embeddable data-source="c_fora">
+      <div class="gc-card-h"><span class="gc-card-t">Vendas fora do time (não contam no painel)</span><span class="gc-card-s">Mês atual · vendedores de outros canais e frentes do negócio, só para conferência</span></div>
+      <div class="gc-tw">
+        <table class="gc-table" data-source="c_fora" data-row-key="vendedor">
+          <thead><tr><th data-field="vendedor">Vendedor</th><th data-field="vidas">Fechadas</th><th data-field="vidas_efetivadas">Efetivadas</th></tr></thead>
+          <tbody data-draw="fora"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="gc-card" id="comp-vend" data-embeddable>
@@ -391,6 +401,7 @@
       <dl>
         <dt>Venda efetiva</dt><dd>Vida efetivada pelo time de vendas: integrada no BD, ou paga (cartão/PIX) ou assinada (desconto em folha) e esperando Operações. Só ficam de fora as pendências do vendedor e as canceladas. É a base da meta.</dd>
         
+        <dt>Quem conta</dt><dd>Só contam as vendas do time (Lizandra, Milena, Natalia e Jefferson) e as vendas digitais, feitas pelo próprio cliente no app (autocontratação). Vendas de outros canais e de vendedores de fora do time não entram na meta, nos totais nem nas comparações; aparecem só no quadro "Vendas fora do time". As comparações com meses anteriores usam o mesmo critério.</dd>
         <dt>Conferência no BD Connect</dt><dd>Toda manhã, cada vida paga ou assinada que o Exacttus ainda não marcou como integrada é consultada por CPF no BD Connect, onde a venda é ativada. Se já estiver ativa lá, conta como "já ativa no BD sem baixa no Exacttus": a venda está entregue e só falta o Exacttus atualizar. Se não estiver, segue "aguardando ativação" com Operações.</dd>
         <dt>Pendência e responsável</dt><dd>Venda fechada ainda não integrada no BD. É do vendedor quando a venda no cartão ou PIX não está PAGA, a venda em desconto em folha (ou margem) não está ASSINADA, ou não há forma de pagamento. Paga ou assinada e não integrada é de Operações (enviada ao BD ou ainda não enviada). Venda cancelada fica à parte.</dd>
         <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de efetivação dos dois meses anteriores (efetivadas ÷ fechadas não canceladas, hoje cerca de 90%).</dd>
@@ -536,7 +547,7 @@ dash.calc('c_comp_vend', {
       const g = (t, f) => d3.sum(v.filter((r) => r.tipo === t), (r) => +r[f]);
       const contas = g('Conta nova (titular)', 'vidas'), dep = g('Dependente de conta nova', 'vidas');
       return { contas, contas_efetivadas: g('Conta nova (titular)', 'vidas_efetivadas'), dep_novas: dep, inclusoes: g('Inclusão em conta existente', 'vidas'), inclusoes_efetivadas: g('Inclusão em conta existente', 'vidas_efetivadas'), dep_por_conta: contas ? dep / contas : null, efetivadas: d3.sum(v, (r) => +r.vidas_integradas) };
-    }, (r) => r.vendedor).map(([vendedor, o]) => ({ vendedor, ...o })).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.contas - a.contas);
+    }, (r) => r.vendedor).map(([vendedor, o]) => ({ vendedor, ...o })).sort((a, b) => (a.vendedor === 'Digital') - (b.vendedor === 'Digital') || b.contas - a.contas);
   },
 });
 
@@ -549,6 +560,13 @@ dash.calc('c_pend', {
     return d3.rollups(pend.filter((r) => r.mes === cur), (v) => ({ responsavel: v[0].responsavel || '—', vidas: d3.sum(v, (r) => +r.vidas), contas: d3.sum(v, (r) => +r.contratos), mrr: Math.round(d3.sum(v, (r) => +r.mrr)) }), (r) => r.motivo)
       .map(([motivo, o]) => ({ motivo, ...o })).sort((a, b) => ord[a.responsavel] - ord[b.responsavel] || b.vidas - a.vidas);
   },
+});
+
+dash.calc('c_fora', {
+  title: 'Vendas fora do time no mês',
+  description: 'Vidas fechadas e efetivadas no mês por vendedores de fora do time (outros canais e frentes do negócio). Não entram em nenhum número do painel; servem só para conferência.',
+  inputs: ['prev_fora_time'],
+  fn: (f) => { const cur = d3.max(f, (r) => r.mes); return f.filter((r) => r.mes === cur).map((r) => ({ vendedor: r.vendedor, vidas: +r.vidas, vidas_efetivadas: +r.vidas_efetivadas })).sort((a, b) => b.vidas - a.vidas); },
 });
 
 dash.calc('c_ops_bd', {
@@ -583,7 +601,7 @@ dash.calc('c_pend_vend', {
       const pv = p.filter((x) => x.responsavel === 'Vendedor'), po = p.filter((x) => x.responsavel === 'Operações');
       const top = d3.rollups(p, (v) => d3.sum(v, (x) => +x.vidas), (x) => x.motivo).sort((a, b) => b[1] - a[1])[0];
       return { vendedor: r.vendedor, fechadas: +r.vidas, efetivadas: +r.vidas_efetivadas, pct_efetivado: +r.vidas ? +r.vidas_efetivadas / +r.vidas : null, contas_vendedor: d3.sum(pv, (x) => +x.contratos), vidas_vendedor: d3.sum(pv, (x) => +x.vidas), contas_operacoes: d3.sum(po, (x) => +x.contratos), vidas_operacoes: d3.sum(po, (x) => +x.vidas), motivo_principal: top ? top[0] : '' };
-    }).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.vidas_vendedor - a.vidas_vendedor);
+    }).sort((a, b) => (a.vendedor === 'Digital') - (b.vendedor === 'Digital') || b.vidas_vendedor - a.vidas_vendedor);
   },
 });
 
@@ -650,7 +668,7 @@ dash.calc('c_vend', {
       const s = st.find((x) => x.vendedor === r.vendedor) || {};
       const nov = vm.find((x) => x.mes === ant && x.vendedor === r.vendedor);
       const vidas = +r.vidas, ef = +r.vidas_efetivadas || 0, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
-      const time = r.vendedor !== 'Outros';
+      const time = r.vendedor !== 'Digital';
       return {
         vendedor: r.vendedor, vidas, efetivadas: ef, contratos: +r.contratos, mrr: +r.mrr,
         pct_meta: time ? ef / META : null, projecao: time && duc ? Math.round(vidas / duc * DU_DEZ) : null,
@@ -658,7 +676,7 @@ dash.calc('c_vend', {
         pct_pagas: tot ? (+s.pagas || 0) / tot : null, pct_nao_realizado: tot ? (+s.nao_realizado || 0) / tot : null,
         pct_folha: tot ? (+s.folha || 0) / tot : null, vidas_nov: nov ? +nov.vidas : null, ufs: s.ufs_principais || '',
       };
-    }).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.vidas - a.vidas);
+    }).sort((a, b) => (a.vendedor === 'Digital') - (b.vendedor === 'Digital') || b.vidas - a.vidas);
   },
 });
 
@@ -995,6 +1013,11 @@ dash.draw('simpuf', (el) => {
 
 // ---------- Eficiência ----------
 const cells = (tr, vals) => vals.forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+dash.draw('fora', (el) => {
+  const d = dash.data('c_fora'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  if (!d.data.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 3; td.textContent = 'Nenhuma venda fora do time no mês.'; tr.append(td); el.replaceChildren(tr); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, gc.fmt('int', r.vidas), gc.fmt('int', r.vidas_efetivadas)]); return tr; }));
+});
 dash.draw('ranking', (el) => {
   const d = dash.data('c_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
   el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, gc.fmt('int', r.vidas), gc.fmt('int', r.efetivadas), '', gc.fmt('int', r.projecao), gc.fmt('int', r.contratos), gc.fmt('dec2', r.vidas_contrato), gc.fmt('brl0', r.mrr), gc.fmt('pct', r.pct_pagas), gc.fmt('pct', r.pct_nao_realizado), gc.fmt('pct', r.pct_folha), gc.fmt('int', r.vidas_nov), r.ufs]);
@@ -1052,13 +1075,13 @@ dash.draw('delta', (el) => {
 });
 dash.draw('vdlegend', (el) => {
   const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
-  el.replaceChildren(...vs.map((v, i) => { const s = document.createElement('span'); const k = document.createElement('i'); k.style.background = v === 'Outros' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length]; s.append(k, document.createTextNode(v)); return s; }));
+  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Digital') - (b === 'Digital') || d3.ascending(a, b));
+  el.replaceChildren(...vs.map((v, i) => { const s = document.createElement('span'); const k = document.createElement('i'); k.style.background = v === 'Digital' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length]; s.append(k, document.createTextNode(v)); return s; }));
 });
 dash.draw('venddia', (el) => {
   const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
   el.replaceChildren(); el.classList.remove('dash-skeleton');
-  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
+  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Digital') - (b === 'Digital') || d3.ascending(a, b));
   const dias = [...new Set(d.data.map((r) => r.data))].sort();
   const tab = dias.map((dt) => { const o = { data: dt }; vs.forEach((v) => { o[v] = d3.sum(d.data.filter((r) => r.data === dt && r.vendedor === v), (r) => +r.vidas); }); return o; });
   const stack = d3.stack().keys(vs)(tab);
@@ -1070,7 +1093,7 @@ dash.draw('venddia', (el) => {
   const every = Math.ceil(dias.length / Math.max(1, Math.floor(W / 40)));
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickValues(dias.filter((_, i) => i % every === 0)).tickFormat((s) => s.slice(8) + '/12')).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
   const t = el.querySelector('.gc-tip') || Object.assign(document.createElement('div'), { className: 'gc-tip', hidden: true }); el.append(t);
-  stack.forEach((s, i) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (p) => x(p.data.data)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => y(p[0]) - y(p[1])).style('fill', s.key === 'Outros' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length])
+  stack.forEach((s, i) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (p) => x(p.data.data)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => y(p[0]) - y(p[1])).style('fill', s.key === 'Digital' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length])
     .on('pointermove', (ev, p) => { const b = el.getBoundingClientRect(); t.textContent = `${p.data.data.slice(8)}/12 · ` + vs.filter((v) => p.data[v]).map((v) => `${v} ${p.data[v]}`).join(' · '); t.hidden = false; t.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - t.offsetWidth - 4)) + 'px'; t.style.top = (ev.clientY - b.top - 32) + 'px'; })
     .on('pointerleave', () => { t.hidden = true; }));
 });

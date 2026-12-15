@@ -2,7 +2,7 @@
 // Lê os arquivos de /data, calcula os `dash.calc` e redesenha os `dash.draw`.
 window.dash = (() => {
   const SOURCES = {
-    prev_diario: 'csv', prev_vendedor_mes: 'csv', prev_pendencias: 'csv', prev_composicao: 'csv', prev_tri_anterior: 'csv', simp_assinaturas_dia: 'csv', prev_ops_bd: 'csv', prev_dez_vendedor_dia: 'csv', prev_uf_mes: 'csv',
+    prev_diario: 'csv', prev_vendedor_mes: 'csv', prev_pendencias: 'csv', prev_composicao: 'csv', prev_tri_anterior: 'csv', simp_assinaturas_dia: 'csv', prev_ops_bd: 'csv', prev_fora_time: 'csv', prev_dez_vendedor_dia: 'csv', prev_uf_mes: 'csv',
     prev_pagamento_mes: 'csv', prev_dez_vendedor_status: 'csv', prev_dez_mix: 'csv', prev_dez_cidade: 'csv',
     simp_assinaturas_mes: 'csv', simp_leads_mes: 'csv', simp_leads_uf_q4: 'csv', simp_leads_dez_dia: 'csv',
     atto_agentes: 'csv', hs_owner_stage: 'json', hs_dia: 'json', hs_perda_prev: 'json', hs_perda_simp: 'json',

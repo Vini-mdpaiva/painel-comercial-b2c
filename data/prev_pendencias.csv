@@ -1,4 +1,5 @@
 mes,vendedor,responsavel,motivo,vidas,contratos,mrr
+2026-10,Digital,Vendedor,Sem forma de pagamento (checkout incompleto),1,1,30
 2026-10,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",1,0,54.9
 2026-10,Jefferson,Vendedor,Contrato não assinado (folha),1,0,30
 2026-10,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),15,9,578.8
@@ -8,10 +9,8 @@ mes,vendedor,responsavel,motivo,vidas,contratos,mrr
 2026-10,Milena,Vendedor,Pagamento não confirmado (cartão/PIX),5,4,254.5
 2026-10,Natalia,Operações,"Pago/assinado, enviado ao BD sem integrar",2,0,84.9
 2026-10,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),13,8,493.8
-2026-10,Outros,Vendedor,Contrato não assinado (folha),2,2,59.9
-2026-10,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),6,4,219.4
-2026-10,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),4,2,134.7
-2026-10,Outros,—,Venda cancelada,4,1,119.6
+2026-11,Digital,Vendedor,Pagamento não confirmado (cartão/PIX),2,2,84.9
+2026-11,Digital,Vendedor,Sem forma de pagamento (checkout incompleto),2,2,64.9
 2026-11,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",2,0,89.8
 2026-11,Jefferson,Vendedor,Contrato não assinado (folha),1,1,30
 2026-11,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),12,7,418.8
@@ -28,12 +27,7 @@ mes,vendedor,responsavel,motivo,vidas,contratos,mrr
 2026-11,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),9,5,394.5
 2026-11,Natalia,Vendedor,Sem forma de pagamento (checkout incompleto),1,1,29.9
 2026-11,Natalia,—,Venda cancelada,3,3,119.7
-2026-11,Outros,Operações,"Pago/assinado, enviado ao BD sem integrar",1,1,29.9
-2026-11,Outros,Operações,"Pago/assinado, não enviado ao BD",1,0,29.9
-2026-11,Outros,Vendedor,Contrato não assinado (folha),2,1,59.8
-2026-11,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),5,4,179.6
-2026-11,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),2,2,64.9
-2026-11,Outros,—,Venda cancelada,2,2,59.8
+2026-12,Digital,Vendedor,Sem forma de pagamento (checkout incompleto),2,2,84.9
 2026-12,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",2,1,84.9
 2026-12,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),4,2,131.28
 2026-12,Jefferson,—,Venda cancelada,1,1,29.9
@@ -48,7 +42,3 @@ mes,vendedor,responsavel,motivo,vidas,contratos,mrr
 2026-12,Natalia,Operações,"Pago/assinado, não enviado ao BD",6,1,289.4
 2026-12,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),3,2,144.7
 2026-12,Natalia,—,Venda cancelada,1,1,29.9
-2026-12,Outros,Operações,"Pago/assinado, enviado ao BD sem integrar",1,1,34.9
-2026-12,Outros,Operações,"Pago/assinado, não enviado ao BD",5,2,189.5
-2026-12,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),1,1,29.9
-2026-12,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),3,3,119.8
