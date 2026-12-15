@@ -140,11 +140,12 @@
           <span class="gc-chip" data-draw="chipsimp"></span>
         </div>
         <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_simp_kpi" data-field="vendas" data-row="0" data-fmt="int"></span><span class="gc-of">vendas · <span data-draw="num" data-source="c_simp_kpi" data-field="pct_meta" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <span class="gc-delta" data-draw="delta" data-source="c_simp_kpi" data-field="var_mom" data-ref="ref_mes"></span>
         <div class="gc-meter" data-draw="metersimp" data-source="c_simp_kpi" role="img" aria-label="Barra de progresso das vendas Simplus com projeção e meta"></div>
         <div class="gc-goal-stats">
           <div class="gc-stat"><span class="gc-label">Projeção</span><b data-draw="num" data-source="c_simp_kpi" data-field="projecao" data-row="0" data-fmt="int" data-good-above="50"></b></div>
           <div class="gc-stat"><span class="gc-label">Assinaturas no mês</span><b data-draw="num" data-source="c_simp_kpi" data-field="mrr" data-row="0" data-fmt="brl0"></b></div>
-          <div class="gc-stat"><span class="gc-label">Vendas em novembro (mês inteiro)</span><b data-draw="num" data-source="c_simp_kpi" data-field="vendas_nov" data-row="0" data-fmt="int"></b></div>
+          <div class="gc-stat"><span class="gc-label">Vendas no mesmo período do mês anterior</span><b data-draw="num" data-source="c_simp_kpi" data-field="vendas_mes_ant_mp" data-row="0" data-fmt="int"></b></div>
         </div>
       </div>
     </div>
@@ -682,15 +683,19 @@ dash.calc('c_conc', {
 
 dash.calc('c_simp_kpi', {
   title: 'Simplus: vendas do mês contra a meta',
-  description: 'Assinaturas de dezembro (App e Checkout), projeção pelo ritmo de dias úteis e meta de 50.',
-  inputs: ['simp_assinaturas_mes', 'prev_diario'],
-  fn: (ass, diario) => {
+  description: 'Assinaturas do mês (App e Checkout), projeção pelo ritmo de dias úteis, meta de 50 e comparação com o mês anterior do dia 1 até o mesmo dia.',
+  inputs: ['simp_assinaturas_mes', 'prev_diario', 'simp_assinaturas_dia'],
+  fn: (ass, diario, dia) => {
     const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
     const corte = d3.max(diario.filter((r) => r.mes === cur), (r) => +r.dia) || 0;
     const duc = du(cur, corte), tot = du(cur);
     const dez = ass.filter((r) => r.mes === cur), nov = ass.filter((r) => r.mes === ant);
     const vendas = d3.sum(dez, (r) => +r.assinaturas);
-    return [{ vendas, pct_meta: vendas / 50, projecao: duc ? Math.round(vendas / duc * tot) : 0, mrr: Math.round(d3.sum(dez, (r) => +r.valor) * 100) / 100, vendas_nov: d3.sum(nov, (r) => +r.assinaturas) }];
+    const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const mp = dia.filter((r) => r.data.slice(0, 7) === ant && +r.data.slice(8, 10) <= corte);
+    const vendasMp = d3.sum(mp, (r) => +r.assinaturas);
+    return [{ vendas, pct_meta: vendas / 50, projecao: duc ? Math.round(vendas / duc * tot) : 0, mrr: Math.round(d3.sum(dez, (r) => +r.valor) * 100) / 100, vendas_nov: d3.sum(nov, (r) => +r.assinaturas),
+      vendas_mes_ant_mp: vendasMp, var_mom: vendasMp ? vendas / vendasMp - 1 : null, ref_mes: '1 a ' + corte + '/' + MES[+ant.slice(5) - 1] }];
   },
 });
 
