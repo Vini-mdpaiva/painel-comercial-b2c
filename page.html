@@ -49,6 +49,11 @@
 .gc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
 .gc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.gc-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.gc-split > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--color-bg-subtle, rgba(127,127,127,.06)); }
+.gc-split b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.gc-split small { color: var(--color-fg-muted); font-size: .75rem; }
+.gc-legend i.gc-pend { background: repeating-linear-gradient(45deg, var(--dash-c0) 0 2px, transparent 2px 4px); }
 .gc-legend i.gc-dash { height: 0; border-top: 2px dashed var(--cds-chart-reference); border-radius: 0; width: 14px; }
 .gc-tw { overflow-x: auto; }
 .gc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
@@ -87,16 +92,22 @@
     <div class="gc-hero" id="metas">
       <div class="gc-card gc-goal" id="meta-prev" data-embeddable>
         <div class="gc-goal-top">
-          <div class="gc-card-h"><span class="gc-prod">Prevident · odontológico</span><span class="gc-card-t">Vidas no mês contra a meta de 540</span></div>
+          <div class="gc-card-h"><span class="gc-prod">Prevident · odontológico</span><span class="gc-card-t">Vidas efetivadas (integradas no BD) contra a meta de 540</span></div>
           <span class="gc-chip" data-draw="chipprev"></span>
         </div>
-        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta" data-row="0" data-fmt="pct"></span> da meta</span></div>
-        <div class="gc-meter" data-draw="meterprev" data-source="c_prev_kpi" role="img" aria-label="Barra de progresso das vidas Prevident com projeção, meta e super meta"></div>
+        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas efetivadas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta_efetivo" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <div class="gc-split" id="prev-split">
+          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></b><small><span data-draw="num" data-source="c_prev_kpi" data-field="contratos_integrados" data-row="0" data-fmt="int"></span> contas integradas no BD</small></div>
+          <div><span class="gc-label">Com pendência</span><b data-draw="num" data-source="c_prev_kpi" data-field="contas_pendentes" data-row="0" data-fmt="int"></b><small>contas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pendentes" data-row="0" data-fmt="int"></span> vidas</small></div>
+          <div><span class="gc-label">Total fechado</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></b><small>vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_canceladas" data-row="0" data-fmt="int"></span> canceladas</small></div>
+        </div>
+        <div class="gc-meter" data-draw="meterprev" data-source="c_prev_kpi" role="img" aria-label="Barra de progresso das vidas Prevident efetivadas, pendentes, projeção efetiva, meta e super meta"></div>
         <div class="gc-goal-stats">
-          <div class="gc-stat"><span class="gc-label">Projeção</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao" data-row="0" data-fmt="int" data-good-above="540"></b></div>
-          <div class="gc-stat"><span class="gc-label">Ritmo por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="ritmo_dia" data-row="0" data-fmt="dec1"></b></div>
-          <div class="gc-stat"><span class="gc-label">Necessário por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="necessario_dia" data-row="0" data-fmt="dec1"></b></div>
-          <div class="gc-stat"><span class="gc-label">Faltam para a meta</span><b data-draw="num" data-source="c_prev_kpi" data-field="falta" data-row="0" data-fmt="int"></b></div>
+          <div class="gc-stat"><span class="gc-label">Projeção efetiva</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao_efetiva" data-row="0" data-fmt="int" data-good-above="540"></b></div>
+          <div class="gc-stat"><span class="gc-label">Projeção fechada</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao" data-row="0" data-fmt="int"></b></div>
+          <div class="gc-stat"><span class="gc-label">Ritmo de fechamento por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="ritmo_dia" data-row="0" data-fmt="dec1"></b></div>
+          <div class="gc-stat"><span class="gc-label">Fechamento necessário por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="necessario_dia" data-row="0" data-fmt="dec1"></b></div>
+          <div class="gc-stat"><span class="gc-label">Faltam efetivar</span><b data-draw="num" data-source="c_prev_kpi" data-field="falta_efetiva" data-row="0" data-fmt="int"></b></div>
         </div>
       </div>
       <div class="gc-card gc-goal" id="meta-simp" data-embeddable>
@@ -144,7 +155,7 @@
     <div class="gc-grid2">
       <div class="gc-card" id="pacing" data-embeddable data-source="c_pacing">
         <div class="gc-card-h"><span class="gc-card-t">Ritmo do mês · Prevident</span><span class="gc-card-s">Vidas acumuladas por dia, contra o mês anterior e a meta distribuída pelos dias úteis</span></div>
-        <div class="gc-legend"><span><i style="background:var(--dash-c0)" data-draw="sw0"></i>Dezembro</span><span><i data-draw="sw1"></i>Novembro</span><span><i class="gc-dash"></i>Meta 540 no ritmo dos dias úteis</span></div>
+        <div class="gc-legend"><span><i style="background:var(--dash-c0)" data-draw="sw0"></i>Dezembro fechado</span><span><i data-draw="sw2"></i>Dezembro efetivado</span><span><i data-draw="sw1"></i>Novembro</span><span><i class="gc-dash"></i>Meta 540 no ritmo dos dias úteis</span></div>
         <div class="gc-chart dash-skeleton" data-draw="pacing" role="img" aria-label="Vidas acumuladas por dia em dezembro e novembro, com a linha da meta"></div>
       </div>
       <div class="gc-card" id="meses" data-embeddable data-source="c_prev_meses">
@@ -152,6 +163,22 @@
         <div class="gc-chart dash-skeleton" data-draw="meses" role="img" aria-label="Vidas por mês de outubro a dezembro"></div>
       </div>
     </div>
+
+    <h2 class="gc-h2" id="h-pend">Pendências <small>vendas fechadas que ainda não viraram venda efetiva</small></h2>
+    <div class="gc-card" id="pend-motivo" data-embeddable data-source="c_pend">
+        <div class="gc-card-h"><span class="gc-card-t">O que está segurando a integração · Prevident</span><span class="gc-card-s">Vidas do mês ainda fora do BD, pelo motivo; canceladas aparecem à parte</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="pendmotivo" role="img" aria-label="Vidas pendentes por motivo de pendência"></div>
+    </div>
+    <div class="gc-card" id="pend-vend" data-embeddable>
+        <div class="gc-card-h"><span class="gc-card-t">Pendências por vendedor</span><span class="gc-card-s">Quem tem mais vidas a destravar e o motivo principal</span></div>
+        <div class="gc-tw">
+          <table class="gc-table" data-source="c_pend_vend" data-row-key="vendedor">
+            <thead><tr><th data-field="vendedor">Vendedor</th><th data-field="fechadas">Fechadas</th><th data-field="efetivadas">Efetivadas</th><th data-field="contas_pendentes">Contas pend.</th><th data-field="vidas_pendentes">Vidas pend.</th><th data-field="pct_efetivado">% efetivado</th><th data-field="motivo_principal">Motivo principal</th></tr></thead>
+            <tbody data-draw="pendvend"></tbody>
+          </table>
+        </div>
+        <span class="gc-note">Venda efetiva = integrada no BD. "Enviado, aguardando integração" é o atraso normal de poucos dias; os demais motivos pedem ação do vendedor ou do backoffice.</span>
+      </div>
 
     <h2 class="gc-h2" id="h-praca">Praças <small>onde as vidas estão vindo</small></h2>
     <div class="gc-grid2">
@@ -233,7 +260,7 @@
       <div class="gc-tw">
         <table class="gc-table" data-source="c_vend" data-row-key="vendedor">
           <thead><tr>
-            <th data-field="vendedor">Vendedor</th><th data-field="vidas">Vidas</th><th data-field="pct_meta">% da meta (135)</th><th data-field="projecao">Projeção</th><th data-field="contratos">Contratos</th><th data-field="vidas_contrato">Vidas/contrato</th><th data-field="mrr">MRR</th><th data-field="pct_pagas">Pagas</th><th data-field="pct_nao_realizado">Pgto. não realizado</th><th data-field="pct_folha">Em folha</th><th data-field="vidas_nov">Vidas nov. (mês)</th><th data-field="ufs">Principais UFs</th>
+            <th data-field="vendedor">Vendedor</th><th data-field="vidas">Fechadas</th><th data-field="efetivadas">Efetivadas</th><th data-field="pct_meta">% da meta (135, efetivadas)</th><th data-field="projecao">Projeção</th><th data-field="contratos">Contratos</th><th data-field="vidas_contrato">Vidas/contrato</th><th data-field="mrr">MRR</th><th data-field="pct_pagas">Pagas</th><th data-field="pct_nao_realizado">Pgto. não realizado</th><th data-field="pct_folha">Em folha</th><th data-field="vidas_nov">Vidas nov. (mês)</th><th data-field="ufs">Principais UFs</th>
           </tr></thead>
           <tbody data-draw="ranking"></tbody>
         </table>
@@ -310,6 +337,9 @@
     <details class="gc-defs" id="definicoes">
       <summary>Definições das métricas</summary>
       <dl>
+        <dt>Venda efetiva</dt><dd>Vida com Integração BD = INTEGRADO no Exacttus. É a base da meta. "Total fechado" inclui também as vendas com pendência e as canceladas.</dd>
+        <dt>Pendência</dt><dd>Venda fechada ainda não integrada no BD. Motivo, nesta ordem: venda cancelada, pagamento não realizado, checkout não finalizado, contrato não assinado, enviado e aguardando integração, aguardando aprovação/envio ao BD.</dd>
+        <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de integração dos dois meses anteriores (hoje cerca de 89%).</dd>
         <dt>Vidas</dt><dd>Beneficiários (titulares e dependentes) com adesão no período, pelo relatório de Adesões do Exacttus.</dd>
         <dt>Contratos</dt><dd>Titulares com adesão no período; cada titular é uma venda.</dd>
         <dt>MRR novo</dt><dd>Soma da mensalidade do plano de cada vida vendida. Planos anuais entram divididos por 12.</dd>
@@ -355,8 +385,8 @@ for (const id of ['hs_owner_stage', 'hs_dia', 'hs_perda_prev', 'hs_perda_simp'])
 dash.calc('c_prev_kpi', {
   title: 'Prevident: resultado, ritmo e projeção do mês',
   description: 'Vidas, contratos e MRR de dezembro somados por dia; projeção pelo ritmo por dia útil; comparação com novembro até o mesmo dia e acumulado do Q4.',
-  inputs: ['prev_diario'],
-  fn: (diario) => {
+  inputs: ['prev_diario', 'prev_pendencias'],
+  fn: (diario, pend) => {
     const META = 540;
     const n = (v) => Number(v) || 0;
     const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
@@ -364,22 +394,60 @@ dash.calc('c_prev_kpi', {
     const nov = diario.filter((r) => r.mes === ant);
     const q = Math.floor((+cur.slice(5) - 1) / 3), qi = cur.slice(0, 5) + String(q * 3 + 1).padStart(2, '0');
     const q4 = diario.filter((r) => r.mes >= qi && r.mes <= cur);
+    const pc = pend.filter((r) => r.mes === cur), pcAtivas = pc.filter((r) => r.motivo !== 'Venda cancelada');
+    const ant2 = meses.filter((m) => m < cur).slice(-2);
+    const baseHist = d3.sum(diario.filter((r) => ant2.includes(r.mes)), (r) => n(r.vidas)) - d3.sum(pend.filter((r) => ant2.includes(r.mes) && r.motivo === 'Venda cancelada'), (r) => n(r.vidas));
+    const taxa = baseHist ? d3.sum(diario.filter((r) => ant2.includes(r.mes)), (r) => n(r.vidas_integradas)) / baseHist : 1;
     const corte = d3.max(dez, (r) => n(r.dia)) || 0;
     const DU_DEZ = du(cur), duc = du(cur, corte);
     const vidas = d3.sum(dez, (r) => n(r.vidas)), contratos = d3.sum(dez, (r) => n(r.contratos)), mrr = d3.sum(dez, (r) => n(r.mrr));
     const vidasNovMp = d3.sum(nov.filter((r) => n(r.dia) <= corte), (r) => n(r.vidas));
     const ritmo = duc ? vidas / duc : 0;
     const projecao = Math.round(ritmo * DU_DEZ);
+    const integ = d3.sum(dez, (r) => n(r.vidas_integradas)), contInteg = d3.sum(dez, (r) => n(r.contratos_integrados)), mrrInteg = d3.sum(dez, (r) => n(r.mrr_integrado));
+    const canc = d3.sum(pc.filter((r) => r.motivo === 'Venda cancelada'), (r) => n(r.vidas));
+    const projEf = Math.round((projecao - canc) * taxa);
     return [{
       data_corte: cur + '-' + String(corte).padStart(2, '0'), vidas, contratos, mrr: Math.round(mrr * 100) / 100,
       pct_meta: vidas / META, falta: Math.max(0, META - vidas), dias_uteis_decorridos: duc, dias_uteis_mes: DU_DEZ,
       ritmo_dia: Math.round(ritmo * 10) / 10, projecao,
-      necessario_dia: DU_DEZ - duc > 0 ? Math.round(Math.max(0, META - vidas) / (DU_DEZ - duc) * 10) / 10 : 0,
+      necessario_dia: DU_DEZ - duc > 0 ? Math.round(Math.max(0, META / taxa + canc - vidas) / (DU_DEZ - duc) * 10) / 10 : 0,
       vidas_nov_mp: vidasNovMp, var_mom: vidasNovMp ? vidas / vidasNovMp - 1 : null,
       vidas_contrato: contratos ? Math.round(vidas / contratos * 100) / 100 : null,
       ticket_contrato: contratos ? Math.round(mrr / contratos * 100) / 100 : null,
       q4_vidas: d3.sum(q4, (r) => n(r.vidas)), q4_mrr: Math.round(d3.sum(q4, (r) => n(r.mrr))),
+      q4_integradas: d3.sum(q4, (r) => n(r.vidas_integradas)),
+      vidas_integradas: integ, contratos_integrados: contInteg, mrr_integrado: Math.round(mrrInteg * 100) / 100,
+      vidas_pendentes: d3.sum(pcAtivas, (r) => n(r.vidas)), contas_pendentes: d3.sum(pcAtivas, (r) => n(r.contratos)),
+      mrr_pendente: Math.round(d3.sum(pcAtivas, (r) => n(r.mrr))), vidas_canceladas: canc,
+      pct_integrado: vidas ? integ / vidas : null, taxa_integracao_hist: Math.round(taxa * 1000) / 1000,
+      pct_meta_efetivo: integ / META, falta_efetiva: Math.max(0, META - integ), projecao_efetiva: projEf,
     }];
+  },
+});
+
+dash.calc('c_pend', {
+  title: 'Pendências de integração no mês, por motivo',
+  description: 'Vidas e contas (titulares) do mês ainda não integradas no BD, pelo motivo que as segura; canceladas à parte.',
+  inputs: ['prev_pendencias'],
+  fn: (pend) => {
+    const cur = d3.max(pend, (r) => r.mes);
+    return d3.rollups(pend.filter((r) => r.mes === cur), (v) => ({ vidas: d3.sum(v, (r) => +r.vidas), contas: d3.sum(v, (r) => +r.contratos), mrr: Math.round(d3.sum(v, (r) => +r.mrr)) }), (r) => r.motivo)
+      .map(([motivo, o]) => ({ motivo, ...o })).sort((a, b) => (a.motivo === 'Venda cancelada') - (b.motivo === 'Venda cancelada') || b.vidas - a.vidas);
+  },
+});
+
+dash.calc('c_pend_vend', {
+  title: 'Fechado, efetivado e pendente por vendedor',
+  description: 'Por vendedor no mês: vidas fechadas, integradas no BD e com pendência (sem as canceladas), e o principal motivo de pendência.',
+  inputs: ['prev_vendedor_mes', 'prev_pendencias'],
+  fn: (vm, pend) => {
+    const cur = d3.max(vm, (r) => r.mes);
+    return vm.filter((r) => r.mes === cur).map((r) => {
+      const p = pend.filter((x) => x.mes === cur && x.vendedor === r.vendedor && x.motivo !== 'Venda cancelada');
+      const top = d3.rollups(p, (v) => d3.sum(v, (x) => +x.vidas), (x) => x.motivo).sort((a, b) => b[1] - a[1])[0];
+      return { vendedor: r.vendedor, fechadas: +r.vidas, efetivadas: +r.vidas_integradas, vidas_pendentes: d3.sum(p, (x) => +x.vidas), contas_pendentes: d3.sum(p, (x) => +x.contratos), pct_efetivado: +r.vidas ? +r.vidas_integradas / +r.vidas : null, motivo_principal: top ? top[0] : '' };
+    }).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.vidas_pendentes - a.vidas_pendentes);
   },
 });
 
@@ -390,14 +458,14 @@ dash.calc('c_pacing', {
   fn: (diario) => {
     const n = (v) => Number(v) || 0;
     const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
-    const byDay = (mes) => { const m = new Map(); diario.filter((r) => r.mes === mes).forEach((r) => m.set(n(r.dia), (m.get(n(r.dia)) || 0) + n(r.vidas))); return m; };
-    const dez = byDay(cur), nov = byDay(ant);
+    const byDay = (mes, f = 'vidas') => { const m = new Map(); diario.filter((r) => r.mes === mes).forEach((r) => m.set(n(r.dia), (m.get(n(r.dia)) || 0) + n(r[f]))); return m; };
+    const dez = byDay(cur), nov = byDay(ant), dezI = byDay(cur, 'vidas_integradas');
     const corte = d3.max([...dez.keys()]) || 0;
     const [Y, M] = cur.split('-').map(Number), fim = new Date(Date.UTC(Y, M, 0)).getUTCDate(), fimAnt = new Date(Date.UTC(Y, M - 1, 0)).getUTCDate(), tot = du(cur);
-    const out = []; let ad = 0, an = 0;
+    const out = []; let ad = 0, an = 0, ai = 0;
     for (let d = 1; d <= fim; d++) {
-      ad += dez.get(d) || 0; an += nov.get(d) || 0;
-      out.push({ dia: d, dezembro: d <= corte ? ad : null, novembro: d <= fimAnt ? an : null, meta: Math.round(540 * du(cur, d) / tot) });
+      ad += dez.get(d) || 0; an += nov.get(d) || 0; ai += dezI.get(d) || 0;
+      out.push({ dia: d, dezembro: d <= corte ? ad : null, efetivadas: d <= corte ? ai : null, novembro: d <= fimAnt ? an : null, meta: Math.round(540 * du(cur, d) / tot) });
     }
     return out;
   },
@@ -445,11 +513,11 @@ dash.calc('c_vend', {
     return vm.filter((r) => r.mes === cur).map((r) => {
       const s = st.find((x) => x.vendedor === r.vendedor) || {};
       const nov = vm.find((x) => x.mes === ant && x.vendedor === r.vendedor);
-      const vidas = +r.vidas, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
+      const vidas = +r.vidas, ef = +r.vidas_integradas || 0, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
       const time = r.vendedor !== 'Outros';
       return {
-        vendedor: r.vendedor, vidas, contratos: +r.contratos, mrr: +r.mrr,
-        pct_meta: time ? vidas / META : null, projecao: time && duc ? Math.round(vidas / duc * DU_DEZ) : null,
+        vendedor: r.vendedor, vidas, efetivadas: ef, contratos: +r.contratos, mrr: +r.mrr,
+        pct_meta: time ? ef / META : null, projecao: time && duc ? Math.round(vidas / duc * DU_DEZ) : null,
         vidas_contrato: +r.contratos ? Math.round(vidas / +r.contratos * 100) / 100 : null,
         pct_pagas: tot ? (+s.pagas || 0) / tot : null, pct_nao_realizado: tot ? (+s.nao_realizado || 0) / tot : null,
         pct_folha: tot ? (+s.folha || 0) / tot : null, vidas_nov: nov ? +nov.vidas : null, ufs: s.ufs_principais || '',
@@ -651,6 +719,7 @@ dash.draw('num', (el) => {
 });
 dash.draw('sw0', (el) => { el.style.background = dash.colors[0]; });
 dash.draw('sw1', (el) => { el.style.background = dash.colors[1]; });
+dash.draw('sw2', (el) => { el.style.background = dash.colors[2]; });
 
 
 // ---------- Faixa de metas ----------
@@ -660,7 +729,7 @@ dash.draw('corte', (el) => {
 });
 const chip = (id, meta, superMeta) => (el) => {
   const d = dash.data(id); if (d.status !== 'ok' || !d.data[0]) { el.textContent = '—'; el.className = 'gc-chip'; return; }
-  const p = d.data[0].projecao;
+  const p = d.data[0].projecao_efetiva ?? d.data[0].projecao;
   if (superMeta && p >= superMeta) { el.textContent = 'Super meta à vista'; el.className = 'gc-chip gc-good'; }
   else if (p >= meta) { el.textContent = 'No ritmo da meta'; el.className = 'gc-chip gc-good'; }
   else if (p >= meta * 0.9) { el.textContent = 'Perto da meta'; el.className = 'gc-chip gc-warn'; }
@@ -668,18 +737,24 @@ const chip = (id, meta, superMeta) => (el) => {
 };
 dash.draw('chipprev', chip('c_prev_kpi', 540, 560));
 dash.draw('chipsimp', chip('c_simp_kpi', 50));
-const meter = (id, meta, superMeta, field) => (el) => {
+const meter = (id, meta, superMeta, field, pendField, projField = 'projecao') => (el) => {
   const d = dash.data(id), k = dash.data('c_prev_kpi');
   if (d.status !== 'ok' || k.status !== 'ok' || !d.data[0] || !k.data[0]) return gc.placeholder(el, d.status === 'ok' ? k.status : d.status);
   el.replaceChildren(); el.classList.remove('dash-skeleton');
-  const r = d.data[0], real = +r[field] || 0, proj = +r.projecao || 0;
+  const r = d.data[0], real = +r[field] || 0, proj = +r[projField] || 0, pend = pendField ? +r[pendField] || 0 : 0;
   const esperado = Math.round(meta * k.data[0].dias_uteis_decorridos / k.data[0].dias_uteis_mes);
   const W = el.clientWidth || 320, narrow = W < 560, H = narrow ? 80 : 64, y0 = 22, bh = 14;
-  const max = Math.max(superMeta || meta, proj, real) * 1.06;
+  const max = Math.max(superMeta || meta, proj, real + pend) * 1.06;
   const x = d3.scaleLinear().domain([0, max]).range([0, W]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
   svg.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', bh).attr('rx', bh / 2).style('fill', 'var(--color-border-line)');
   svg.append('rect').attr('x', 0).attr('y', y0).attr('width', x(Math.min(proj, max))).attr('height', bh).attr('rx', bh / 2).style('fill', dash.colors[0]).style('opacity', 0.25);
+  if (pend) {
+    const pat = 'gcpend' + Math.random().toString(36).slice(2, 7);
+    svg.append('defs').append('pattern').attr('id', pat).attr('width', 5).attr('height', 5).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+      .append('rect').attr('width', 2.2).attr('height', 5).style('fill', dash.colors[0]);
+    svg.append('rect').attr('x', 0).attr('y', y0).attr('width', Math.max(bh, x(real + pend))).attr('height', bh).attr('rx', bh / 2).style('fill', `url(#${pat})`);
+  }
   svg.append('rect').attr('x', 0).attr('y', y0).attr('width', Math.max(bh, x(real))).attr('height', bh).attr('rx', bh / 2).style('fill', dash.colors[0]);
   const mark = (v, label, strong) => {
     const g = svg.append('g').attr('transform', `translate(${x(v)},0)`);
@@ -691,16 +766,17 @@ const meter = (id, meta, superMeta, field) => (el) => {
   mark(meta, 'Meta ' + gc.fmt('int', meta), true);
   if (superMeta) { const g = svg.append('g').attr('transform', `translate(${x(superMeta)},0)`); g.append('line').attr('y1', y0 - 4).attr('y2', y0 + bh + 4).style('stroke', 'var(--color-ok)').style('stroke-width', 2); }
   svg.append('path').attr('d', d3.symbol(d3.symbolTriangle, 46)()).attr('transform', `translate(${x(esperado)},${y0 + bh + 8})`).style('fill', 'var(--color-fg-muted)');
-  const rest = `projeção ${gc.fmt('int', proj)}  ·  ▲ esperado hoje ${gc.fmt('int', esperado)}` + (superMeta ? `  ·  super meta ${gc.fmt('int', superMeta)}` : '');
+  const rest = (pend && !narrow ? `pendentes ${gc.fmt('int', pend)}  ·  ` : '') + `projeção ${gc.fmt('int', proj)}  ·  ▲ esperado hoje ${gc.fmt('int', esperado)}` + (superMeta && !narrow ? `  ·  super meta ${gc.fmt('int', superMeta)}` : '');
   const foot = svg.append('text').attr('y', narrow ? H - 18 : H - 2);
-  foot.append('tspan').text(`Realizado ${gc.fmt('int', real)}`).attr('class', 'gc-vlabel');
+  foot.append('tspan').text(`${pend ? 'Efetivado' : 'Realizado'} ${gc.fmt('int', real)}`).attr('class', 'gc-vlabel');
+  if (narrow && pend) foot.append('tspan').text(`  ·  pendentes ${gc.fmt('int', pend)}`);
   if (narrow) svg.append('text').attr('y', H - 2).text(rest); else foot.append('tspan').text('  ·  ' + rest);
   const tip = el.querySelector('.gc-tip') || Object.assign(document.createElement('div'), { className: 'gc-tip', hidden: true }); el.append(tip);
   svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent')
-    .on('pointermove', (ev) => { const b = el.getBoundingClientRect(); tip.textContent = `Realizado ${gc.fmt('int', real)} · projeção ${gc.fmt('int', proj)} · esperado hoje ${gc.fmt('int', esperado)} · meta ${gc.fmt('int', meta)}`; tip.hidden = false; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '-30px'; })
+    .on('pointermove', (ev) => { const b = el.getBoundingClientRect(); tip.textContent = `${pend ? 'Efetivado' : 'Realizado'} ${gc.fmt('int', real)}${pend ? ' · pendentes ' + gc.fmt('int', pend) : ''} · projeção ${gc.fmt('int', proj)} · esperado hoje ${gc.fmt('int', esperado)} · meta ${gc.fmt('int', meta)}`; tip.hidden = false; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '-30px'; })
     .on('pointerleave', () => { tip.hidden = true; });
 };
-dash.draw('meterprev', meter('c_prev_kpi', 540, 560, 'vidas'));
+dash.draw('meterprev', meter('c_prev_kpi', 540, 560, 'vidas_integradas', 'vidas_pendentes', 'projecao_efetiva'));
 dash.draw('metersimp', meter('c_simp_kpi', 50, null, 'vendas'));
 // ---------- Frase de abertura ----------
 dash.draw('take', (el) => {
@@ -710,10 +786,10 @@ dash.draw('take', (el) => {
   const parts = [];
   const span = (src, field, fmt, cls) => { const e = document.createElement('span'); e.dataset.source = src; e.dataset.field = field; e.dataset.row = '0'; e.textContent = gc.fmt(fmt, p && src === 'c_prev_kpi' ? p[field] : s[field]); if (cls) e.className = cls; return e; };
   const txt = (t) => document.createTextNode(t);
-  const dentro = p.projecao >= 540;
-  parts.push(txt('A Prevident soma '), span('c_prev_kpi', 'vidas', 'int'), txt(' vidas até ' + p.data_corte.slice(8) + '/' + p.data_corte.slice(5, 7) + ' e projeta '), span('c_prev_kpi', 'projecao', 'int', dentro ? 'gc-good' : 'gc-bad'),
-    txt(dentro ? ' no ritmo atual, acima da meta de 540' : ' no ritmo atual, abaixo da meta de 540'), txt(p.var_mom != null ? (p.var_mom >= 0 ? ' e está ' : ' e está ') : ''),
-    ...(p.var_mom != null ? [span('c_prev_kpi', 'var_mom', 'spct', p.var_mom >= 0 ? 'gc-good' : 'gc-bad'), txt(' contra o mês anterior no mesmo período. ')] : [txt('. ')]),
+  const dentro = p.projecao_efetiva >= 540;
+  parts.push(txt('A Prevident tem '), span('c_prev_kpi', 'vidas_integradas', 'int'), txt(' vidas efetivadas até ' + p.data_corte.slice(8) + '/' + p.data_corte.slice(5, 7) + ', mais '), span('c_prev_kpi', 'vidas_pendentes', 'int', 'gc-warn'), txt(' com pendência, e projeta '), span('c_prev_kpi', 'projecao_efetiva', 'int', dentro ? 'gc-good' : 'gc-bad'),
+    txt(dentro ? ' efetivadas no ritmo atual, acima da meta de 540' : ' efetivadas no ritmo atual, abaixo da meta de 540'),
+    ...(p.var_mom != null ? [txt('; o total fechado está '), span('c_prev_kpi', 'var_mom', 'spct', p.var_mom >= 0 ? 'gc-good' : 'gc-bad'), txt(' contra o mês anterior no mesmo período. ')] : [txt('. ')]),
     txt('A Simplus tem '), span('c_simp_kpi', 'vendas', 'int', 'gc-bad'), txt(' vendas de 50 na meta.'));
   el.replaceChildren(...parts); el.classList.remove('dash-skeleton');
 });
@@ -725,7 +801,8 @@ dash.draw('pacing', (el) => {
   gc.lines(el, xs, [
     { name: 'Meta', color: 'var(--cds-chart-reference)', values: d.data.map((r) => r.meta), dashed: true, endLabel: true },
     { name: 'Novembro', color: dash.colors[1], values: d.data.map((r) => r.novembro), endLabel: true },
-    { name: 'Dezembro', color: dash.colors[0], values: d.data.map((r) => r.dezembro), endLabel: true },
+    { name: 'Fechado', color: dash.colors[0], values: d.data.map((r) => r.dezembro), endLabel: true },
+    { name: 'Efetivado', color: dash.colors[2], values: d.data.map((r) => r.efetivadas), endLabel: true },
   ]);
 });
 dash.draw('meses', (el) => {
@@ -780,10 +857,18 @@ dash.draw('simpuf', (el) => {
 const cells = (tr, vals) => vals.forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
 dash.draw('ranking', (el) => {
   const d = dash.data('c_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, gc.fmt('int', r.vidas), '', gc.fmt('int', r.projecao), gc.fmt('int', r.contratos), gc.fmt('dec2', r.vidas_contrato), gc.fmt('brl0', r.mrr), gc.fmt('pct', r.pct_pagas), gc.fmt('pct', r.pct_nao_realizado), gc.fmt('pct', r.pct_folha), gc.fmt('int', r.vidas_nov), r.ufs]);
-    const td = tr.children[2];
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, gc.fmt('int', r.vidas), gc.fmt('int', r.efetivadas), '', gc.fmt('int', r.projecao), gc.fmt('int', r.contratos), gc.fmt('dec2', r.vidas_contrato), gc.fmt('brl0', r.mrr), gc.fmt('pct', r.pct_pagas), gc.fmt('pct', r.pct_nao_realizado), gc.fmt('pct', r.pct_folha), gc.fmt('int', r.vidas_nov), r.ufs]);
+    const td = tr.children[3];
     if (r.pct_meta != null) { const b = document.createElement('span'); b.className = 'gc-bar'; const t = document.createElement('span'); t.className = 't'; const i = document.createElement('i'); i.style.width = Math.min(100, r.pct_meta * 100) + '%'; i.style.background = r.projecao >= 135 ? 'var(--color-ok)' : dash.colors[0]; t.append(i); const v = document.createElement('span'); v.textContent = gc.fmt('pct', r.pct_meta); b.append(t, v); td.append(b); } else td.textContent = '—';
-    if (r.projecao != null) tr.children[3].className = r.projecao >= 135 ? 'gc-good' : 'gc-bad'; return tr; }));
+    if (r.projecao != null) tr.children[4].className = r.projecao >= 135 ? 'gc-good' : 'gc-bad'; return tr; }));
+});
+dash.draw('pendmotivo', (el) => {
+  const d = dash.data('c_pend'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.map((r) => ({ label: r.motivo, value: r.vidas, note: '· ' + gc.fmt('int', r.contas) + (r.contas === 1 ? ' conta' : ' contas'), tip: `${gc.fmt('brl0', r.mrr)} de MRR parado`, color: r.motivo === 'Venda cancelada' ? 'var(--cds-chart-muted)' : /aguardando integração/.test(r.motivo) ? dash.colors[1] : dash.colors[3] })));
+});
+dash.draw('pendvend', (el) => {
+  const d = dash.data('c_pend_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.vendedor; cells(tr, [r.vendedor, gc.fmt('int', r.fechadas), gc.fmt('int', r.efetivadas), gc.fmt('int', r.contas_pendentes), gc.fmt('int', r.vidas_pendentes), gc.fmt('pct', r.pct_efetivado), r.motivo_principal || '—']); return tr; }));
 });
 dash.draw('vdlegend', (el) => {
   const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') { el.replaceChildren(); return; }
