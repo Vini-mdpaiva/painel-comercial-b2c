@@ -115,13 +115,11 @@
   <header class="gc-head" id="topo">
     <div class="gc-eyebrow"><span>Painel executivo · Operação B2C</span><span class="gc-live">Dados até <span data-draw="corte" data-source="c_prev_kpi" data-field="data_corte" data-row="0">—</span></span></div>
     <h1>Performance comercial · Prevident e Simplus</h1>
-    <p class="gc-take" data-read lang="pt-BR"><span data-draw="take" class="dash-skeleton"></span></p>
   </header>
 
   <nav class="gc-tabs" role="tablist" aria-label="Visões">
     <button class="gc-tab" role="tab" data-tab="alavancas" aria-selected="true">Alavancas de crescimento</button>
     <button class="gc-tab" role="tab" data-tab="eficiencia" aria-selected="false">Eficiência do time</button>
-    <button class="gc-tab" role="tab" data-tab="qualidade" aria-selected="false">Qualidade dos dados</button>
   </nav>
 
   <section class="gc-sec" id="alavancas" role="tabpanel">
@@ -382,37 +380,8 @@
     </div>
   </section>
 
-  <!-- ============ QUALIDADE ============ -->
-  <section class="gc-sec" id="qualidade" role="tabpanel" hidden>
-    <h2 class="gc-h2" id="h-conc">O HubSpot registra quantas das vendas reais?</h2>
-    <div class="gc-grid">
-      <div class="gc-card" id="q-cob" data-embeddable>
-        <span class="gc-label">Contratos Prevident registrados como ganhos no HubSpot</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="cobertura" data-row="0" data-fmt="pct"></span>
-        <span class="gc-note"><span data-draw="num" data-source="c_conc" data-field="ganhos_hs" data-row="0" data-fmt="int"></span> ganhos no HubSpot contra <span data-draw="num" data-source="c_conc" data-field="contratos_exacttus" data-row="0" data-fmt="int"></span> contratos no Exacttus desde o primeiro negócio do mês no HubSpot</span>
-      </div>
-      <div class="gc-card" id="q-conv" data-embeddable>
-        <span class="gc-label">Conversão de negócio em contrato (Prevident, no mês)</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="conv_lead_contrato" data-row="0" data-fmt="pct"></span>
-        <span class="gc-note"><span data-draw="num" data-source="c_conc" data-field="leads_hs" data-row="0" data-fmt="int"></span> negócios criados no HubSpot · contratos contados no Exacttus</span>
-      </div>
-      <div class="gc-card" id="q-simp" data-embeddable>
-        <span class="gc-label">Simplus · negócios no HubSpot sem venda registrada</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_hs_vend" data-field="negocios" data-where="vendedor=Karina" data-fmt="int"></span>
-        <span class="gc-note">nenhum negócio Simplus está como ganho no HubSpot; as vendas do mês aparecem só no SimplusSys</span>
-      </div>
-    </div>
-    <div class="gc-card" id="lacunas">
-      <span class="gc-label">Lacunas que limitam o dashboard hoje</span>
-      <ul class="gc-list">
-        <li>UF e cidade não estão preenchidas nos contatos do HubSpot: a praça vem do Exacttus e do SimplusSys, então o funil não pode ser cortado por praça.</li>
-        <li>Origem, jornada e UTM quase não são preenchidas: ainda não há leitura de CAC ou conversão por canal.</li>
-        <li>Ligações e mensagens quase não são registradas nos negócios do HubSpot; a atividade real vem do Atto, que começou em 14/12.</li>
-        <li>O relatório de adesões do Exacttus só tem dados a partir de outubro de 2026, então não há comparação com dezembro de 2025 para a Prevident.</li>
-        <li>O cancelamento em até 30 dias exige o relatório de cancelados por convênio no Exacttus; por enquanto, o dashboard usa o status "Venda cancelada".</li>
-      </ul>
-    </div>
-    <details class="gc-defs" id="definicoes">
+  <p class="gc-foot">Fontes: Exacttus (vendas Prevident), SimplusSys (vendas e pré-cadastros Simplus), HubSpot (funil e perdas) e Atto (ligações). Metas do mês: Prevident 540 vidas (super meta 560, 135 por vendedor) e Simplus 50 vendas.</p>
+  <details class="gc-defs" id="definicoes">
       <summary>Definições das métricas</summary>
       <dl>
         <dt>Venda efetiva</dt><dd>Vida efetivada pelo time de vendas: integrada no BD, ou paga (cartão/PIX) ou assinada (desconto em folha) e esperando Operações. Só ficam de fora as pendências do vendedor e as canceladas. É a base da meta.</dd>
@@ -429,8 +398,6 @@
         <dt>Vendas Simplus</dt><dd>Assinaturas pela data de assinatura na Carteira do SimplusSys, nos canais App e Checkout.</dd>
       </dl>
     </details>
-  </section>
-  <p class="gc-foot">Fontes: Exacttus (vendas Prevident), SimplusSys (vendas e pré-cadastros Simplus), HubSpot (funil e perdas) e Atto (ligações). Metas do mês: Prevident 540 vidas (super meta 560, 135 por vendedor) e Simplus 50 vendas.</p>
 </div>
 
 <script>
