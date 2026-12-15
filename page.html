@@ -1,12 +1,12 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-.gc { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.gc { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
 .gc-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
 .gc-eyebrow { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
 .gc-live { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); text-transform: none; letter-spacing: 0; }
 .gc-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); }
-.gc-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.gc-head h1 { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 700; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
 .gc-take { margin: 0; font-size: calc(var(--cds-font-size-body) * 1.08); line-height: 1.55; max-width: 78ch; color: var(--color-fg); }
 .gc-take .gc-good, .gc-take .gc-bad { font-weight: var(--cds-font-weight-medium); }
 .gc-sub { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 90ch; }
@@ -29,16 +29,16 @@
 .gc-goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); flex-wrap: wrap; }
 .gc-prod { font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--color-fg-muted); }
 .gc-hero-num { display: flex; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
-.gc-mega { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.9); line-height: 1; font-variant-numeric: tabular-nums; }
+.gc-mega { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 700; font-size: calc(var(--cds-font-size-title) * 1.9); line-height: 1; font-variant-numeric: tabular-nums; }
 .gc-of { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
 .gc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; white-space: nowrap; }
 .gc-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .gc-meter { position: relative; min-height: 64px; }
 .gc-goal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
 .gc-stat { display: flex; flex-direction: column; gap: 2px; }
-.gc-stat b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+.gc-stat b { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 700; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
 .gc-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.gc-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.gc-big { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-weight: 700; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .gc-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
 .gc-good { color: var(--color-ok); } .gc-bad { color: var(--color-bad); } .gc-warn { color: var(--color-warn); }
 .gc-chart { position: relative; min-height: 220px; width: 100%; }
@@ -69,6 +69,11 @@
 .gc-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: var(--cds-font-weight-medium); }
 .gc-tag.v { background: color-mix(in srgb, var(--color-warn) 18%, transparent); color: var(--color-warn); }
 .gc-tag.o { background: color-mix(in srgb, var(--dash-c1, #2b7bd6) 18%, transparent); color: var(--dash-c1, #2b7bd6); }
+.gc, .gc svg text, .gc button, .gc select, .gc table { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; }
+.gc-delta { display: inline-flex; align-items: center; gap: 4px; font-size: var(--cds-font-size-caption); font-weight: 700; padding: 2px 8px; border-radius: 999px; align-self: flex-start; white-space: normal; line-height: 1.3; }
+.gc-delta.gc-good { background: color-mix(in srgb, var(--color-ok) 14%, transparent); }
+.gc-delta.gc-bad { background: color-mix(in srgb, var(--color-bad) 14%, transparent); }
+.gc-delta.gc-flat { color: var(--color-fg-muted); background: var(--color-panel); }
 .gc-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
 .gc-split > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; background: var(--color-bg-subtle, rgba(127,127,127,.06)); }
 .gc-split b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
@@ -112,16 +117,17 @@
     <div class="gc-hero" id="metas">
       <div class="gc-card gc-goal" id="meta-prev" data-embeddable>
         <div class="gc-goal-top">
-          <div class="gc-card-h"><span class="gc-prod">Prevident · odontológico</span><span class="gc-card-t">Vidas efetivadas (integradas no BD) contra a meta de 540</span></div>
+          <div class="gc-card-h"><span class="gc-prod">Prevident · odontológico</span><span class="gc-card-t">Vidas efetivadas pelo time de vendas contra a meta de 540</span></div>
           <span class="gc-chip" data-draw="chipprev"></span>
         </div>
-        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas efetivadas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta_efetivo" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas efetivadas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta_efetivo" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_mom_efetivadas" data-ref="ref_mes"></span>
         <div class="gc-split" id="prev-split">
-          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></b><small data-draw="compef"></small></div>
-          <div><span class="gc-label">Com pendência</span><b data-draw="num" data-source="c_prev_kpi" data-field="contas_pendentes" data-row="0" data-fmt="int"></b><small>contas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pendentes" data-row="0" data-fmt="int"></span> vidas</small></div>
+          <div><span class="gc-label">Efetivadas</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></b><small><span data-draw="num" data-source="c_prev_kpi" data-field="vidas_integradas" data-row="0" data-fmt="int"></span> já no BD · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pend_operacoes" data-row="0" data-fmt="int"></span> com Operações</small></div>
+          <div><span class="gc-label">Pendência do vendedor</span><b data-draw="num" data-source="c_prev_kpi" data-field="contas_pend_vendedor" data-row="0" data-fmt="int"></b><small>contas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_pend_vendedor" data-row="0" data-fmt="int"></span> vidas sem pagamento ou assinatura</small></div>
           <div><span class="gc-label">Total fechado</span><b data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></b><small>vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_canceladas" data-row="0" data-fmt="int"></span> canceladas</small></div>
         </div>
-        <div class="gc-meter" data-draw="meterprev" data-source="c_prev_kpi" role="img" aria-label="Barra de progresso das vidas Prevident efetivadas, pendentes, projeção efetiva, meta e super meta"></div>
+        <div class="gc-meter" data-draw="meterprev" data-source="c_prev_kpi" role="img" aria-label="Barra de progresso das vidas Prevident efetivadas, pendentes com o vendedor, projeção efetiva, meta e super meta"></div>
         <div class="gc-goal-stats">
           <div class="gc-stat"><span class="gc-label">Projeção efetiva</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao_efetiva" data-row="0" data-fmt="int" data-good-above="540"></b></div>
           <div class="gc-stat"><span class="gc-label">Projeção fechada</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao" data-row="0" data-fmt="int"></b></div>
@@ -140,36 +146,40 @@
         <div class="gc-goal-stats">
           <div class="gc-stat"><span class="gc-label">Projeção</span><b data-draw="num" data-source="c_simp_kpi" data-field="projecao" data-row="0" data-fmt="int" data-good-above="50"></b></div>
           <div class="gc-stat"><span class="gc-label">Assinaturas no mês</span><b data-draw="num" data-source="c_simp_kpi" data-field="mrr" data-row="0" data-fmt="brl0"></b></div>
-          <div class="gc-stat"><span class="gc-label">Vendas em novembro</span><b data-draw="num" data-source="c_simp_kpi" data-field="vendas_nov" data-row="0" data-fmt="int"></b></div>
+          <div class="gc-stat"><span class="gc-label">Vendas em novembro (mês inteiro)</span><b data-draw="num" data-source="c_simp_kpi" data-field="vendas_nov" data-row="0" data-fmt="int"></b></div>
         </div>
       </div>
     </div>
 
     <div class="gc-grid" id="kpis">
       <div class="gc-card" id="k-prev-mom" data-embeddable>
-        <span class="gc-label">Vidas vs. mesmo período do mês anterior</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="var_mom" data-row="0" data-fmt="spct" data-good-above="0"></span>
-        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></span> agora contra <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_nov_mp" data-row="0" data-fmt="int"></span> até o mesmo dia</span>
+        <span class="gc-label">Vidas efetivadas no mês</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas_efetivadas" data-row="0" data-fmt="int"></span>
+        <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_mom_efetivadas" data-ref="ref_mes"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="efetivadas_mes_ant_mp" data-row="0" data-fmt="int"></span> no mesmo período do mês anterior · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></span> fechadas no mês</span>
       </div>
       <div class="gc-card" id="k-prev-mrr" data-embeddable>
-        <span class="gc-label">MRR novo Prevident no mês</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="mrr" data-row="0" data-fmt="brl0"></span>
-        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="contratos" data-row="0" data-fmt="int"></span> contratos</span>
+        <span class="gc-label">MRR novo efetivado · Prevident</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="mrr_efetivado" data-row="0" data-fmt="brl0"></span>
+        <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_mom_mrr" data-ref="ref_mes"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="mrr_efetivado_mes_ant_mp" data-row="0" data-fmt="brl0"></span> no mesmo período do mês anterior · <span data-draw="num" data-source="c_prev_kpi" data-field="contratos_efetivados" data-row="0" data-fmt="int"></span> contratos</span>
       </div>
       <div class="gc-card" id="k-ticket" data-embeddable>
-        <span class="gc-label">Ticket por contrato</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="ticket_contrato" data-row="0" data-fmt="brl"></span>
-        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="vidas_contrato" data-row="0" data-fmt="dec2"></span> vidas por contrato</span>
+        <span class="gc-label">Ticket por contrato efetivado</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="ticket_efetivado" data-row="0" data-fmt="brl"></span>
+        <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_mom_ticket" data-ref="ref_mes"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="ticket_mes_ant_mp" data-row="0" data-fmt="brl"></span> no mesmo período do mês anterior · <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_contrato_efetivado" data-row="0" data-fmt="dec2"></span> vidas por contrato</span>
       </div>
       <div class="gc-card" id="k-q4" data-embeddable>
-        <span class="gc-label">Acumulado do trimestre</span>
-        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="q4_vidas" data-row="0" data-fmt="int"></span>
-        <span class="gc-note">vidas Prevident · <span data-draw="num" data-source="c_prev_kpi" data-field="q4_mrr" data-row="0" data-fmt="brl0"></span> de MRR novo</span>
+        <span class="gc-label">Acumulado do trimestre · vidas efetivadas</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="q4_efetivadas" data-row="0" data-fmt="int"></span>
+        <span class="gc-delta" data-draw="delta" data-source="c_prev_kpi" data-field="var_tri_efetivadas" data-ref="ref_tri"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="q3_efetivadas_mp" data-row="0" data-fmt="int"></span> no trimestre anterior até o mesmo ponto · <span data-draw="num" data-source="c_prev_kpi" data-field="q4_mrr_efetivado" data-row="0" data-fmt="brl0"></span> de MRR efetivado</span>
       </div>
       <div class="gc-card" id="k-conv" data-embeddable>
         <span class="gc-label">Conversão negócio → contrato</span>
         <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="conv_lead_contrato" data-row="0" data-fmt="pct"></span>
-        <span class="gc-note">Prevident, negócios do HubSpot no mês</span>
+        <span class="gc-note">Prevident, negócios do HubSpot no mês · sem comparação: o HubSpot começou a ser usado em dezembro</span>
       </div>
     </div>
     <div class="gc-grid2">
@@ -189,33 +199,27 @@
       <div class="gc-card" id="pend-resp-v" data-embeddable data-source="c_pend_resp">
         <span class="gc-label">Com o vendedor</span>
         <b data-draw="num" data-source="c_pend_resp" data-field="contas" data-row="0" data-fmt="int"></b>
-        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="0" data-fmt="int"></span> vidas no mês · cartão/PIX sem pagamento ou folha sem assinatura</small>
+        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="0" data-fmt="int"></span> vidas no mês · cartão/PIX sem pagamento ou folha sem assinatura · descontadas das efetivadas</small>
       </div>
       <div class="gc-card" id="pend-resp-o" data-embeddable data-source="c_pend_resp">
-        <span class="gc-label">Com Operações</span>
+        <span class="gc-label">Com Operações (relatório operacional)</span>
         <b data-draw="num" data-source="c_pend_resp" data-field="contas" data-row="1" data-fmt="int"></b>
-        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="1" data-fmt="int"></span> vidas no mês · pagas ou assinadas e ainda não integradas</small>
+        <small><span data-draw="num" data-source="c_pend_resp" data-field="vidas" data-row="1" data-fmt="int"></span> vidas no mês · pagas ou assinadas, ainda fora do BD · já contam como efetivadas: pendência operacional</small>
       </div>
     </div>
     <div class="gc-card" id="pend-motivo" data-embeddable data-source="c_pend">
-      <div class="gc-card-h"><span class="gc-card-t">O que está segurando a integração · Prevident</span><span class="gc-card-s">Vidas do mês fora do BD por motivo; laranja é do vendedor, azul é de Operações. Clique num motivo para ver as contas</span></div>
+      <div class="gc-card-h"><span class="gc-card-t">O que está segurando a integração · Prevident</span><span class="gc-card-s">Vidas do mês fora do BD por motivo; laranja é do vendedor e sai das efetivadas, azul é de Operações e já conta como efetivada</span></div>
       <div class="gc-chart gc-short dash-skeleton" data-draw="pendmotivo" role="img" aria-label="Vidas pendentes por motivo e responsável"></div>
     </div>
     <div class="gc-card" id="pend-vend" data-embeddable>
-      <div class="gc-card-h"><span class="gc-card-t">Pendências por vendedor</span><span class="gc-card-s">Mês atual: o que o vendedor precisa resolver e o que está com Operações. Clique num vendedor para ver as contas</span></div>
+      <div class="gc-card-h"><span class="gc-card-t">Pendências por vendedor</span><span class="gc-card-s">Mês atual: o que o vendedor precisa resolver e o que já passou para Operações</span></div>
       <div class="gc-tw">
         <table class="gc-table gc-list" data-source="c_pend_vend" data-row-key="vendedor">
           <thead><tr><th data-field="vendedor" class="gc-l">Vendedor</th><th data-field="fechadas">Fechadas</th><th data-field="efetivadas">Efetivadas</th><th data-field="pct_efetivado">% efetivado</th><th data-field="contas_vendedor">Contas com o vendedor</th><th data-field="vidas_vendedor">Vidas com o vendedor</th><th data-field="contas_operacoes">Contas com Operações</th><th data-field="motivo_principal" class="gc-l">Motivo principal</th></tr></thead>
           <tbody data-draw="pendvend"></tbody>
         </table>
       </div>
-      <span class="gc-note">Regra: venda no cartão ou PIX precisa estar PAGA; venda em desconto em folha precisa estar ASSINADA. Até aí é do vendedor. Paga ou assinada e não integrada no BD é de Operações.</span>
-    </div>
-    <div class="gc-card" id="pend-contas" data-embeddable data-source="c_pend_contas">
-      <div class="gc-card-h"><span class="gc-card-t">Contas pendentes</span><span class="gc-card-s">Todas as contas ainda fora do BD desde o início da janela (não só o mês). Clique numa conta para ver os dados do cliente; os botões exportam o que estiver filtrado</span></div>
-      <div class="gc-filters" data-draw="pendfiltros"></div>
-      <div class="gc-tw" data-draw="pendlista"></div>
-      <div data-draw="pendcopy"></div>
+      <span class="gc-note">Regra: venda no cartão ou PIX precisa estar PAGA; venda em desconto em folha precisa estar ASSINADA. Até aí é do vendedor. Paga ou assinada e não integrada no BD é de Operações e já conta como efetivada para vendas.</span>
     </div>
 
     <h2 class="gc-h2" id="h-comp">Composição das vidas <small>contas novas, dependentes vendidos junto e inclusões em contas que já existiam</small></h2>
@@ -400,9 +404,11 @@
     <details class="gc-defs" id="definicoes">
       <summary>Definições das métricas</summary>
       <dl>
-        <dt>Venda efetiva</dt><dd>Vida com Integração BD = INTEGRADO no Exacttus. É a base da meta. "Total fechado" inclui também as vendas com pendência e as canceladas.</dd>
+        <dt>Venda efetiva</dt><dd>Vida efetivada pelo time de vendas: integrada no BD, ou paga (cartão/PIX) ou assinada (desconto em folha) e esperando Operações. Só ficam de fora as pendências do vendedor e as canceladas. É a base da meta.</dd>
+        
         <dt>Pendência e responsável</dt><dd>Venda fechada ainda não integrada no BD. É do vendedor quando a venda no cartão ou PIX não está PAGA, a venda em desconto em folha (ou margem) não está ASSINADA, ou não há forma de pagamento. Paga ou assinada e não integrada é de Operações (enviada ao BD ou ainda não enviada). Venda cancelada fica à parte.</dd>
-        <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de integração dos dois meses anteriores (hoje cerca de 89%).</dd>
+        <dt>Projeção efetiva</dt><dd>Projeção do total fechado, sem as canceladas, × taxa de efetivação dos dois meses anteriores (efetivadas ÷ fechadas não canceladas, hoje cerca de 91%).</dd>
+        <dt>Comparações</dt><dd>Sempre no mesmo período: o mês atual do dia 1 até a data de corte contra o mês anterior do dia 1 até o mesmo dia; o trimestre até hoje contra o trimestre anterior até o mesmo mês e dia. Assim um mês aberto não é comparado com um mês fechado.</dd>
         <dt>Conta nova, dependente de conta nova e inclusão</dt><dd>Cada titular é uma conta nova. O dependente cujo titular aderiu até 3 dias antes conta como dependente de conta nova; o que entrou depois disso, ou cujo titular aderiu antes da janela do relatório (dois meses antes do atual), conta como inclusão em conta existente. A ligação é pelo CPF do titular.</dd>
         <dt>Vidas</dt><dd>Beneficiários (titulares e dependentes) com adesão no período, pelo relatório de Adesões do Exacttus.</dd>
         <dt>Contratos</dt><dd>Titulares com adesão no período; cada titular é uma venda.</dd>
@@ -448,9 +454,9 @@ for (const id of ['hs_owner_stage', 'hs_dia', 'hs_perda_prev', 'hs_perda_simp'])
 // ---------- Cálculos ----------
 dash.calc('c_prev_kpi', {
   title: 'Prevident: resultado, ritmo e projeção do mês',
-  description: 'Vidas, contratos e MRR de dezembro somados por dia; projeção pelo ritmo por dia útil; comparação com novembro até o mesmo dia e acumulado do Q4.',
-  inputs: ['prev_diario', 'prev_pendencias'],
-  fn: (diario, pend) => {
+  description: 'Vidas, contratos e MRR do mês por dia. Efetivada para vendas = integrada no BD ou pendente só com Operações (paga ou assinada); não conta pendência do vendedor nem cancelada. Projeção pelo ritmo por dia útil; comparação com o mês anterior do dia 1 até o mesmo dia e com o trimestre anterior até o mesmo ponto.',
+  inputs: ['prev_diario', 'prev_pendencias', 'prev_tri_anterior'],
+  fn: (diario, pend, tri) => {
     const META = 540;
     const n = (v) => Number(v) || 0;
     const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
@@ -461,7 +467,7 @@ dash.calc('c_prev_kpi', {
     const pc = pend.filter((r) => r.mes === cur), pcAtivas = pc.filter((r) => r.motivo !== 'Venda cancelada');
     const ant2 = meses.filter((m) => m < cur).slice(-2);
     const baseHist = d3.sum(diario.filter((r) => ant2.includes(r.mes)), (r) => n(r.vidas)) - d3.sum(pend.filter((r) => ant2.includes(r.mes) && r.motivo === 'Venda cancelada'), (r) => n(r.vidas));
-    const taxa = baseHist ? d3.sum(diario.filter((r) => ant2.includes(r.mes)), (r) => n(r.vidas_integradas)) / baseHist : 1;
+    const taxa = baseHist ? d3.sum(diario.filter((r) => ant2.includes(r.mes)), (r) => n(r.vidas_efetivadas)) / baseHist : 1;
     const corte = d3.max(dez, (r) => n(r.dia)) || 0;
     const DU_DEZ = du(cur), duc = du(cur, corte);
     const vidas = d3.sum(dez, (r) => n(r.vidas)), contratos = d3.sum(dez, (r) => n(r.contratos)), mrr = d3.sum(dez, (r) => n(r.mrr));
@@ -469,14 +475,39 @@ dash.calc('c_prev_kpi', {
     const ritmo = duc ? vidas / duc : 0;
     const projecao = Math.round(ritmo * DU_DEZ);
     const integ = d3.sum(dez, (r) => n(r.vidas_integradas)), contInteg = d3.sum(dez, (r) => n(r.contratos_integrados)), mrrInteg = d3.sum(dez, (r) => n(r.mrr_integrado));
+    const ef = d3.sum(dez, (r) => n(r.vidas_efetivadas)), contEf = d3.sum(dez, (r) => n(r.contratos_efetivados)), mrrEf = d3.sum(dez, (r) => n(r.mrr_efetivado));
+    const pv = pc.filter((r) => r.responsavel === 'Vendedor'), po = pc.filter((r) => r.responsavel === 'Operações');
+    // Mesmo período do mês anterior: do dia 1 até o mesmo dia do mês (ex.: 1 a 15/nov contra 1 a 15/dez)
+    const novMp = nov.filter((r) => n(r.dia) <= corte);
+    const efNov = d3.sum(novMp, (r) => n(r.vidas_efetivadas)), mrrEfNov = d3.sum(novMp, (r) => n(r.mrr_efetivado)), contEfNov = d3.sum(novMp, (r) => n(r.contratos_efetivados));
+    const mrrNov = d3.sum(novMp, (r) => n(r.mrr)), contNov = d3.sum(novMp, (r) => n(r.contratos));
+    // Trimestre: acumulado até hoje contra o trimestre anterior até o mesmo ponto (mesmo mês do trimestre e mesmo dia)
+    const mq = (+cur.slice(5) - 1) % 3;
+    const triMp = tri.filter((r) => { const mm = (+r.data.slice(5, 7) - 1) % 3, dd = +r.data.slice(8, 10); return mm < mq || (mm === mq && dd <= corte); });
+    const q4Ef = d3.sum(q4, (r) => n(r.vidas_efetivadas)), q4MrrEf = d3.sum(q4, (r) => n(r.mrr_efetivado));
+    const q3Ef = d3.sum(triMp, (r) => n(r.vidas_efetivadas)), q3MrrEf = d3.sum(triMp, (r) => n(r.mrr_efetivado));
+    const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const triFim = tri.length ? d3.max(tri, (r) => r.data) : null;
+    const varr = (a, b) => b ? a / b - 1 : null;
     const canc = d3.sum(pc.filter((r) => r.motivo === 'Venda cancelada'), (r) => n(r.vidas));
     const projEf = Math.round((projecao - canc) * taxa);
+    const tkt = contEf ? mrrEf / contEf : null, tktNov = contEfNov ? mrrEfNov / contEfNov : null;
     return [{
       data_corte: cur + '-' + String(corte).padStart(2, '0'), vidas, contratos, mrr: Math.round(mrr * 100) / 100,
       pct_meta: vidas / META, falta: Math.max(0, META - vidas), dias_uteis_decorridos: duc, dias_uteis_mes: DU_DEZ,
       ritmo_dia: Math.round(ritmo * 10) / 10, projecao,
       necessario_dia: DU_DEZ - duc > 0 ? Math.round(Math.max(0, META / taxa + canc - vidas) / (DU_DEZ - duc) * 10) / 10 : 0,
       vidas_nov_mp: vidasNovMp, var_mom: vidasNovMp ? vidas / vidasNovMp - 1 : null,
+      ref_mes: '1 a ' + corte + '/' + MES[+ant.slice(5) - 1], ref_tri: triFim ? 'Q' + Math.ceil(+triFim.slice(5, 7) / 3) + ' até ' + corte + '/' + MES[+triFim.slice(5, 7) - 1] : null,
+      vidas_efetivadas: ef, contratos_efetivados: contEf, mrr_efetivado: Math.round(mrrEf * 100) / 100,
+      efetivadas_mes_ant_mp: efNov, var_mom_efetivadas: varr(ef, efNov),
+      mrr_efetivado_mes_ant_mp: Math.round(mrrEfNov), var_mom_mrr: varr(mrrEf, mrrEfNov),
+      mrr_mes_ant_mp: Math.round(mrrNov), contratos_mes_ant_mp: contNov,
+      ticket_efetivado: tkt ? Math.round(tkt * 100) / 100 : null, ticket_mes_ant_mp: tktNov ? Math.round(tktNov * 100) / 100 : null, var_mom_ticket: tkt && tktNov ? tkt / tktNov - 1 : null,
+      vidas_contrato_efetivado: contEf ? Math.round(ef / contEf * 100) / 100 : null,
+      q4_efetivadas: q4Ef, q4_mrr_efetivado: Math.round(q4MrrEf), q3_efetivadas_mp: q3Ef, q3_mrr_efetivado_mp: Math.round(q3MrrEf), var_tri_efetivadas: triMp.length ? varr(q4Ef, q3Ef) : null, var_tri_mrr: triMp.length ? varr(q4MrrEf, q3MrrEf) : null,
+      vidas_pend_vendedor: d3.sum(pv, (r) => n(r.vidas)), contas_pend_vendedor: d3.sum(pv, (r) => n(r.contratos)),
+      vidas_pend_operacoes: d3.sum(po, (r) => n(r.vidas)), contas_pend_operacoes: d3.sum(po, (r) => n(r.contratos)),
       vidas_contrato: contratos ? Math.round(vidas / contratos * 100) / 100 : null,
       ticket_contrato: contratos ? Math.round(mrr / contratos * 100) / 100 : null,
       q4_vidas: d3.sum(q4, (r) => n(r.vidas)), q4_mrr: Math.round(d3.sum(q4, (r) => n(r.mrr))),
@@ -485,21 +516,21 @@ dash.calc('c_prev_kpi', {
       vidas_pendentes: d3.sum(pcAtivas, (r) => n(r.vidas)), contas_pendentes: d3.sum(pcAtivas, (r) => n(r.contratos)),
       mrr_pendente: Math.round(d3.sum(pcAtivas, (r) => n(r.mrr))), vidas_canceladas: canc,
       pct_integrado: vidas ? integ / vidas : null, taxa_integracao_hist: Math.round(taxa * 1000) / 1000,
-      pct_meta_efetivo: integ / META, falta_efetiva: Math.max(0, META - integ), projecao_efetiva: projEf,
+      pct_meta_efetivo: ef / META, falta_efetiva: Math.max(0, META - ef), projecao_efetiva: projEf,
     }];
   },
 });
 
 dash.calc('c_comp', {
   title: 'Composição das vidas do mês',
-  description: 'Vidas do mês por origem: titular de conta nova, dependente que entrou junto com a conta nova (até 3 dias depois do titular) e inclusão de dependente em conta que já existia. Fechadas, efetivadas (integradas no BD), MRR e o mesmo período do mês anterior não entram aqui: o mês anterior é o mês inteiro.',
+  description: 'Vidas do mês por origem: titular de conta nova, dependente que entrou junto com a conta nova (até 3 dias depois do titular) e inclusão de dependente em conta que já existia. Fechadas, efetivadas pelo time de vendas, MRR e o mesmo período do mês anterior não entram aqui: o mês anterior é o mês inteiro.',
   inputs: ['prev_composicao'],
   fn: (comp) => {
     const meses = [...new Set(comp.map((r) => r.mes))].sort(), cur = meses[meses.length - 1], ant = meses[meses.length - 2];
     const TIPOS = ['Conta nova (titular)', 'Dependente de conta nova', 'Inclusão em conta existente'];
     const sum = (mes, t, f) => d3.sum(comp.filter((r) => r.mes === mes && r.tipo === t), (r) => +r[f]);
     const tot = d3.sum(comp.filter((r) => r.mes === cur), (r) => +r.vidas);
-    return TIPOS.map((t) => ({ tipo: t, vidas: sum(cur, t, 'vidas'), efetivadas: sum(cur, t, 'vidas_integradas'), mrr: Math.round(sum(cur, t, 'mrr')), fatia: tot ? sum(cur, t, 'vidas') / tot : null, vidas_mes_anterior: ant ? sum(ant, t, 'vidas') : null }));
+    return TIPOS.map((t) => ({ tipo: t, vidas: sum(cur, t, 'vidas'), efetivadas: sum(cur, t, 'vidas_efetivadas'), mrr: Math.round(sum(cur, t, 'mrr')), fatia: tot ? sum(cur, t, 'vidas') / tot : null, vidas_mes_anterior: ant ? sum(ant, t, 'vidas') : null }));
   },
 });
 
@@ -520,7 +551,7 @@ dash.calc('c_comp_vend', {
     return d3.rollups(comp.filter((r) => r.mes === cur), (v) => {
       const g = (t, f) => d3.sum(v.filter((r) => r.tipo === t), (r) => +r[f]);
       const contas = g('Conta nova (titular)', 'vidas'), dep = g('Dependente de conta nova', 'vidas');
-      return { contas, contas_efetivadas: g('Conta nova (titular)', 'vidas_integradas'), dep_novas: dep, inclusoes: g('Inclusão em conta existente', 'vidas'), inclusoes_efetivadas: g('Inclusão em conta existente', 'vidas_integradas'), dep_por_conta: contas ? dep / contas : null, efetivadas: d3.sum(v, (r) => +r.vidas_integradas) };
+      return { contas, contas_efetivadas: g('Conta nova (titular)', 'vidas_efetivadas'), dep_novas: dep, inclusoes: g('Inclusão em conta existente', 'vidas'), inclusoes_efetivadas: g('Inclusão em conta existente', 'vidas_efetivadas'), dep_por_conta: contas ? dep / contas : null, efetivadas: d3.sum(v, (r) => +r.vidas_integradas) };
     }, (r) => r.vendedor).map(([vendedor, o]) => ({ vendedor, ...o })).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.contas - a.contas);
   },
 });
@@ -548,7 +579,7 @@ dash.calc('c_pend_resp', {
 
 dash.calc('c_pend_vend', {
   title: 'Fechado, efetivado e pendente por vendedor',
-  description: 'Por vendedor no mês: vidas fechadas e integradas no BD, contas e vidas pendentes com o próprio vendedor, contas pendentes com Operações e o principal motivo.',
+  description: 'Por vendedor no mês: vidas fechadas e efetivadas (integradas ou só com Operações), contas e vidas pendentes com o próprio vendedor, contas pendentes com Operações e o principal motivo.',
   inputs: ['prev_vendedor_mes', 'prev_pendencias'],
   fn: (vm, pend) => {
     const cur = d3.max(vm, (r) => r.mes);
@@ -556,16 +587,9 @@ dash.calc('c_pend_vend', {
       const p = pend.filter((x) => x.mes === cur && x.vendedor === r.vendedor && x.responsavel !== '—');
       const pv = p.filter((x) => x.responsavel === 'Vendedor'), po = p.filter((x) => x.responsavel === 'Operações');
       const top = d3.rollups(p, (v) => d3.sum(v, (x) => +x.vidas), (x) => x.motivo).sort((a, b) => b[1] - a[1])[0];
-      return { vendedor: r.vendedor, fechadas: +r.vidas, efetivadas: +r.vidas_integradas, pct_efetivado: +r.vidas ? +r.vidas_integradas / +r.vidas : null, contas_vendedor: d3.sum(pv, (x) => +x.contratos), vidas_vendedor: d3.sum(pv, (x) => +x.vidas), contas_operacoes: d3.sum(po, (x) => +x.contratos), vidas_operacoes: d3.sum(po, (x) => +x.vidas), motivo_principal: top ? top[0] : '' };
+      return { vendedor: r.vendedor, fechadas: +r.vidas, efetivadas: +r.vidas_efetivadas, pct_efetivado: +r.vidas ? +r.vidas_efetivadas / +r.vidas : null, contas_vendedor: d3.sum(pv, (x) => +x.contratos), vidas_vendedor: d3.sum(pv, (x) => +x.vidas), contas_operacoes: d3.sum(po, (x) => +x.contratos), vidas_operacoes: d3.sum(po, (x) => +x.vidas), motivo_principal: top ? top[0] : '' };
     }).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.vidas_vendedor - a.vidas_vendedor);
   },
-});
-
-dash.calc('c_pend_contas', {
-  title: 'Contas pendentes com dados do cliente',
-  description: 'Uma linha por conta (titular) com vida ainda fora do BD, desde o início da janela: vendedor, responsável, motivo, contato do cliente, plano, pagamento, assinatura e link de pagamento. CPF mascarado. Mais recentes primeiro.',
-  inputs: ['prev_pend_contas'],
-  fn: (pc) => pc.map((r) => ({ ...r, vidas_pendentes: +r.vidas_pendentes })).sort((a, b) => d3.descending(a.data_adesao, b.data_adesao)),
 });
 
 dash.calc('c_pacing', {
@@ -576,7 +600,7 @@ dash.calc('c_pacing', {
     const n = (v) => Number(v) || 0;
     const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
     const byDay = (mes, f = 'vidas') => { const m = new Map(); diario.filter((r) => r.mes === mes).forEach((r) => m.set(n(r.dia), (m.get(n(r.dia)) || 0) + n(r[f]))); return m; };
-    const dez = byDay(cur), nov = byDay(ant), dezI = byDay(cur, 'vidas_integradas');
+    const dez = byDay(cur), nov = byDay(ant), dezI = byDay(cur, 'vidas_efetivadas');
     const corte = d3.max([...dez.keys()]) || 0;
     const [Y, M] = cur.split('-').map(Number), fim = new Date(Date.UTC(Y, M, 0)).getUTCDate(), fimAnt = new Date(Date.UTC(Y, M - 1, 0)).getUTCDate(), tot = du(cur);
     const out = []; let ad = 0, an = 0, ai = 0;
@@ -630,7 +654,7 @@ dash.calc('c_vend', {
     return vm.filter((r) => r.mes === cur).map((r) => {
       const s = st.find((x) => x.vendedor === r.vendedor) || {};
       const nov = vm.find((x) => x.mes === ant && x.vendedor === r.vendedor);
-      const vidas = +r.vidas, ef = +r.vidas_integradas || 0, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
+      const vidas = +r.vidas, ef = +r.vidas_efetivadas || 0, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
       const time = r.vendedor !== 'Outros';
       return {
         vendedor: r.vendedor, vidas, efetivadas: ef, contratos: +r.contratos, mrr: +r.mrr,
@@ -893,7 +917,7 @@ const meter = (id, meta, superMeta, field, pendField, projField = 'projecao') =>
     .on('pointermove', (ev) => { const b = el.getBoundingClientRect(); tip.textContent = `${pend ? 'Efetivado' : 'Realizado'} ${gc.fmt('int', real)}${pend ? ' · pendentes ' + gc.fmt('int', pend) : ''} · projeção ${gc.fmt('int', proj)} · esperado hoje ${gc.fmt('int', esperado)} · meta ${gc.fmt('int', meta)}`; tip.hidden = false; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '-30px'; })
     .on('pointerleave', () => { tip.hidden = true; });
 };
-dash.draw('meterprev', meter('c_prev_kpi', 540, 560, 'vidas_integradas', 'vidas_pendentes', 'projecao_efetiva'));
+dash.draw('meterprev', meter('c_prev_kpi', 540, 560, 'vidas_efetivadas', 'vidas_pend_vendedor', 'projecao_efetiva'));
 dash.draw('metersimp', meter('c_simp_kpi', 50, null, 'vendas'));
 // ---------- Frase de abertura ----------
 dash.draw('take', (el) => {
@@ -904,9 +928,9 @@ dash.draw('take', (el) => {
   const span = (src, field, fmt, cls) => { const e = document.createElement('span'); e.dataset.source = src; e.dataset.field = field; e.dataset.row = '0'; e.textContent = gc.fmt(fmt, p && src === 'c_prev_kpi' ? p[field] : s[field]); if (cls) e.className = cls; return e; };
   const txt = (t) => document.createTextNode(t);
   const dentro = p.projecao_efetiva >= 540;
-  parts.push(txt('A Prevident tem '), span('c_prev_kpi', 'vidas_integradas', 'int'), txt(' vidas efetivadas até ' + p.data_corte.slice(8) + '/' + p.data_corte.slice(5, 7) + ', mais '), span('c_prev_kpi', 'vidas_pendentes', 'int', 'gc-warn'), txt(' com pendência, e projeta '), span('c_prev_kpi', 'projecao_efetiva', 'int', dentro ? 'gc-good' : 'gc-bad'),
+  parts.push(txt('A Prevident tem '), span('c_prev_kpi', 'vidas_efetivadas', 'int'), txt(' vidas efetivadas pelo time até ' + p.data_corte.slice(8) + '/' + p.data_corte.slice(5, 7) + ', mais '), span('c_prev_kpi', 'vidas_pend_vendedor', 'int', 'gc-warn'), txt(' com pendência do vendedor, e projeta '), span('c_prev_kpi', 'projecao_efetiva', 'int', dentro ? 'gc-good' : 'gc-bad'),
     txt(dentro ? ' efetivadas no ritmo atual, acima da meta de 540' : ' efetivadas no ritmo atual, abaixo da meta de 540'),
-    ...(p.var_mom != null ? [txt('; o total fechado está '), span('c_prev_kpi', 'var_mom', 'spct', p.var_mom >= 0 ? 'gc-good' : 'gc-bad'), txt(' contra o mês anterior no mesmo período. ')] : [txt('. ')]),
+    ...(p.var_mom_efetivadas != null ? [txt('; está '), (() => { const e = document.createElement('span'); e.className = p.var_mom_efetivadas >= 0 ? 'gc-good' : 'gc-bad'; e.textContent = gc.fmt('pct', Math.abs(p.var_mom_efetivadas)) + (p.var_mom_efetivadas >= 0 ? ' à frente' : ' atrás'); return e; })(), txt(' de ' + p.ref_mes + ', no mesmo período. ')] : [txt('. ')]),
     txt('A Simplus tem '), span('c_simp_kpi', 'vendas', 'int', 'gc-bad'), txt(' vendas de 50 na meta.'));
   el.replaceChildren(...parts); el.classList.remove('dash-skeleton');
 });
@@ -1006,135 +1030,27 @@ dash.draw('compvend', (el) => {
   const d = dash.data('c_comp_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
   el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.vendedor; cells(tr, [r.vendedor, `${gc.fmt('int', r.contas)} (${gc.fmt('int', r.contas_efetivadas)})`, gc.fmt('int', r.dep_novas), gc.fmt('dec2', r.dep_por_conta), `${gc.fmt('int', r.inclusoes)} (${gc.fmt('int', r.inclusoes_efetivadas)})`, gc.fmt('int', r.efetivadas)]); return tr; }));
 });
-const RESPCOR = { Vendedor: 'var(--color-warn)', 'Operações': () => dash.colors[1] };
-const pendState = { resp: '', vend: '', motivo: '', mes: '', open: '' };
-const pendSet = (patch) => { Object.assign(pendState, patch, { open: '' }); renderPend(); const c = document.getElementById('pend-contas'); if (c && patch && !patch.silent) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-let pendEls = {};
-const pendRows = () => { const d = dash.data('c_pend_contas'); return d.status === 'ok' ? d.data.filter((r) => (!pendState.resp || r.responsavel === pendState.resp) && (!pendState.vend || r.vendedor === pendState.vend) && (!pendState.motivo || r.motivo === pendState.motivo) && (!pendState.mes || r.mes === pendState.mes)) : null; };
-const renderPend = () => { if (pendEls.filtros) drawPendFiltros(pendEls.filtros); if (pendEls.lista) drawPendLista(pendEls.lista); };
-
 dash.draw('pendmotivo', (el) => {
   const d = dash.data('c_pend'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
-  gc.hbars(el, d.data.map((r) => ({ label: r.motivo, value: r.vidas, note: '· ' + gc.fmt('int', r.contas) + (r.contas === 1 ? ' conta' : ' contas'), tip: `${r.responsavel === '—' ? 'Cancelada' : 'Responsável: ' + r.responsavel} · ${gc.fmt('brl0', r.mrr)} de MRR parado`, color: r.responsavel === 'Vendedor' ? 'var(--color-warn)' : r.responsavel === 'Operações' ? dash.colors[1] : 'var(--cds-chart-muted)' })));
-  const cur = dash.data('prev_pendencias').status === 'ok' ? d3.max(dash.data('prev_pendencias').data, (r) => r.mes) : '';
-  el.style.cursor = 'pointer';
-  el.onclick = (ev) => { const t = ev.target.closest('[data-i]'); let i = t ? +t.dataset.i : -1;
-    if (i < 0) { const rows = [...el.querySelectorAll('svg g')].filter((g) => g.querySelector('rect')); const y = ev.clientY; rows.forEach((g, k) => { const b = g.getBoundingClientRect(); if (y >= b.top - 4 && y <= b.bottom + 4) i = k; }); }
-    const r = d.data[i]; if (r && r.responsavel !== '—') pendSet({ motivo: r.motivo, resp: '', vend: '', mes: cur }); };
+  gc.hbars(el, d.data.map((r) => ({ label: r.motivo, value: r.vidas, note: '· ' + gc.fmt('int', r.contas) + (r.contas === 1 ? ' conta' : ' contas'), tip: `${r.responsavel === '—' ? 'Cancelada' : 'Responsável: ' + r.responsavel} · ${gc.fmt('brl0', r.mrr)} de MRR`, color: r.responsavel === 'Vendedor' ? 'var(--color-warn)' : r.responsavel === 'Operações' ? dash.colors[1] : 'var(--cds-chart-muted)' })));
 });
 dash.draw('pendvend', (el) => {
   const d = dash.data('c_pend_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
-  const cur = dash.data('prev_pendencias').status === 'ok' ? d3.max(dash.data('prev_pendencias').data, (r) => r.mes) : '';
-  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.vendedor; tr.className = 'gc-click'; tr.title = 'Ver as contas pendentes de ' + r.vendedor;
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.vendedor;
     cells(tr, [r.vendedor, gc.fmt('int', r.fechadas), gc.fmt('int', r.efetivadas), gc.fmt('pct', r.pct_efetivado), gc.fmt('int', r.contas_vendedor), gc.fmt('int', r.vidas_vendedor), gc.fmt('int', r.contas_operacoes), r.motivo_principal || '—']);
     tr.children[0].className = 'gc-l'; tr.children[7].className = 'gc-l';
     if (r.vidas_vendedor) tr.children[5].className = 'gc-warn';
-    tr.onclick = () => pendSet({ vend: r.vendedor, resp: '', motivo: '', mes: cur }); return tr; }));
+    return tr; }));
 });
-
-const opt = (sel, val, label, cur) => { const o = document.createElement('option'); o.value = val; o.textContent = label; if (val === cur) o.selected = true; sel.append(o); };
-const drawPendFiltros = (el) => {
-  const d = dash.data('c_pend_contas');
-  if (d.status !== 'ok') { el.replaceChildren(); return; }
-  const mk = (key, label, vals, fmt = (x) => x) => { const s = document.createElement('select'); s.setAttribute('aria-label', label); opt(s, '', label + ': todos', pendState[key]); vals.forEach((v) => opt(s, v, fmt(v), pendState[key])); s.onchange = () => pendSet({ [key]: s.value, silent: true }); return s; };
-  const uniq = (f) => [...new Set(d.data.map((r) => r[f]))].filter(Boolean).sort();
-  const acts = document.createElement('div'); acts.className = 'gc-actions';
-  const b1 = document.createElement('button'); b1.className = 'gc-btn gc-primary'; b1.textContent = 'Baixar planilha por vendedor'; b1.onclick = () => exportXlsx();
-  const b2 = document.createElement('button'); b2.className = 'gc-btn'; b2.textContent = 'Copiar resumo para o Teams'; b2.onclick = () => copyTeams();
-  acts.append(b1, b2);
-  const clear = document.createElement('button'); clear.className = 'gc-btn'; clear.textContent = 'Limpar filtros'; clear.onclick = () => pendSet({ resp: '', vend: '', motivo: '', mes: '', silent: true });
-  el.replaceChildren(mk('resp', 'Responsável', ['Vendedor', 'Operações']), mk('vend', 'Vendedor', uniq('vendedor')), mk('motivo', 'Motivo', uniq('motivo')), mk('mes', 'Mês', uniq('mes'), (m) => gc.mesNome(m)), clear, acts);
-};
-dash.draw('pendfiltros', (el) => { pendEls.filtros = el; drawPendFiltros(el); });
-
-const fmtData = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
-const drawPendLista = (el) => {
-  const d = dash.data('c_pend_contas');
-  if (d.status !== 'ok') { const p = document.createElement('p'); p.className = 'gc-note'; p.textContent = d.status === 'missing' ? 'A lista nominal de contas fica só no painel privado do Claude, para os dados dos clientes não saírem dele.' : 'Carregando contas…'; el.replaceChildren(p); return; }
-  const rows = pendRows();
-  const t = document.createElement('table'); t.className = 'gc-table gc-list';
-  const hd = ['Adesão', 'Cliente', 'Vendedor', 'Responsável', 'Motivo', 'Vidas', 'Celular'];
-  const thead = document.createElement('thead'), htr = document.createElement('tr');
-  hd.forEach((h, i) => { const th = document.createElement('th'); th.textContent = h; if (i !== 5) th.className = 'gc-l'; htr.append(th); }); thead.append(htr);
-  const tb = document.createElement('tbody');
-  rows.forEach((r, i) => {
-    const id = r.cpf + r.data_adesao + r.nome;
-    const tr = document.createElement('tr'); tr.className = 'gc-click'; tr.dataset.key = id;
-    const tag = document.createElement('span'); tag.className = 'gc-tag ' + (r.responsavel === 'Vendedor' ? 'v' : 'o'); tag.textContent = r.responsavel;
-    cells(tr, [fmtData(r.data_adesao), r.nome, r.vendedor, '', r.motivo, gc.fmt('int', r.vidas_pendentes), r.celular]);
-    [...tr.children].forEach((td, k) => { if (k !== 5) td.className = 'gc-l'; }); tr.children[3].append(tag);
-    tr.onclick = () => { pendState.open = pendState.open === id ? '' : id; drawPendLista(el); };
-    tb.append(tr);
-    if (pendState.open === id) {
-      const dr = document.createElement('tr'); dr.className = 'gc-detail'; const td = document.createElement('td'); td.colSpan = hd.length;
-      const dl = document.createElement('dl');
-      [['CPF', r.cpf], ['Celular', r.celular], ['E-mail', r.email], ['Plano', r.plano], ['Forma de pagamento', r.forma_pagamento], ['Status do pagamento', r.status_pagamento], ['Status da assinatura', r.status_assinatura], ['Contas na venda', r.tipo], ['Enviado ao BD', r.enviado_bd]].forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v || '—'; dl.append(dt, dd); });
-      if (r.link_pagamento) { const dt = document.createElement('dt'); dt.textContent = 'Link de pagamento'; const dd = document.createElement('dd'); const a = document.createElement('a'); a.href = r.link_pagamento; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'abrir'; dd.append(a); dl.append(dt, dd); }
-      td.append(dl); dr.append(td); tb.append(dr);
-    }
-  });
-  t.append(thead, tb);
-  const n = document.createElement('p'); n.className = 'gc-note';
-  n.textContent = `${gc.fmt('int', rows.length)} contas · ${gc.fmt('int', d3.sum(rows, (r) => r.vidas_pendentes))} vidas` + (rows.length ? '' : ' · nenhuma conta com esses filtros');
-  el.replaceChildren(n, t);
-};
-dash.draw('pendlista', (el) => { pendEls.lista = el; drawPendLista(el); });
-dash.draw('pendcopy', (el) => { pendEls.copy = el; });
-
-// ----- Exportação: planilha .xlsx (uma aba por vendedor) e resumo para o Teams -----
-const xmlEsc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
-const colL = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
-const sheetXml = (rows) => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' + rows[0].map((_, i) => `<col min="${i + 1}" max="${i + 1}" width="${Math.min(48, Math.max(10, ...rows.map((r) => String(r[i] ?? '').length + 2)))}" customWidth="1"/>`).join('') + '</cols><sheetData>' +
-  rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => { const ref = colL(ci) + (ri + 1); const st = ri === 0 ? ' s="1"' : ''; return typeof v === 'number' ? `<c r="${ref}"${st}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`; }).join('') + '</row>').join('') + '</sheetData>' + (rows.length > 1 ? `<autoFilter ref="A1:${colL(rows[0].length - 1)}${rows.length}"/>` : '') + '</worksheet>';
-const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
-const zip = (files) => { const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
-  files.forEach(([name, text]) => { const nb = enc.encode(name), db = enc.encode(text), crc = CRC(db);
-    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint32(14, crc, true); h.setUint32(18, db.length, true); h.setUint32(22, db.length, true); h.setUint16(26, nb.length, true);
-    parts.push(new Uint8Array(h.buffer), nb, db);
-    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, db.length, true); c.setUint32(24, db.length, true); c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
-    cen.push(new Uint8Array(c.buffer), nb); off += 30 + nb.length + db.length; });
-  const size = cen.reduce((a, b) => a + b.length, 0); const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
-  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); };
-const xlsx = (sheets) => { const safe = (n) => n.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31);
-  const files = [['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>'],
-    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + sheets.map(([n], i) => `<sheet name="${xmlEsc(safe(n))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>'],
-    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-    ['xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-    ...sheets.map(([, rows], i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(rows)])];
-  return zip(files); };
-const COLS = [['Data de adesão', (r) => fmtData(r.data_adesao) + '/' + r.data_adesao.slice(0, 4)], ['Responsável', 'responsavel'], ['Motivo', 'motivo'], ['Cliente', 'nome'], ['CPF', 'cpf'], ['Celular', 'celular'], ['E-mail', 'email'], ['Plano', 'plano'], ['Forma de pagamento', 'forma_pagamento'], ['Status do pagamento', 'status_pagamento'], ['Status da assinatura', 'status_assinatura'], ['Vidas pendentes', (r) => r.vidas_pendentes], ['Enviado ao BD', 'enviado_bd'], ['Link de pagamento', 'link_pagamento']];
-const toRows = (list, withVend) => [[...(withVend ? ['Vendedor'] : []), ...COLS.map((c) => c[0])], ...list.map((r) => [...(withVend ? [r.vendedor] : []), ...COLS.map(([, f]) => typeof f === 'function' ? f(r) : (r[f] ?? ''))])];
-const showFallback = (text, msg) => { const el = pendEls.copy; if (!el) return; const p = document.createElement('p'); p.className = 'gc-note'; p.textContent = msg; const ta = document.createElement('textarea'); ta.className = 'gc-copy'; ta.value = text; ta.readOnly = true; el.replaceChildren(p, ta); ta.focus(); ta.select(); };
-const flash = (msg) => { const el = pendEls.copy; if (!el) return; const p = document.createElement('p'); p.className = 'gc-note gc-good'; p.textContent = msg; el.replaceChildren(p); setTimeout(() => { if (el.firstChild === p) el.replaceChildren(); }, 6000); };
-function exportXlsx() {
-  const rows = pendRows(); if (!rows || !rows.length) return flash('Nenhuma conta para exportar com esses filtros.');
-  const resumo = [['Vendedor', 'Contas com o vendedor', 'Vidas com o vendedor', 'Contas com Operações', 'Vidas com Operações']];
-  const vends = [...new Set(rows.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
-  vends.forEach((v) => { const x = rows.filter((r) => r.vendedor === v); const xv = x.filter((r) => r.responsavel === 'Vendedor'), xo = x.filter((r) => r.responsavel === 'Operações'); resumo.push([v, xv.length, d3.sum(xv, (r) => r.vidas_pendentes), xo.length, d3.sum(xo, (r) => r.vidas_pendentes)]); });
-  const sheets = [['Resumo', resumo], ...vends.map((v) => [v, toRows(rows.filter((r) => r.vendedor === v && r.responsavel === 'Vendedor'), false)]), ['Operações', toRows(rows.filter((r) => r.responsavel === 'Operações'), true)]];
-  const blob = xlsx(sheets); const name = `pendencias-prevident-${new Date().toISOString().slice(0, 10)}.xlsx`;
-  try { const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); flash(`Planilha ${name} gerada: uma aba por vendedor com as contas que dependem dele, uma aba de Operações e um resumo.`); }
-  catch (e) { showFallback(toRows(rows, true).map((r) => r.join('\t')).join('\n'), 'O navegador bloqueou o download aqui. Copie a tabela abaixo (Ctrl+C) e cole no Excel.'); }
-}
-function teamsText() {
-  const rows = pendRows() || []; const hoje = new Date().toLocaleDateString('pt-BR');
-  const v = rows.filter((r) => r.responsavel === 'Vendedor'), o = rows.filter((r) => r.responsavel === 'Operações');
-  const L = [`**Pendências Prevident · ${hoje}**`, `${v.length} contas (${d3.sum(v, (r) => r.vidas_pendentes)} vidas) dependem do time de vendas e ${o.length} (${d3.sum(o, (r) => r.vidas_pendentes)} vidas) estão com Operações.`, ''];
-  const vends = [...new Set(v.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
-  if (vends.length) L.push('**Para o time de vendas** (cartão/PIX sem pagamento ou folha sem assinatura):');
-  vends.forEach((vd) => { const x = v.filter((r) => r.vendedor === vd); L.push(`• **${vd}**: ${x.length} ${x.length === 1 ? 'conta' : 'contas'}`); x.forEach((r) => L.push(`   – ${r.nome} (${fmtData(r.data_adesao)}): ${r.motivo}`)); });
-  if (o.length) { L.push('', `**Para Operações** (pagas ou assinadas e não integradas no BD): ${o.length} contas`);
-    d3.rollups(o, (x) => x.length, (r) => r.motivo).forEach(([m, n]) => L.push(`• ${m}: ${n}`)); }
-  L.push('', 'Detalhes e contatos na planilha em anexo.');
-  return L.join('\n');
-}
-function copyTeams() {
-  const text = teamsText();
-  const done = () => flash('Resumo copiado. É só colar no Teams.');
-  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => showFallback(text, 'Copie o resumo abaixo (Ctrl+C) e cole no Teams.')); else showFallback(text, 'Copie o resumo abaixo (Ctrl+C) e cole no Teams.'); }
-  catch (e) { showFallback(text, 'Copie o resumo abaixo (Ctrl+C) e cole no Teams.'); }
-}
+dash.draw('delta', (el) => {
+  const d = dash.data(el.dataset.source); el.className = 'gc-delta';
+  if (d.status !== 'ok' || !d.data[0]) { el.textContent = ''; return; }
+  const v = d.data[0][el.dataset.field], ref = d.data[0][el.dataset.ref];
+  if (v == null || !ref) { el.textContent = 'sem base de comparação'; el.classList.add('gc-flat'); return; }
+  const flat = Math.abs(v) < 0.005;
+  el.textContent = flat ? `= em linha com ${ref}` : `${v > 0 ? '▲' : '▼'} ${gc.fmt('pct', Math.abs(v))} ${v > 0 ? 'à frente de' : 'atrás de'} ${ref}`;
+  el.classList.add(flat ? 'gc-flat' : v > 0 ? 'gc-good' : 'gc-bad');
+});
 dash.draw('vdlegend', (el) => {
   const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') { el.replaceChildren(); return; }
   const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
