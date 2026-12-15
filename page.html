@@ -1,0 +1,820 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.gc { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.gc-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-bottom: var(--cds-pad-lg); border-bottom: 1px solid var(--color-border-line); }
+.gc-eyebrow { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+.gc-live { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); text-transform: none; letter-spacing: 0; }
+.gc-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); }
+.gc-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.35); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.gc-take { margin: 0; font-size: calc(var(--cds-font-size-body) * 1.08); line-height: 1.55; max-width: 78ch; color: var(--color-fg); }
+.gc-take .gc-good, .gc-take .gc-bad { font-weight: var(--cds-font-weight-medium); }
+.gc-sub { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 90ch; }
+.gc-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: calc(var(--cds-radius) + 4px); background: var(--color-panel); border: 1px solid var(--color-border-line); align-self: flex-start; }
+.gc-tab { appearance: none; border: 0; background: transparent; padding: var(--cds-pad-sm) var(--cds-pad-lg); border-radius: var(--cds-radius); font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); cursor: pointer; }
+.gc-tab:hover { color: var(--color-fg); }
+.gc-tab[aria-selected="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--color-border-line); }
+.gc-sec { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.gc-sec[hidden] { display: none; }
+.gc-h2 { display: flex; align-items: baseline; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 0; }
+.gc-h2 small { font-size: var(--cds-font-size-caption); font-weight: 400; color: var(--color-fg-muted); }
+.gc-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.gc-grid2 { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.gc-hero { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.gc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: calc(var(--cds-radius) + 2px); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.gc-card-h { display: flex; flex-direction: column; gap: 2px; }
+.gc-card-t { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.gc-card-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.gc-goal { gap: var(--cds-gap-md); }
+.gc-goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-md); flex-wrap: wrap; }
+.gc-prod { font-size: var(--cds-font-size-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--color-fg-muted); }
+.gc-hero-num { display: flex; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.gc-mega { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.9); line-height: 1; font-variant-numeric: tabular-nums; }
+.gc-of { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.gc-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; white-space: nowrap; }
+.gc-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.gc-meter { position: relative; min-height: 64px; }
+.gc-goal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+.gc-stat { display: flex; flex-direction: column; gap: 2px; }
+.gc-stat b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; }
+.gc-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.gc-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.gc-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; line-height: 1.45; }
+.gc-good { color: var(--color-ok); } .gc-bad { color: var(--color-bad); } .gc-warn { color: var(--color-warn); }
+.gc-chart { position: relative; min-height: 220px; width: 100%; }
+.gc-chart.gc-short { min-height: 160px; }
+.gc-chart svg, .gc-meter svg { display: block; width: 100%; overflow: visible; }
+.gc-chart text, .gc-meter text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.gc-chart .gc-vlabel, .gc-meter .gc-vlabel { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.gc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.gc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.gc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.gc-legend i.gc-dash { height: 0; border-top: 2px dashed var(--cds-chart-reference); border-radius: 0; width: 14px; }
+.gc-tw { overflow-x: auto; }
+.gc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.gc-table th, .gc-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.gc-table tbody tr:last-child td { border-bottom: 0; }
+.gc-table th:first-child, .gc-table td:first-child { text-align: left; font-weight: var(--cds-font-weight-medium); }
+.gc-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: .04em; font-size: calc(var(--cds-font-size-caption) * .92); }
+.gc-table tbody tr:hover td { background: var(--color-bg); }
+.gc-bar { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; width: 100%; }
+.gc-bar span.t { display: inline-block; width: 64px; height: 6px; border-radius: 999px; background: var(--color-border-line); overflow: hidden; }
+.gc-bar span.t i { display: block; height: 100%; border-radius: 999px; }
+.gc-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.gc-list { margin: 0; padding-left: 1.2em; font-size: var(--cds-font-size-body); line-height: 1.6; }
+.gc-defs summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.gc-defs dl { font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.gc-defs dt { font-weight: var(--cds-font-weight-medium); margin-top: var(--cds-gap-sm); }
+.gc-defs dd { margin: 0; color: var(--color-fg-muted); }
+.gc-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+@media print { .gc-tabs { display: none; } .gc-sec[hidden] { display: flex !important; } .gc-sec + .gc-sec { break-before: page; } }
+</style>
+
+<div class="gc" lang="pt-BR">
+  <header class="gc-head" id="topo">
+    <div class="gc-eyebrow"><span>Painel executivo · Operação B2C</span><span class="gc-live">Dados até <span data-draw="corte" data-source="c_prev_kpi" data-field="data_corte" data-row="0">—</span></span></div>
+    <h1>Performance comercial · Prevident e Simplus</h1>
+    <p class="gc-take" data-read lang="pt-BR"><span data-draw="take" class="dash-skeleton"></span></p>
+  </header>
+
+  <nav class="gc-tabs" role="tablist" aria-label="Visões">
+    <button class="gc-tab" role="tab" data-tab="alavancas" aria-selected="true">Alavancas de crescimento</button>
+    <button class="gc-tab" role="tab" data-tab="eficiencia" aria-selected="false">Eficiência do time</button>
+    <button class="gc-tab" role="tab" data-tab="qualidade" aria-selected="false">Qualidade dos dados</button>
+  </nav>
+
+  <section class="gc-sec" id="alavancas" role="tabpanel">
+    <div class="gc-hero" id="metas">
+      <div class="gc-card gc-goal" id="meta-prev" data-embeddable>
+        <div class="gc-goal-top">
+          <div class="gc-card-h"><span class="gc-prod">Prevident · odontológico</span><span class="gc-card-t">Vidas no mês contra a meta de 540</span></div>
+          <span class="gc-chip" data-draw="chipprev"></span>
+        </div>
+        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></span><span class="gc-of">vidas · <span data-draw="num" data-source="c_prev_kpi" data-field="pct_meta" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <div class="gc-meter" data-draw="meterprev" data-source="c_prev_kpi" role="img" aria-label="Barra de progresso das vidas Prevident com projeção, meta e super meta"></div>
+        <div class="gc-goal-stats">
+          <div class="gc-stat"><span class="gc-label">Projeção</span><b data-draw="num" data-source="c_prev_kpi" data-field="projecao" data-row="0" data-fmt="int" data-good-above="540"></b></div>
+          <div class="gc-stat"><span class="gc-label">Ritmo por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="ritmo_dia" data-row="0" data-fmt="dec1"></b></div>
+          <div class="gc-stat"><span class="gc-label">Necessário por dia útil</span><b data-draw="num" data-source="c_prev_kpi" data-field="necessario_dia" data-row="0" data-fmt="dec1"></b></div>
+          <div class="gc-stat"><span class="gc-label">Faltam para a meta</span><b data-draw="num" data-source="c_prev_kpi" data-field="falta" data-row="0" data-fmt="int"></b></div>
+        </div>
+      </div>
+      <div class="gc-card gc-goal" id="meta-simp" data-embeddable>
+        <div class="gc-goal-top">
+          <div class="gc-card-h"><span class="gc-prod">Simplus · saúde</span><span class="gc-card-t">Vendas no mês contra a meta de 50</span></div>
+          <span class="gc-chip" data-draw="chipsimp"></span>
+        </div>
+        <div class="gc-hero-num"><span class="gc-mega dash-skeleton" data-draw="num" data-source="c_simp_kpi" data-field="vendas" data-row="0" data-fmt="int"></span><span class="gc-of">vendas · <span data-draw="num" data-source="c_simp_kpi" data-field="pct_meta" data-row="0" data-fmt="pct"></span> da meta</span></div>
+        <div class="gc-meter" data-draw="metersimp" data-source="c_simp_kpi" role="img" aria-label="Barra de progresso das vendas Simplus com projeção e meta"></div>
+        <div class="gc-goal-stats">
+          <div class="gc-stat"><span class="gc-label">Projeção</span><b data-draw="num" data-source="c_simp_kpi" data-field="projecao" data-row="0" data-fmt="int" data-good-above="50"></b></div>
+          <div class="gc-stat"><span class="gc-label">Assinaturas no mês</span><b data-draw="num" data-source="c_simp_kpi" data-field="mrr" data-row="0" data-fmt="brl0"></b></div>
+          <div class="gc-stat"><span class="gc-label">Vendas em novembro</span><b data-draw="num" data-source="c_simp_kpi" data-field="vendas_nov" data-row="0" data-fmt="int"></b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gc-grid" id="kpis">
+      <div class="gc-card" id="k-prev-mom" data-embeddable>
+        <span class="gc-label">Vidas vs. mesmo período do mês anterior</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="var_mom" data-row="0" data-fmt="spct" data-good-above="0"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="vidas" data-row="0" data-fmt="int"></span> agora contra <span data-draw="num" data-source="c_prev_kpi" data-field="vidas_nov_mp" data-row="0" data-fmt="int"></span> até o mesmo dia</span>
+      </div>
+      <div class="gc-card" id="k-prev-mrr" data-embeddable>
+        <span class="gc-label">MRR novo Prevident no mês</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="mrr" data-row="0" data-fmt="brl0"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="contratos" data-row="0" data-fmt="int"></span> contratos</span>
+      </div>
+      <div class="gc-card" id="k-ticket" data-embeddable>
+        <span class="gc-label">Ticket por contrato</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="ticket_contrato" data-row="0" data-fmt="brl"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_prev_kpi" data-field="vidas_contrato" data-row="0" data-fmt="dec2"></span> vidas por contrato</span>
+      </div>
+      <div class="gc-card" id="k-q4" data-embeddable>
+        <span class="gc-label">Acumulado do trimestre</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_prev_kpi" data-field="q4_vidas" data-row="0" data-fmt="int"></span>
+        <span class="gc-note">vidas Prevident · <span data-draw="num" data-source="c_prev_kpi" data-field="q4_mrr" data-row="0" data-fmt="brl0"></span> de MRR novo</span>
+      </div>
+      <div class="gc-card" id="k-conv" data-embeddable>
+        <span class="gc-label">Conversão negócio → contrato</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="conv_lead_contrato" data-row="0" data-fmt="pct"></span>
+        <span class="gc-note">Prevident, negócios do HubSpot no mês</span>
+      </div>
+    </div>
+    <div class="gc-grid2">
+      <div class="gc-card" id="pacing" data-embeddable data-source="c_pacing">
+        <div class="gc-card-h"><span class="gc-card-t">Ritmo do mês · Prevident</span><span class="gc-card-s">Vidas acumuladas por dia, contra o mês anterior e a meta distribuída pelos dias úteis</span></div>
+        <div class="gc-legend"><span><i style="background:var(--dash-c0)" data-draw="sw0"></i>Dezembro</span><span><i data-draw="sw1"></i>Novembro</span><span><i class="gc-dash"></i>Meta 540 no ritmo dos dias úteis</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="pacing" role="img" aria-label="Vidas acumuladas por dia em dezembro e novembro, com a linha da meta"></div>
+      </div>
+      <div class="gc-card" id="meses" data-embeddable data-source="c_prev_meses">
+        <div class="gc-card-h"><span class="gc-card-t">Evolução mensal · Prevident</span><span class="gc-card-s">Vidas por mês; o mês atual vai até a data de corte</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="meses" role="img" aria-label="Vidas por mês de outubro a dezembro"></div>
+      </div>
+    </div>
+
+    <h2 class="gc-h2" id="h-praca">Praças <small>onde as vidas estão vindo</small></h2>
+    <div class="gc-grid2">
+      <div class="gc-card" id="uf" data-embeddable data-source="c_uf">
+        <div class="gc-card-h"><span class="gc-card-t">Vidas por UF · Prevident</span><span class="gc-card-s">Fatia do mês e variação contra o mês anterior no mesmo número de dias</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="uf" role="img" aria-label="Vidas por UF em dezembro"></div>
+      </div>
+      <div class="gc-card" id="cidades" data-embeddable>
+        <div class="gc-card-h"><span class="gc-card-t">Principais cidades · Prevident</span><span class="gc-card-s">Mês atual</span></div>
+        <div class="gc-tw">
+          <table class="gc-table" data-source="prev_dez_cidade" data-row-key="uf,cidade">
+            <thead><tr><th data-field="cidade">Cidade</th><th data-field="uf">UF</th><th data-field="vidas">Vidas</th><th data-field="contratos">Contratos</th><th data-field="mrr">MRR</th></tr></thead>
+            <tbody data-draw="cidades"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="gc-h2" id="h-mix">Mix e conversão financeira <small>o que vendemos e quanto já virou receita</small></h2>
+    <div class="gc-grid2">
+      <div class="gc-card" id="mix-plano" data-embeddable data-source="prev_dez_mix">
+        <div class="gc-card-h"><span class="gc-card-t">Mix de planos</span><span class="gc-card-s">Vidas Prevident no mês por família de plano</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="mixplano" role="img" aria-label="Vidas por família de plano"></div>
+      </div>
+      <div class="gc-card" id="mix-forma" data-embeddable data-source="prev_dez_mix">
+        <div class="gc-card-h"><span class="gc-card-t">Forma de pagamento</span><span class="gc-card-s">Vidas Prevident no mês</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="mixforma" role="img" aria-label="Vidas por forma de pagamento"></div>
+      </div>
+      <div class="gc-card" id="pagamento" data-embeddable data-source="c_pag">
+        <div class="gc-card-h"><span class="gc-card-t">Conversão financeira</span><span class="gc-card-s">Situação do pagamento das vidas vendidas, por mês de adesão</span></div>
+        <div class="gc-tw">
+          <table class="gc-table" data-source="c_pag" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="vidas">Vidas</th><th data-field="pct_pagas">Pagas</th><th data-field="pct_pendentes">Pendentes</th><th data-field="pct_nao_realizado">Pagamento não realizado</th><th data-field="canceladas">Canceladas</th></tr></thead>
+            <tbody data-draw="pag"></tbody>
+          </table>
+        </div>
+        <span class="gc-note">"Pendente" inclui desconto em folha aguardando averbação. Cancelamento com até 30 dias ainda é aproximado pelo status "Venda cancelada".</span>
+      </div>
+    </div>
+
+    <h2 class="gc-h2" id="h-funil">Funil e perdas <small>HubSpot</small></h2>
+    <div class="gc-grid2">
+      <div class="gc-card" id="funil-prev" data-embeddable data-source="c_funil">
+        <div class="gc-card-h"><span class="gc-card-t">Funil Prevident</span><span class="gc-card-s">Negócios criados no mês, por etapa atual (HubSpot)</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="funilprev" role="img" aria-label="Negócios Prevident por etapa"></div>
+      </div>
+      <div class="gc-card" id="funil-simp" data-embeddable data-source="c_funil">
+        <div class="gc-card-h"><span class="gc-card-t">Funil Simplus</span><span class="gc-card-s">Negócios criados no mês, por etapa atual (HubSpot)</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="funilsimp" role="img" aria-label="Negócios Simplus por etapa"></div>
+      </div>
+      <div class="gc-card" id="perda-prev" data-embeddable data-source="hs_perda_prev">
+        <div class="gc-card-h"><span class="gc-card-t">Por que perdemos · Prevident</span><span class="gc-card-s">Negócios perdidos no mês, por motivo</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="perdaprev" role="img" aria-label="Motivos de perda Prevident"></div>
+      </div>
+      <div class="gc-card" id="perda-simp" data-embeddable data-source="hs_perda_simp">
+        <div class="gc-card-h"><span class="gc-card-t">Por que perdemos · Simplus</span><span class="gc-card-s">Negócios perdidos no mês, por motivo</span></div>
+        <div class="gc-chart gc-short dash-skeleton" data-draw="perdasimp" role="img" aria-label="Motivos de perda Simplus"></div>
+      </div>
+    </div>
+
+    <h2 class="gc-h2" id="h-simplus">Simplus <small>geração de demanda</small></h2>
+    <div class="gc-grid2">
+      <div class="gc-card" id="simp-meses" data-embeddable data-source="c_simp_meses">
+        <div class="gc-card-h"><span class="gc-card-t">Demanda e conversão · Simplus</span><span class="gc-card-s">Pré-cadastros e assinaturas por mês</span></div>
+        <div class="gc-legend"><span><i data-draw="sw0"></i>Pré-cadastros</span><span><i data-draw="sw1"></i>Assinaturas</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="simpmeses" role="img" aria-label="Pré-cadastros e assinaturas por mês"></div>
+      </div>
+      <div class="gc-card" id="simp-uf" data-embeddable data-source="c_simp_uf">
+        <div class="gc-card-h"><span class="gc-card-t">Pré-cadastros por UF · Simplus</span><span class="gc-card-s">Últimos três meses</span></div>
+        <div class="gc-chart dash-skeleton" data-draw="simpuf" role="img" aria-label="Pré-cadastros por UF no quarto trimestre"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EFICIÊNCIA ============ -->
+  <section class="gc-sec" id="eficiencia" role="tabpanel" hidden>
+    <h2 class="gc-h2" id="h-ranking">Ranking do time Prevident <small>mês atual</small></h2>
+    <div class="gc-card" id="ranking" data-embeddable>
+      <div class="gc-tw">
+        <table class="gc-table" data-source="c_vend" data-row-key="vendedor">
+          <thead><tr>
+            <th data-field="vendedor">Vendedor</th><th data-field="vidas">Vidas</th><th data-field="pct_meta">% da meta (135)</th><th data-field="projecao">Projeção</th><th data-field="contratos">Contratos</th><th data-field="vidas_contrato">Vidas/contrato</th><th data-field="mrr">MRR</th><th data-field="pct_pagas">Pagas</th><th data-field="pct_nao_realizado">Pgto. não realizado</th><th data-field="pct_folha">Em folha</th><th data-field="vidas_nov">Vidas nov. (mês)</th><th data-field="ufs">Principais UFs</th>
+          </tr></thead>
+          <tbody data-draw="ranking"></tbody>
+        </table>
+      </div>
+      <span class="gc-note">Meta individual = 540 ÷ 4 vendedores = 135 vidas (super meta 140). "Outros" reúne corretoras, site e vendedores fora do time atual.</span>
+    </div>
+
+    <div class="gc-grid2">
+      <div class="gc-card" id="vend-dia" data-embeddable data-source="prev_dez_vendedor_dia">
+        <div class="gc-card-h"><span class="gc-card-t">Produção diária por vendedor</span><span class="gc-card-s">Vidas Prevident por dia no mês</span></div>
+        <div class="gc-legend" data-draw="vdlegend"></div>
+        <div class="gc-chart dash-skeleton" data-draw="venddia" role="img" aria-label="Vidas por dia, empilhadas por vendedor"></div>
+      </div>
+      <div class="gc-card" id="karina" data-embeddable>
+        <div class="gc-card-h"><span class="gc-card-t">Karina · Simplus</span><span class="gc-card-s">Vendas no mês</span></div>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_simp_kpi" data-field="vendas" data-row="0" data-fmt="int"></span>
+        <span class="gc-note">vendas de 50 na meta (<span data-draw="num" data-source="c_simp_kpi" data-field="pct_meta" data-row="0" data-fmt="pct"></span>) · <span data-draw="num" data-source="c_hs_vend" data-field="negocios" data-where="vendedor=Karina" data-fmt="int"></span> negócios no HubSpot no mês, <span data-draw="num" data-source="c_hs_vend" data-field="perdidos" data-where="vendedor=Karina" data-fmt="int"></span> perdidos</span>
+      </div>
+    </div>
+
+    <h2 class="gc-h2" id="h-hs-vend">Gestão do funil por vendedor <small>HubSpot</small></h2>
+    <div class="gc-card" id="hs-vend" data-embeddable>
+      <div class="gc-tw">
+        <table class="gc-table" data-source="c_hs_vend" data-row-key="vendedor">
+          <thead><tr><th data-field="vendedor">Vendedor</th><th data-field="produto">Produto</th><th data-field="negocios">Negócios no mês</th><th data-field="em_aberto">Em aberto</th><th data-field="sal_mais">SAL ou além</th><th data-field="ganhos">Ganhos</th><th data-field="perdidos">Perdidos</th><th data-field="win_rate">Taxa de ganho</th><th data-field="contatos_medios">Contatos registrados por negócio</th></tr></thead>
+          <tbody data-draw="hsvend"></tbody>
+        </table>
+      </div>
+      <span class="gc-note">Taxa de ganho = ganhos ÷ (ganhos + perdidos), em negócios criados no mês. Negócios ganhos no HubSpot ainda são só parte das vendas reais (ver Qualidade dos dados).</span>
+    </div>
+
+    <h2 class="gc-h2" id="h-atto">Atividade de ligação <small>Atto</small></h2>
+    <div class="gc-card" id="atto" data-embeddable>
+      <div class="gc-tw">
+        <table class="gc-table" data-source="atto_agentes" data-row-key="vendedor">
+          <thead><tr><th data-field="vendedor">Vendedor</th><th data-field="produto">Produto</th><th data-field="chamadas_atendidas">Chamadas atendidas</th><th data-field="horas_logado">Horas logado</th><th data-field="horas_pausa">Horas em pausa</th><th data-field="conversa_media_min">Conversa média (min)</th><th data-field="espera_media_min">Espera média entre chamadas (min)</th></tr></thead>
+          <tbody data-draw="atto"></tbody>
+        </table>
+      </div>
+      <span class="gc-note">O discador só tem registros a partir de 14/12/2026; a comparação entre vendedores ganha sentido depois de alguns dias.</span>
+    </div>
+  </section>
+
+  <!-- ============ QUALIDADE ============ -->
+  <section class="gc-sec" id="qualidade" role="tabpanel" hidden>
+    <h2 class="gc-h2" id="h-conc">O HubSpot registra quantas das vendas reais?</h2>
+    <div class="gc-grid">
+      <div class="gc-card" id="q-cob" data-embeddable>
+        <span class="gc-label">Contratos Prevident registrados como ganhos no HubSpot</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="cobertura" data-row="0" data-fmt="pct"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_conc" data-field="ganhos_hs" data-row="0" data-fmt="int"></span> ganhos no HubSpot contra <span data-draw="num" data-source="c_conc" data-field="contratos_exacttus" data-row="0" data-fmt="int"></span> contratos no Exacttus desde o primeiro negócio do mês no HubSpot</span>
+      </div>
+      <div class="gc-card" id="q-conv" data-embeddable>
+        <span class="gc-label">Conversão de negócio em contrato (Prevident, no mês)</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_conc" data-field="conv_lead_contrato" data-row="0" data-fmt="pct"></span>
+        <span class="gc-note"><span data-draw="num" data-source="c_conc" data-field="leads_hs" data-row="0" data-fmt="int"></span> negócios criados no HubSpot · contratos contados no Exacttus</span>
+      </div>
+      <div class="gc-card" id="q-simp" data-embeddable>
+        <span class="gc-label">Simplus · negócios no HubSpot sem venda registrada</span>
+        <span class="gc-big dash-skeleton" data-draw="num" data-source="c_hs_vend" data-field="negocios" data-where="vendedor=Karina" data-fmt="int"></span>
+        <span class="gc-note">nenhum negócio Simplus está como ganho no HubSpot; as vendas do mês aparecem só no SimplusSys</span>
+      </div>
+    </div>
+    <div class="gc-card" id="lacunas">
+      <span class="gc-label">Lacunas que limitam o dashboard hoje</span>
+      <ul class="gc-list">
+        <li>UF e cidade não estão preenchidas nos contatos do HubSpot: a praça vem do Exacttus e do SimplusSys, então o funil não pode ser cortado por praça.</li>
+        <li>Origem, jornada e UTM quase não são preenchidas: ainda não há leitura de CAC ou conversão por canal.</li>
+        <li>Ligações e mensagens quase não são registradas nos negócios do HubSpot; a atividade real vem do Atto, que começou em 14/12.</li>
+        <li>O relatório de adesões do Exacttus só tem dados a partir de outubro de 2026, então não há comparação com dezembro de 2025 para a Prevident.</li>
+        <li>O cancelamento em até 30 dias exige o relatório de cancelados por convênio no Exacttus; por enquanto, o dashboard usa o status "Venda cancelada".</li>
+      </ul>
+    </div>
+    <details class="gc-defs" id="definicoes">
+      <summary>Definições das métricas</summary>
+      <dl>
+        <dt>Vidas</dt><dd>Beneficiários (titulares e dependentes) com adesão no período, pelo relatório de Adesões do Exacttus.</dd>
+        <dt>Contratos</dt><dd>Titulares com adesão no período; cada titular é uma venda.</dd>
+        <dt>MRR novo</dt><dd>Soma da mensalidade do plano de cada vida vendida. Planos anuais entram divididos por 12.</dd>
+        <dt>Projeção</dt><dd>Vidas até a data de corte ÷ dias úteis decorridos × 22 dias úteis de dezembro (sem o dia 25).</dd>
+        <dt>Mesmo período de novembro</dt><dd>Vidas de 1º de novembro até o mesmo dia do mês da data de corte.</dd>
+        <dt>Vendas Simplus</dt><dd>Assinaturas pela data de assinatura na Carteira do SimplusSys, nos canais App e Checkout.</dd>
+      </dl>
+    </details>
+  </section>
+  <p class="gc-foot">Fontes: Exacttus (vendas Prevident), SimplusSys (vendas e pré-cadastros Simplus), HubSpot (funil e perdas) e Atto (ligações). Metas do mês: Prevident 540 vidas (super meta 560, 135 por vendedor) e Simplus 50 vendas.</p>
+</div>
+
+<script>
+// ---------- Loaders do HubSpot (tabela TSV dentro do texto da resposta) ----------
+for (const id of ['hs_owner_stage', 'hs_dia', 'hs_perda_prev', 'hs_perda_simp']) {
+  dash.loader(id, {
+    description: 'O HubSpot devolve a tabela como texto TSV; aqui ela vira linhas, separando nome e id quando a célula vem como "Nome (id)".',
+    fn: ({ answer }) => {
+      const txt = answer && Array.isArray(answer.results) ? answer.results.map((r) => r.content || '').join('\n') : String(answer || '');
+      const at = txt.indexOf('Dataset TSV:');
+      if (at < 0) throw new Error(txt.slice(0, 400) || 'Resposta sem tabela');
+      const lines = txt.slice(at + 12).split('\n').filter((l) => l.includes('\t'));
+      const head = lines.shift().split('\t').map((h) => { const m = h.match(/\[([^\]]+)\]/); return m ? m[1] : h.trim(); });
+      const columns = [];
+      const rows = lines.map((l) => {
+        const o = {};
+        l.split('\t').forEach((c, i) => {
+          const k = head[i];
+          const m = c.match(/^(.*) \((\d+)\)$/);
+          if (m) { o[k] = m[1]; o[k + '_id'] = m[2]; }
+          else if (/^-?\d+(\.\d+)?$/.test(c)) o[k] = Number(c);
+          else o[k] = c === 'Unassigned' ? 'Não informado' : c;
+        });
+        Object.keys(o).forEach((k) => { if (!columns.includes(k)) columns.push(k); });
+        return o;
+      });
+      return { columns, rows };
+    },
+  });
+}
+
+// ---------- Cálculos ----------
+dash.calc('c_prev_kpi', {
+  title: 'Prevident: resultado, ritmo e projeção do mês',
+  description: 'Vidas, contratos e MRR de dezembro somados por dia; projeção pelo ritmo por dia útil; comparação com novembro até o mesmo dia e acumulado do Q4.',
+  inputs: ['prev_diario'],
+  fn: (diario) => {
+    const META = 540;
+    const n = (v) => Number(v) || 0;
+    const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const dez = diario.filter((r) => r.mes === cur);
+    const nov = diario.filter((r) => r.mes === ant);
+    const q = Math.floor((+cur.slice(5) - 1) / 3), qi = cur.slice(0, 5) + String(q * 3 + 1).padStart(2, '0');
+    const q4 = diario.filter((r) => r.mes >= qi && r.mes <= cur);
+    const corte = d3.max(dez, (r) => n(r.dia)) || 0;
+    const DU_DEZ = du(cur), duc = du(cur, corte);
+    const vidas = d3.sum(dez, (r) => n(r.vidas)), contratos = d3.sum(dez, (r) => n(r.contratos)), mrr = d3.sum(dez, (r) => n(r.mrr));
+    const vidasNovMp = d3.sum(nov.filter((r) => n(r.dia) <= corte), (r) => n(r.vidas));
+    const ritmo = duc ? vidas / duc : 0;
+    const projecao = Math.round(ritmo * DU_DEZ);
+    return [{
+      data_corte: cur + '-' + String(corte).padStart(2, '0'), vidas, contratos, mrr: Math.round(mrr * 100) / 100,
+      pct_meta: vidas / META, falta: Math.max(0, META - vidas), dias_uteis_decorridos: duc, dias_uteis_mes: DU_DEZ,
+      ritmo_dia: Math.round(ritmo * 10) / 10, projecao,
+      necessario_dia: DU_DEZ - duc > 0 ? Math.round(Math.max(0, META - vidas) / (DU_DEZ - duc) * 10) / 10 : 0,
+      vidas_nov_mp: vidasNovMp, var_mom: vidasNovMp ? vidas / vidasNovMp - 1 : null,
+      vidas_contrato: contratos ? Math.round(vidas / contratos * 100) / 100 : null,
+      ticket_contrato: contratos ? Math.round(mrr / contratos * 100) / 100 : null,
+      q4_vidas: d3.sum(q4, (r) => n(r.vidas)), q4_mrr: Math.round(d3.sum(q4, (r) => n(r.mrr))),
+    }];
+  },
+});
+
+dash.calc('c_pacing', {
+  title: 'Vidas acumuladas por dia: dezembro, novembro e meta',
+  description: 'Soma acumulada das vidas por dia do mês; a meta acompanha a proporção de dias úteis de dezembro.',
+  inputs: ['prev_diario'],
+  fn: (diario) => {
+    const n = (v) => Number(v) || 0;
+    const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const byDay = (mes) => { const m = new Map(); diario.filter((r) => r.mes === mes).forEach((r) => m.set(n(r.dia), (m.get(n(r.dia)) || 0) + n(r.vidas))); return m; };
+    const dez = byDay(cur), nov = byDay(ant);
+    const corte = d3.max([...dez.keys()]) || 0;
+    const [Y, M] = cur.split('-').map(Number), fim = new Date(Date.UTC(Y, M, 0)).getUTCDate(), fimAnt = new Date(Date.UTC(Y, M - 1, 0)).getUTCDate(), tot = du(cur);
+    const out = []; let ad = 0, an = 0;
+    for (let d = 1; d <= fim; d++) {
+      ad += dez.get(d) || 0; an += nov.get(d) || 0;
+      out.push({ dia: d, dezembro: d <= corte ? ad : null, novembro: d <= fimAnt ? an : null, meta: Math.round(540 * du(cur, d) / tot) });
+    }
+    return out;
+  },
+});
+
+dash.calc('c_prev_meses', {
+  title: 'Vidas e MRR por mês',
+  description: 'Soma das vidas e do MRR novo por mês.',
+  inputs: ['prev_diario'],
+  fn: (diario) => d3.rollups(diario, (v) => ({ vidas: d3.sum(v, (r) => +r.vidas), mrr: Math.round(d3.sum(v, (r) => +r.mrr)) }), (r) => r.mes).sort((a, b) => d3.ascending(a[0], b[0])).map(([mes, o]) => ({ mes, ...o })),
+});
+
+dash.calc('c_uf', {
+  title: 'Vidas por UF: dezembro e mês anterior',
+  description: 'Vidas por UF em dezembro, com a fatia do total e a variação contra novembro proporcional aos dias corridos.',
+  inputs: ['prev_uf_mes', 'prev_diario'],
+  fn: (uf, diario) => {
+    const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const corte = d3.max(diario.filter((r) => r.mes === cur), (r) => +r.dia) || 1;
+    const dez = uf.filter((r) => r.mes === cur), nov = uf.filter((r) => r.mes === ant);
+    const tot = d3.sum(dez, (r) => +r.vidas);
+    return dez.map((r) => {
+      const nv = d3.sum(nov.filter((x) => x.uf === r.uf), (x) => +x.vidas) * corte / 30;
+      return { uf: r.uf, vidas: +r.vidas, contratos: +r.contratos, mrr: +r.mrr, fatia: tot ? +r.vidas / tot : 0, nov_proporcional: Math.round(nv), var_vs_nov: nv ? +r.vidas / nv - 1 : null };
+    }).sort((a, b) => b.vidas - a.vidas);
+  },
+});
+
+dash.calc('c_pag', {
+  title: 'Situação do pagamento por mês',
+  description: 'Fatia das vidas vendidas em cada situação de pagamento.',
+  inputs: ['prev_pagamento_mes'],
+  fn: (p) => p.map((r) => ({ mes: r.mes, vidas: +r.vidas, pct_pagas: +r.pagas / +r.vidas, pct_pendentes: +r.pendentes / +r.vidas, pct_nao_realizado: +r.nao_realizado / +r.vidas, canceladas: +r.canceladas })),
+});
+
+dash.calc('c_vend', {
+  title: 'Ranking do time Prevident',
+  description: 'Resultado de dezembro por vendedor contra a meta individual (540 ÷ 4), com projeção pelo ritmo de dias úteis e qualidade do pagamento.',
+  inputs: ['prev_vendedor_mes', 'prev_dez_vendedor_status', 'prev_diario'],
+  fn: (vm, st, diario) => {
+    const META = 135;
+    const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const corte = d3.max(diario.filter((r) => r.mes === cur), (r) => +r.dia) || 0;
+    const DU_DEZ = du(cur), duc = du(cur, corte);
+    return vm.filter((r) => r.mes === cur).map((r) => {
+      const s = st.find((x) => x.vendedor === r.vendedor) || {};
+      const nov = vm.find((x) => x.mes === ant && x.vendedor === r.vendedor);
+      const vidas = +r.vidas, tot = (+s.pagas || 0) + (+s.pendentes || 0) + (+s.nao_realizado || 0);
+      const time = r.vendedor !== 'Outros';
+      return {
+        vendedor: r.vendedor, vidas, contratos: +r.contratos, mrr: +r.mrr,
+        pct_meta: time ? vidas / META : null, projecao: time && duc ? Math.round(vidas / duc * DU_DEZ) : null,
+        vidas_contrato: +r.contratos ? Math.round(vidas / +r.contratos * 100) / 100 : null,
+        pct_pagas: tot ? (+s.pagas || 0) / tot : null, pct_nao_realizado: tot ? (+s.nao_realizado || 0) / tot : null,
+        pct_folha: tot ? (+s.folha || 0) / tot : null, vidas_nov: nov ? +nov.vidas : null, ufs: s.ufs_principais || '',
+      };
+    }).sort((a, b) => (a.vendedor === 'Outros') - (b.vendedor === 'Outros') || b.vidas - a.vidas);
+  },
+});
+
+dash.calc('c_hs_vend', {
+  title: 'Funil por vendedor no HubSpot',
+  description: 'Negócios criados no mês por dono, separados por etapa atual.',
+  inputs: ['hs_owner_stage'],
+  fn: (rows) => {
+    const simp = (id) => String(id).startsWith('150347');
+    const by = d3.group(rows.filter((r) => +r.count > 0), (r) => String(r.hubspot_owner_id).split(' ')[0]);
+    return [...by].map(([vend, rs]) => {
+      const c = (f) => d3.sum(rs.filter(f), (r) => +r.count);
+      const neg = c(() => true), won = c((r) => /WON/.test(r.dealstage)), lost = c((r) => r.dealstage === 'LOST');
+      const sal = c((r) => !['LEAD', 'MQL', 'LOST'].includes(r.dealstage));
+      const prodSimp = c((r) => simp(r.dealstage_id)) > neg / 2;
+      return { vendedor: vend, produto: prodSimp ? 'Simplus' : 'Prevident', negocios: neg, em_aberto: neg - won - lost, sal_mais: sal, ganhos: won, perdidos: lost,
+        win_rate: won + lost ? won / (won + lost) : null, contatos_medios: neg ? Math.round(d3.sum(rs, (r) => +r.count * +r.num_contacted_notes) / neg * 100) / 100 : null };
+    }).sort((a, b) => d3.ascending(a.produto, b.produto) || b.negocios - a.negocios);
+  },
+});
+
+dash.calc('c_funil', {
+  title: 'Funil do HubSpot por produto',
+  description: 'Negócios criados no mês por etapa atual, em cada pipeline.',
+  inputs: ['hs_owner_stage'],
+  fn: (rows) => {
+    const ordem = ['LEAD', 'MQL', 'SAL', 'AGENDAMENTO', 'PAGAMENTO PENDENTE', 'AVERBAÇÃO PENDENTE', 'WON DIGITAL', 'WON ASSISTIDO', 'LOST'];
+    const out = [];
+    for (const [produto, pref] of [['Prevident', '150356'], ['Simplus', '150347']]) {
+      for (const etapa of ordem) out.push({ produto, etapa, negocios: d3.sum(rows.filter((r) => r.dealstage === etapa && String(r.dealstage_id).startsWith(pref)), (r) => +r.count) });
+    }
+    return out;
+  },
+});
+
+dash.calc('c_conc', {
+  title: 'HubSpot contra Exacttus (Prevident)',
+  description: 'Desde 07/12, quando o HubSpot entrou: negócios ganhos no HubSpot contra contratos no Exacttus, e negócios criados contra contratos.',
+  inputs: ['hs_owner_stage', 'hs_dia', 'prev_diario'],
+  fn: (stage, dia, diario) => {
+    const prev = (id) => String(id).startsWith('150356');
+    const ganhos = d3.sum(stage.filter((r) => /WON/.test(r.dealstage) && prev(r.dealstage_id)), (r) => +r.count);
+    const leads = d3.sum(dia.filter((r) => String(r.pipeline_id) === '971701345'), (r) => +r.count);
+    const ini = d3.min(dia, (r) => String(r.createdate || '').slice(0, 10)) || '';
+    const contratos = d3.sum(diario.filter((r) => r.data >= ini && r.data.slice(0, 7) === ini.slice(0, 7)), (r) => +r.contratos);
+    return [{ desde: ini, ganhos_hs: ganhos, contratos_exacttus: contratos, cobertura: contratos ? ganhos / contratos : null, leads_hs: leads, conv_lead_contrato: leads ? contratos / leads : null }];
+  },
+});
+
+dash.calc('c_simp_kpi', {
+  title: 'Simplus: vendas do mês contra a meta',
+  description: 'Assinaturas de dezembro (App e Checkout), projeção pelo ritmo de dias úteis e meta de 50.',
+  inputs: ['simp_assinaturas_mes', 'prev_diario'],
+  fn: (ass, diario) => {
+    const FER = ['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25']; const du = (mes, ate) => { const [Y, M] = mes.split('-').map(Number); const fim = ate ?? new Date(Date.UTC(Y, M, 0)).getUTCDate(); let n = 0; for (let d = 1; d <= fim; d++) { const w = new Date(Date.UTC(Y, M - 1, d)).getUTCDay(); if (w > 0 && w < 6 && !FER.includes(String(M).padStart(2, '0') + '-' + String(d).padStart(2, '0'))) n++; } return n; }; const meses = [...new Set(diario.map((r) => r.mes))].sort(); const cur = meses[meses.length - 1], ant = meses[meses.length - 2];
+    const corte = d3.max(diario.filter((r) => r.mes === cur), (r) => +r.dia) || 0;
+    const duc = du(cur, corte), tot = du(cur);
+    const dez = ass.filter((r) => r.mes === cur), nov = ass.filter((r) => r.mes === ant);
+    const vendas = d3.sum(dez, (r) => +r.assinaturas);
+    return [{ vendas, pct_meta: vendas / 50, projecao: duc ? Math.round(vendas / duc * tot) : 0, mrr: Math.round(d3.sum(dez, (r) => +r.valor) * 100) / 100, vendas_nov: d3.sum(nov, (r) => +r.assinaturas) }];
+  },
+});
+
+dash.calc('c_simp_meses', {
+  title: 'Simplus: pré-cadastros e assinaturas por mês',
+  description: 'Pré-cadastros e assinaturas (todos os canais) por mês, com a conversão entre eles.',
+  inputs: ['simp_leads_mes', 'simp_assinaturas_mes'],
+  fn: (leads, ass) => leads.map((r) => {
+    const a = d3.sum(ass.filter((x) => x.mes === r.mes), (x) => +x.assinaturas);
+    return { mes: r.mes, pre_cadastros: +r.leads, assinaturas: a, conversao: +r.leads ? a / +r.leads : null };
+  }).sort((a, b) => d3.ascending(a.mes, b.mes)),
+});
+
+dash.calc('c_simp_uf', {
+  title: 'Simplus: pré-cadastros por UF no Q4',
+  description: 'Soma dos pré-cadastros de outubro a dezembro por UF.',
+  inputs: ['simp_leads_uf_q4'],
+  fn: (rows) => d3.rollups(rows, (v) => d3.sum(v, (r) => +r.leads), (r) => r.uf).map(([uf, pre_cadastros]) => ({ uf, pre_cadastros })).sort((a, b) => b.pre_cadastros - a.pre_cadastros),
+});
+</script>
+
+<script>
+// ---------- Ajudantes de desenho ----------
+window.gc = (() => {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', ''] });
+  const f = {
+    int: L.format(',.0f'), dec1: L.format(',.1f'), dec2: L.format(',.2f'), pct: L.format('.0%'), spct: L.format('+.0%'),
+    brl: L.format('$,.2f'), brl0: L.format('$,.0f'),
+  };
+  const fmt = (k, v) => (v == null || Number.isNaN(+v) ? '—' : (f[k] || f.int)(+v));
+  const mesNome = (m) => { const [y, mm] = String(m).split('-'); return ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+mm - 1] + '/' + String(y).slice(2); };
+  const status = (...ids) => { const s = ids.map((i) => dash.data(i).status); if (s.includes('error')) return 'error'; if (s.every((x) => x === 'ok')) return 'ok'; if (s.includes('loading')) return 'loading'; return s.find((x) => x !== 'ok') || 'loading'; };
+  const placeholder = (el, st) => {
+    el.replaceChildren();
+    if (st === 'error') { const p = document.createElement('p'); p.className = 'gc-err'; p.textContent = 'Não foi possível carregar estes dados.'; el.append(p); el.classList.remove('dash-skeleton'); }
+    else if (st === 'loading') el.classList.add('dash-skeleton');
+    else { el.textContent = '—'; el.classList.remove('dash-skeleton'); }
+  };
+  const tip = (el) => { let t = el.querySelector(':scope > .gc-tip'); if (!t) { t = document.createElement('div'); t.className = 'gc-tip'; t.hidden = true; el.append(t); } return t; };
+  const showTip = (el, t, ev, text) => { const b = el.getBoundingClientRect(); t.textContent = text; t.hidden = false; const x = Math.min(ev.clientX - b.left + 12, b.width - t.offsetWidth - 4); t.style.left = Math.max(0, x) + 'px'; t.style.top = (ev.clientY - b.top - 32) + 'px'; };
+
+  // Barras horizontais: rows [{label, value, note?, color?}]
+  const hbars = (el, rows, opt = {}) => {
+    el.replaceChildren(); el.classList.remove('dash-skeleton');
+    if (!rows.length) { el.textContent = 'Sem registros no período.'; return; }
+    const W = el.clientWidth || 320, bh = 22, gap = 6, H = rows.length * (bh + gap);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+    const tmp = svg.append('g'); let lw = 0;
+    rows.forEach((r) => { const t = tmp.append('text').text(r.label); lw = Math.max(lw, t.node().getComputedTextLength()); });
+    tmp.remove(); lw = Math.min(lw + 8, W * 0.45);
+    const vals = rows.map((r) => fmt(opt.fmt, r.value) + (r.note ? '  ' + r.note : ''));
+    let vw = 0; const tmp2 = svg.append('g'); vals.forEach((v) => { vw = Math.max(vw, tmp2.append('text').text(v).node().getComputedTextLength()); }); tmp2.remove();
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.value) || 1]).range([0, Math.max(20, W - lw - vw - 12)]);
+    const t = tip(el);
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * (bh + gap)})`);
+    g.append('text').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d.label)
+      .each(function (d) { const el2 = this; let t = d.label; while (t.length > 4 && el2.getComputedTextLength() > lw - 10) { t = t.slice(0, -2); el2.textContent = t + '…'; } });
+    g.append('rect').attr('x', lw).attr('height', bh).attr('rx', 3).attr('width', (d) => Math.max(1, x(+d.value))).style('fill', (d) => d.color || dash.colors[0]);
+    g.append('text').attr('class', 'gc-vlabel').attr('x', (d) => lw + x(+d.value) + 6).attr('y', bh / 2).attr('dy', '0.35em').text((d, i) => vals[i]);
+    g.append('rect').attr('width', W).attr('height', bh).style('fill', 'transparent')
+      .on('pointermove', (ev, d) => showTip(el, t, ev, `${d.label}: ${fmt(opt.fmt, d.value)}${d.tip ? ' · ' + d.tip : ''}`))
+      .on('pointerleave', () => { t.hidden = true; });
+  };
+
+  // Colunas agrupadas: cats [label], series [{name, color, values[]}]
+  const cols = (el, cats, series, opt = {}) => {
+    el.replaceChildren(); el.classList.remove('dash-skeleton');
+    const W = el.clientWidth || 320, H = 220, m = { t: 18, r: 8, b: 24, l: 8 };
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+    const x0 = d3.scaleBand().domain(cats).range([m.l, W - m.r]).padding(0.2);
+    const x1 = d3.scaleBand().domain(series.map((s) => s.name)).range([0, x0.bandwidth()]).padding(0.08);
+    const max = d3.max(series.flatMap((s) => s.values.map((v) => +v || 0))) || 1;
+    const y = d3.scaleLinear().domain([0, max]).range([H - m.b, m.t]);
+    const t = tip(el);
+    const every = Math.ceil(cats.length / Math.max(1, Math.floor(W / 46)));
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickSize(0).tickPadding(6).tickValues(cats.filter((c, i) => i % every === 0))).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    series.forEach((s, si) => {
+      const g = svg.append('g');
+      g.selectAll('rect').data(s.values).join('rect').attr('x', (d, i) => x0(cats[i]) + x1(s.name)).attr('width', x1.bandwidth()).attr('y', (d) => y(+d || 0)).attr('height', (d) => H - m.b - y(+d || 0)).attr('rx', 2).style('fill', s.color)
+        .on('pointermove', (ev, d) => { const i = s.values.indexOf(d); showTip(el, t, ev, `${cats[s.values.indexOf(d)] ?? ''} · ${s.name}: ${fmt(opt.fmt, d)}`); })
+        .on('pointerleave', () => { t.hidden = true; });
+      if (opt.labels !== false && cats.length * series.length <= 14) g.selectAll('text').data(s.values).join('text').attr('class', 'gc-vlabel').attr('text-anchor', 'middle').attr('x', (d, i) => x0(cats[i]) + x1(s.name) + x1.bandwidth() / 2).attr('y', (d) => y(+d || 0) - 4).text((d) => fmt(opt.fmt, d));
+    });
+  };
+
+  // Linhas: xs [num], series [{name, color, values[] (null = sem ponto), dashed?}]
+  const lines = (el, xs, series, opt = {}) => {
+    el.replaceChildren(); el.classList.remove('dash-skeleton');
+    const W = el.clientWidth || 320, H = 240, m = { t: 12, r: 44, b: 24, l: 36 };
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+    const x = d3.scaleLinear().domain(d3.extent(xs)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(series.flatMap((s) => s.values.filter((v) => v != null))) || 1]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((v) => fmt('int', v))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, Math.floor(W / 60))).tickSize(0).tickPadding(6)).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    series.forEach((s) => {
+      const pts = xs.map((xv, i) => [xv, s.values[i]]).filter((p) => p[1] != null);
+      svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(pts)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.dashed ? 1.5 : 2).style('stroke-dasharray', s.dashed ? '5 4' : null);
+      const last = pts[pts.length - 1];
+      if (last && s.endLabel) svg.append('text').attr('class', 'gc-vlabel').attr('x', x(last[0]) + 4).attr('y', y(last[1])).attr('dy', '0.35em').text(fmt('int', last[1]));
+    });
+    const t = tip(el); const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px] = d3.pointer(ev); const xv = Math.round(x.invert(px)); const i = xs.indexOf(xv); if (i < 0) return; rule.attr('x1', x(xv)).attr('x2', x(xv)).style('opacity', 1); showTip(el, t, ev, `Dia ${xv}: ` + series.map((s) => `${s.name} ${fmt('int', s.values[i])}`).join(' · ')); })
+      .on('pointerleave', () => { t.hidden = true; rule.style('opacity', 0); });
+  };
+  return { fmt, mesNome, status, placeholder, hbars, cols, lines };
+})();
+</script>
+
+<script>
+// ---------- Abas ----------
+(() => {
+  const tabs = [...document.querySelectorAll('.gc-tab')];
+  const open = (id) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+    document.querySelectorAll('.gc-sec').forEach((s) => { s.hidden = s.id !== id; });
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => { open(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+  const h = (location.hash || '').slice(1);
+  if (h && document.getElementById(h) && document.getElementById(h).classList.contains('gc-sec')) open(h);
+})();
+
+// ---------- Números marcados ----------
+dash.draw('num', (el) => {
+  const id = el.dataset.source, field = el.dataset.field, d = dash.data(id);
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+  let row = null;
+  if (el.dataset.where) { const [k, v] = el.dataset.where.split('='); row = d.data.find((r) => String(r[k]) === decodeURIComponent(v)); }
+  else row = d.data[+(el.dataset.row || 0)];
+  const v = row ? row[field] : null;
+  el.textContent = gc.fmt(el.dataset.fmt, v);
+  el.classList.remove('dash-skeleton', 'gc-good', 'gc-bad');
+  if (el.dataset.goodAbove != null && v != null) el.classList.add(+v >= +el.dataset.goodAbove ? 'gc-good' : 'gc-bad');
+});
+dash.draw('sw0', (el) => { el.style.background = dash.colors[0]; });
+dash.draw('sw1', (el) => { el.style.background = dash.colors[1]; });
+
+
+// ---------- Faixa de metas ----------
+dash.draw('corte', (el) => {
+  const d = dash.data('c_prev_kpi'); if (d.status !== 'ok' || !d.data[0]) { el.textContent = '—'; return; }
+  const c = d.data[0].data_corte; el.textContent = c.slice(8) + '/' + c.slice(5, 7) + '/' + c.slice(0, 4);
+});
+const chip = (id, meta, superMeta) => (el) => {
+  const d = dash.data(id); if (d.status !== 'ok' || !d.data[0]) { el.textContent = '—'; el.className = 'gc-chip'; return; }
+  const p = d.data[0].projecao;
+  if (superMeta && p >= superMeta) { el.textContent = 'Super meta à vista'; el.className = 'gc-chip gc-good'; }
+  else if (p >= meta) { el.textContent = 'No ritmo da meta'; el.className = 'gc-chip gc-good'; }
+  else if (p >= meta * 0.9) { el.textContent = 'Perto da meta'; el.className = 'gc-chip gc-warn'; }
+  else { el.textContent = 'Abaixo do ritmo'; el.className = 'gc-chip gc-bad'; }
+};
+dash.draw('chipprev', chip('c_prev_kpi', 540, 560));
+dash.draw('chipsimp', chip('c_simp_kpi', 50));
+const meter = (id, meta, superMeta, field) => (el) => {
+  const d = dash.data(id), k = dash.data('c_prev_kpi');
+  if (d.status !== 'ok' || k.status !== 'ok' || !d.data[0] || !k.data[0]) return gc.placeholder(el, d.status === 'ok' ? k.status : d.status);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const r = d.data[0], real = +r[field] || 0, proj = +r.projecao || 0;
+  const esperado = Math.round(meta * k.data[0].dias_uteis_decorridos / k.data[0].dias_uteis_mes);
+  const W = el.clientWidth || 320, narrow = W < 560, H = narrow ? 80 : 64, y0 = 22, bh = 14;
+  const max = Math.max(superMeta || meta, proj, real) * 1.06;
+  const x = d3.scaleLinear().domain([0, max]).range([0, W]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || '');
+  svg.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', bh).attr('rx', bh / 2).style('fill', 'var(--color-border-line)');
+  svg.append('rect').attr('x', 0).attr('y', y0).attr('width', x(Math.min(proj, max))).attr('height', bh).attr('rx', bh / 2).style('fill', dash.colors[0]).style('opacity', 0.25);
+  svg.append('rect').attr('x', 0).attr('y', y0).attr('width', Math.max(bh, x(real))).attr('height', bh).attr('rx', bh / 2).style('fill', dash.colors[0]);
+  const mark = (v, label, strong) => {
+    const g = svg.append('g').attr('transform', `translate(${x(v)},0)`);
+    g.append('line').attr('y1', y0 - 4).attr('y2', y0 + bh + 4).style('stroke', strong ? 'var(--color-fg)' : 'var(--cds-chart-reference)').style('stroke-width', 2);
+    const t = g.append('text').attr('y', y0 - 8).text(label);
+    const w = t.node().getComputedTextLength();
+    t.attr('x', x(v) + w / 2 > W ? -w : x(v) - w / 2 < 0 ? 0 : -w / 2);
+  };
+  mark(meta, 'Meta ' + gc.fmt('int', meta), true);
+  if (superMeta) { const g = svg.append('g').attr('transform', `translate(${x(superMeta)},0)`); g.append('line').attr('y1', y0 - 4).attr('y2', y0 + bh + 4).style('stroke', 'var(--color-ok)').style('stroke-width', 2); }
+  svg.append('path').attr('d', d3.symbol(d3.symbolTriangle, 46)()).attr('transform', `translate(${x(esperado)},${y0 + bh + 8})`).style('fill', 'var(--color-fg-muted)');
+  const rest = `projeção ${gc.fmt('int', proj)}  ·  ▲ esperado hoje ${gc.fmt('int', esperado)}` + (superMeta ? `  ·  super meta ${gc.fmt('int', superMeta)}` : '');
+  const foot = svg.append('text').attr('y', narrow ? H - 18 : H - 2);
+  foot.append('tspan').text(`Realizado ${gc.fmt('int', real)}`).attr('class', 'gc-vlabel');
+  if (narrow) svg.append('text').attr('y', H - 2).text(rest); else foot.append('tspan').text('  ·  ' + rest);
+  const tip = el.querySelector('.gc-tip') || Object.assign(document.createElement('div'), { className: 'gc-tip', hidden: true }); el.append(tip);
+  svg.append('rect').attr('width', W).attr('height', H).style('fill', 'transparent')
+    .on('pointermove', (ev) => { const b = el.getBoundingClientRect(); tip.textContent = `Realizado ${gc.fmt('int', real)} · projeção ${gc.fmt('int', proj)} · esperado hoje ${gc.fmt('int', esperado)} · meta ${gc.fmt('int', meta)}`; tip.hidden = false; tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = '-30px'; })
+    .on('pointerleave', () => { tip.hidden = true; });
+};
+dash.draw('meterprev', meter('c_prev_kpi', 540, 560, 'vidas'));
+dash.draw('metersimp', meter('c_simp_kpi', 50, null, 'vendas'));
+// ---------- Frase de abertura ----------
+dash.draw('take', (el) => {
+  const st = gc.status('c_prev_kpi', 'c_simp_kpi');
+  if (st !== 'ok') return gc.placeholder(el, st);
+  const p = dash.data('c_prev_kpi').data[0], s = dash.data('c_simp_kpi').data[0];
+  const parts = [];
+  const span = (src, field, fmt, cls) => { const e = document.createElement('span'); e.dataset.source = src; e.dataset.field = field; e.dataset.row = '0'; e.textContent = gc.fmt(fmt, p && src === 'c_prev_kpi' ? p[field] : s[field]); if (cls) e.className = cls; return e; };
+  const txt = (t) => document.createTextNode(t);
+  const dentro = p.projecao >= 540;
+  parts.push(txt('A Prevident soma '), span('c_prev_kpi', 'vidas', 'int'), txt(' vidas até ' + p.data_corte.slice(8) + '/' + p.data_corte.slice(5, 7) + ' e projeta '), span('c_prev_kpi', 'projecao', 'int', dentro ? 'gc-good' : 'gc-bad'),
+    txt(dentro ? ' no ritmo atual, acima da meta de 540' : ' no ritmo atual, abaixo da meta de 540'), txt(p.var_mom != null ? (p.var_mom >= 0 ? ' e está ' : ' e está ') : ''),
+    ...(p.var_mom != null ? [span('c_prev_kpi', 'var_mom', 'spct', p.var_mom >= 0 ? 'gc-good' : 'gc-bad'), txt(' contra o mês anterior no mesmo período. ')] : [txt('. ')]),
+    txt('A Simplus tem '), span('c_simp_kpi', 'vendas', 'int', 'gc-bad'), txt(' vendas de 50 na meta.'));
+  el.replaceChildren(...parts); el.classList.remove('dash-skeleton');
+});
+
+// ---------- Gráficos de alavancas ----------
+dash.draw('pacing', (el) => {
+  const d = dash.data('c_pacing'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  const xs = d.data.map((r) => r.dia);
+  gc.lines(el, xs, [
+    { name: 'Meta', color: 'var(--cds-chart-reference)', values: d.data.map((r) => r.meta), dashed: true, endLabel: true },
+    { name: 'Novembro', color: dash.colors[1], values: d.data.map((r) => r.novembro), endLabel: true },
+    { name: 'Dezembro', color: dash.colors[0], values: d.data.map((r) => r.dezembro), endLabel: true },
+  ]);
+});
+dash.draw('meses', (el) => {
+  const d = dash.data('c_prev_meses'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.cols(el, d.data.map((r) => gc.mesNome(r.mes)), [{ name: 'Vidas', color: dash.colors[0], values: d.data.map((r) => r.vidas) }]);
+});
+dash.draw('uf', (el) => {
+  const d = dash.data('c_uf'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.slice(0, 10).map((r) => ({ label: r.uf, value: r.vidas, note: gc.fmt('pct', r.fatia) + (r.var_vs_nov != null ? ' · ' + gc.fmt('spct', r.var_vs_nov) : ''), tip: `${gc.fmt('brl0', r.mrr)} de MRR · nov. proporcional ${gc.fmt('int', r.nov_proporcional)}` })));
+});
+dash.draw('cidades', (el) => {
+  const d = dash.data('prev_dez_cidade');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.slice(0, 12).map((r) => { const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.uf) + ',' + encodeURIComponent(r.cidade); [r.cidade, r.uf, gc.fmt('int', r.vidas), gc.fmt('int', r.contratos), gc.fmt('brl0', r.mrr)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); return tr; }));
+});
+const mixDraw = (dim) => (el) => {
+  const d = dash.data('prev_dez_mix'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.filter((r) => r.dimensao === dim).sort((a, b) => b.vidas - a.vidas).map((r) => ({ label: r.categoria, value: +r.vidas, tip: `${gc.fmt('int', r.contratos)} contratos · ${gc.fmt('brl0', r.mrr)} de MRR` })));
+};
+dash.draw('mixplano', mixDraw('Plano'));
+dash.draw('mixforma', mixDraw('Forma de pagamento'));
+dash.draw('pag', (el) => {
+  const d = dash.data('c_pag'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); tr.dataset.key = r.mes; [gc.mesNome(r.mes), gc.fmt('int', r.vidas), gc.fmt('pct', r.pct_pagas), gc.fmt('pct', r.pct_pendentes), gc.fmt('pct', r.pct_nao_realizado), gc.fmt('int', r.canceladas)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); return tr; }));
+});
+const funil = (prod) => (el) => {
+  const d = dash.data('c_funil'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.filter((r) => r.produto === prod && r.negocios > 0).map((r) => ({ label: r.etapa, value: r.negocios, color: r.etapa === 'LOST' ? 'var(--cds-chart-muted)' : /WON/.test(r.etapa) ? dash.colors[2] : dash.colors[0] })));
+};
+dash.draw('funilprev', funil('Prevident'));
+dash.draw('funilsimp', funil('Simplus'));
+const perda = (id) => (el) => {
+  const d = dash.data(id); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  const col = d.columns ? d.columns[0] : Object.keys(d.data[0] || {})[0];
+  gc.hbars(el, d.data.filter((r) => +r.count > 0).sort((a, b) => b.count - a.count).map((r) => ({ label: r[col], value: +r.count, color: r[col] === 'Não informado' ? 'var(--cds-chart-muted)' : dash.colors[3] })));
+};
+dash.draw('perdaprev', perda('hs_perda_prev'));
+dash.draw('perdasimp', perda('hs_perda_simp'));
+dash.draw('simpmeses', (el) => {
+  const d = dash.data('c_simp_meses'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.cols(el, d.data.map((r) => gc.mesNome(r.mes)), [
+    { name: 'Pré-cadastros', color: dash.colors[0], values: d.data.map((r) => r.pre_cadastros) },
+    { name: 'Assinaturas', color: dash.colors[1], values: d.data.map((r) => r.assinaturas) },
+  ], { labels: false });
+});
+dash.draw('simpuf', (el) => {
+  const d = dash.data('c_simp_uf'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  gc.hbars(el, d.data.slice(0, 10).map((r) => ({ label: r.uf, value: r.pre_cadastros })));
+});
+
+// ---------- Eficiência ----------
+const cells = (tr, vals) => vals.forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+dash.draw('ranking', (el) => {
+  const d = dash.data('c_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, gc.fmt('int', r.vidas), '', gc.fmt('int', r.projecao), gc.fmt('int', r.contratos), gc.fmt('dec2', r.vidas_contrato), gc.fmt('brl0', r.mrr), gc.fmt('pct', r.pct_pagas), gc.fmt('pct', r.pct_nao_realizado), gc.fmt('pct', r.pct_folha), gc.fmt('int', r.vidas_nov), r.ufs]);
+    const td = tr.children[2];
+    if (r.pct_meta != null) { const b = document.createElement('span'); b.className = 'gc-bar'; const t = document.createElement('span'); t.className = 't'; const i = document.createElement('i'); i.style.width = Math.min(100, r.pct_meta * 100) + '%'; i.style.background = r.projecao >= 135 ? 'var(--color-ok)' : dash.colors[0]; t.append(i); const v = document.createElement('span'); v.textContent = gc.fmt('pct', r.pct_meta); b.append(t, v); td.append(b); } else td.textContent = '—';
+    if (r.projecao != null) tr.children[3].className = r.projecao >= 135 ? 'gc-good' : 'gc-bad'; return tr; }));
+});
+dash.draw('vdlegend', (el) => {
+  const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
+  el.replaceChildren(...vs.map((v, i) => { const s = document.createElement('span'); const k = document.createElement('i'); k.style.background = v === 'Outros' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length]; s.append(k, document.createTextNode(v)); return s; }));
+});
+dash.draw('venddia', (el) => {
+  const d = dash.data('prev_dez_vendedor_dia'); if (d.status !== 'ok') return gc.placeholder(el, d.status);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const vs = [...new Set(d.data.map((r) => r.vendedor))].sort((a, b) => (a === 'Outros') - (b === 'Outros') || d3.ascending(a, b));
+  const dias = [...new Set(d.data.map((r) => r.data))].sort();
+  const tab = dias.map((dt) => { const o = { data: dt }; vs.forEach((v) => { o[v] = d3.sum(d.data.filter((r) => r.data === dt && r.vendedor === v), (r) => +r.vidas); }); return o; });
+  const stack = d3.stack().keys(vs)(tab);
+  const W = el.clientWidth || 320, H = 230, m = { t: 10, r: 8, b: 24, l: 30 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label'));
+  const x = d3.scaleBand().domain(dias).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(tab, (o) => d3.sum(vs, (v) => o[v])) || 1]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r))).call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+  const every = Math.ceil(dias.length / Math.max(1, Math.floor(W / 40)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickValues(dias.filter((_, i) => i % every === 0)).tickFormat((s) => s.slice(8) + '/12')).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+  const t = el.querySelector('.gc-tip') || Object.assign(document.createElement('div'), { className: 'gc-tip', hidden: true }); el.append(t);
+  stack.forEach((s, i) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (p) => x(p.data.data)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => y(p[0]) - y(p[1])).style('fill', s.key === 'Outros' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length])
+    .on('pointermove', (ev, p) => { const b = el.getBoundingClientRect(); t.textContent = `${p.data.data.slice(8)}/12 · ` + vs.filter((v) => p.data[v]).map((v) => `${v} ${p.data[v]}`).join(' · '); t.hidden = false; t.style.left = Math.max(0, Math.min(ev.clientX - b.left + 12, b.width - t.offsetWidth - 4)) + 'px'; t.style.top = (ev.clientY - b.top - 32) + 'px'; })
+    .on('pointerleave', () => { t.hidden = true; }));
+});
+dash.draw('hsvend', (el) => {
+  const d = dash.data('c_hs_vend'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...d.data.map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, r.produto, gc.fmt('int', r.negocios), gc.fmt('int', r.em_aberto), gc.fmt('int', r.sal_mais), gc.fmt('int', r.ganhos), gc.fmt('int', r.perdidos), gc.fmt('pct', r.win_rate), gc.fmt('dec2', r.contatos_medios)]); return tr; }));
+});
+dash.draw('atto', (el) => {
+  const d = dash.data('atto_agentes'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...[...d.data].sort((a, b) => b.chamadas_atendidas - a.chamadas_atendidas).map((r) => { const tr = document.createElement('tr'); cells(tr, [r.vendedor, r.produto, gc.fmt('int', r.chamadas_atendidas), gc.fmt('dec1', r.horas_logado), gc.fmt('dec1', r.horas_pausa), gc.fmt('dec1', r.conversa_media_min), gc.fmt('dec1', r.espera_media_min)]); return tr; }));
+});
+</script>

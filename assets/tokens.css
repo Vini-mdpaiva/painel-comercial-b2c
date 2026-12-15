@@ -1,0 +1,22 @@
+/* Tokens visuais (equivalentes ao look "Ocean" do dashboard no Claude) */
+:root {
+  --color-fg: #0f2233; --color-fg-muted: #5a6d80; --color-bg: #f0f5fa; --color-panel: #ffffff; --color-border-line: #d8e2ec;
+  --color-ok: #006300; --color-warn: #734500; --color-bad: #8e2626;
+  --dash-c0: #1d4e89; --dash-c1: #2a78d6; --dash-c2: #1b9aaa; --dash-c3: #62b6e6; --dash-c4: #7fd1ae; --dash-c5: #7a4fb8; --dash-c6: #7a8b99; --dash-c7: #d9c8a0;
+  --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 17px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 24px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 24px; --cds-radius: 8px;
+  --cds-chart-muted: #c4cfda; --cds-chart-status-critical: #8e2626; --cds-chart-grid: #e6edf3; --cds-chart-axis: #c9d4df; --cds-chart-reference: #7a8b99;
+  --cds-text-secondary: #5a6d80; --cds-surface-popover: #ffffff; --cds-border: #d8e2ec; --cds-shadow-popover: 0 6px 20px rgba(15, 34, 51, .12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); -webkit-font-smoothing: antialiased; }
+#dash-root { max-width: 1320px; margin: 0 auto; padding: 32px 24px 48px; }
+@media (max-width: 600px) { #dash-root { padding: 20px 14px 32px; } }
+.dash-skeleton { color: transparent !important; position: relative; }
+.dash-skeleton:empty { display: block; min-height: 1.2em; }
+.dash-skeleton::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(90deg, #e6edf3, #f3f7fa, #e6edf3); background-size: 200% 100%; animation: dash-sk 1.2s infinite linear; }
+@keyframes dash-sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dash-skeleton::after { animation: none; } }

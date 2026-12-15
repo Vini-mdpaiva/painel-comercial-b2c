@@ -1,0 +1,9 @@
+{
+  "name": "painel-comercial-b2c",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Painel executivo de performance comercial Prevident e Simplus",
+  "dependencies": {
+    "@vercel/functions": "^2.2.0"
+  }
+}
