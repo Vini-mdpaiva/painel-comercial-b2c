@@ -1,8 +1,8 @@
 uf,cidade,vidas,contratos,mrr
-DF,Brasília,96,37,3535.1
+DF,Brasília,99,39,3699.8
 GO,Aparecida de Goiânia,25,12,997.5
-SP,São Bernardo do Campo,23,9,593.93
 SP,São Paulo,24,17,781.84
+SP,São Bernardo do Campo,23,9,593.93
 GO,Goiânia,9,1,319.1
 PR,Curitiba,9,6,359.4
 BA,Salvador,7,5,339.3
@@ -36,6 +36,7 @@ SP,Itapecerica da Serra,1,1,54.9
 GO,Inhumas,1,1,29.9
 MS,Ponta Porã,1,1,41.58
 SP,Carapicuíba,1,1,41.58
-AL,Maceió,1,1,45
 MS,Campo Grande,1,1,54.9
 PR,Maringá,1,1,30
+AL,Maceió,1,1,45
+MT,Tangará da Serra,1,1,41.58

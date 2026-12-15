@@ -58,7 +58,7 @@ window.dash = (() => {
 
   let t;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 150); });
-  new MutationObserver((muts) => { if (muts.some((m) => m.attributeName === 'hidden')) render(); })
+  new MutationObserver((muts) => { if (muts.some((m) => m.attributeName === 'hidden' && m.target.classList && m.target.classList.contains('gc-sec'))) render(); })
     .observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('DOMContentLoaded', load);
 

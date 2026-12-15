@@ -1,57 +1,56 @@
-mes,vendedor,motivo,vidas,contratos,mrr
-2026-10,Jefferson,Contrato não assinado,1,0,30
-2026-10,Jefferson,"Enviado, aguardando integração",1,0,54.9
-2026-10,Jefferson,Pagamento não realizado,15,9,578.8
-2026-10,Lizandra,"Enviado, aguardando integração",3,0,164.7
-2026-10,Lizandra,Pagamento não realizado,6,6,224.6
-2026-10,Lizandra,Venda cancelada,2,0,49.8
-2026-10,Milena,Pagamento não realizado,5,4,254.5
-2026-10,Natalia,"Enviado, aguardando integração",2,0,84.9
-2026-10,Natalia,Pagamento não realizado,13,8,493.8
-2026-10,Outros,Checkout não finalizado,4,2,134.7
-2026-10,Outros,Contrato não assinado,2,2,59.9
-2026-10,Outros,Pagamento não realizado,6,4,219.4
-2026-10,Outros,Venda cancelada,4,1,119.6
-2026-11,Jefferson,Contrato não assinado,1,1,30
-2026-11,Jefferson,"Enviado, aguardando integração",2,0,89.8
-2026-11,Jefferson,Pagamento não realizado,12,7,418.8
-2026-11,Jefferson,Venda cancelada,2,2,109.8
-2026-11,Lizandra,Contrato não assinado,1,1,54.9
-2026-11,Lizandra,"Enviado, aguardando integração",3,0,7.53
-2026-11,Lizandra,Pagamento não realizado,18,13,780.08
-2026-11,Lizandra,Venda cancelada,1,0,30
-2026-11,Milena,Contrato não assinado,1,1,30
-2026-11,Milena,"Enviado, aguardando integração",5,0,138.25
-2026-11,Milena,Pagamento não realizado,5,4,254.7
-2026-11,Milena,Venda cancelada,4,1,139.6
-2026-11,Natalia,Checkout não finalizado,1,1,29.9
-2026-11,Natalia,Contrato não assinado,1,0,30
-2026-11,Natalia,"Enviado, aguardando integração",7,0,320.7
-2026-11,Natalia,Pagamento não realizado,9,5,394.5
-2026-11,Natalia,Venda cancelada,5,3,156.2
-2026-11,Outros,Aguardando aprovação/envio ao BD,1,0,29.9
-2026-11,Outros,Checkout não finalizado,2,2,64.9
-2026-11,Outros,Contrato não assinado,2,1,59.8
-2026-11,Outros,"Enviado, aguardando integração",1,1,29.9
-2026-11,Outros,Pagamento não realizado,5,4,179.6
-2026-11,Outros,Venda cancelada,2,2,59.8
-2026-12,Jefferson,Contrato não assinado,1,1,18.25
-2026-12,Jefferson,"Enviado, aguardando integração",3,1,103.15
-2026-12,Jefferson,Pagamento não realizado,3,1,89.7
-2026-12,Jefferson,Venda cancelada,1,1,29.9
-2026-12,Lizandra,Aguardando aprovação/envio ao BD,3,1,39.01
-2026-12,Lizandra,Contrato não assinado,4,2,154.7
-2026-12,Lizandra,"Enviado, aguardando integração",3,3,164.7
-2026-12,Lizandra,Pagamento não realizado,4,2,139.6
-2026-12,Milena,Aguardando aprovação/envio ao BD,4,0,120
-2026-12,Milena,Contrato não assinado,3,2,100.39
-2026-12,Milena,"Enviado, aguardando integração",12,4,374.55
-2026-12,Milena,Pagamento não realizado,12,6,500.98
-2026-12,Natalia,Contrato não assinado,1,1,30
-2026-12,Natalia,"Enviado, aguardando integração",4,2,113.15
-2026-12,Natalia,Pagamento não realizado,3,2,144.7
-2026-12,Natalia,Venda cancelada,1,1,29.9
-2026-12,Outros,Aguardando aprovação/envio ao BD,5,2,189.5
-2026-12,Outros,Checkout não finalizado,3,3,119.8
-2026-12,Outros,"Enviado, aguardando integração",1,1,34.9
-2026-12,Outros,Pagamento não realizado,1,1,29.9
+mes,vendedor,responsavel,motivo,vidas,contratos,mrr
+2026-10,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",1,0,54.9
+2026-10,Jefferson,Vendedor,Contrato não assinado (folha),1,0,30
+2026-10,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),15,9,578.8
+2026-10,Lizandra,Operações,"Pago/assinado, enviado ao BD sem integrar",3,0,164.7
+2026-10,Lizandra,Vendedor,Pagamento não confirmado (cartão/PIX),6,6,224.6
+2026-10,Lizandra,—,Venda cancelada,2,0,49.8
+2026-10,Milena,Vendedor,Pagamento não confirmado (cartão/PIX),5,4,254.5
+2026-10,Natalia,Operações,"Pago/assinado, enviado ao BD sem integrar",2,0,84.9
+2026-10,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),13,8,493.8
+2026-10,Outros,Vendedor,Contrato não assinado (folha),2,2,59.9
+2026-10,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),6,4,219.4
+2026-10,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),4,2,134.7
+2026-10,Outros,—,Venda cancelada,4,1,119.6
+2026-11,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",2,0,89.8
+2026-11,Jefferson,Vendedor,Contrato não assinado (folha),1,1,30
+2026-11,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),12,7,418.8
+2026-11,Jefferson,—,Venda cancelada,2,2,109.8
+2026-11,Lizandra,Operações,"Pago/assinado, enviado ao BD sem integrar",3,0,7.53
+2026-11,Lizandra,Vendedor,Contrato não assinado (folha),1,1,54.9
+2026-11,Lizandra,Vendedor,Pagamento não confirmado (cartão/PIX),18,13,780.08
+2026-11,Lizandra,—,Venda cancelada,1,0,30
+2026-11,Milena,Operações,"Pago/assinado, enviado ao BD sem integrar",5,0,138.25
+2026-11,Milena,Vendedor,Contrato não assinado (folha),1,1,30
+2026-11,Milena,Vendedor,Pagamento não confirmado (cartão/PIX),5,4,254.7
+2026-11,Milena,—,Venda cancelada,4,1,139.6
+2026-11,Natalia,Operações,"Pago/assinado, enviado ao BD sem integrar",7,0,320.7
+2026-11,Natalia,Vendedor,Contrato não assinado (folha),1,0,30
+2026-11,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),9,5,394.5
+2026-11,Natalia,Vendedor,Sem forma de pagamento (checkout incompleto),1,1,29.9
+2026-11,Natalia,—,Venda cancelada,5,3,156.2
+2026-11,Outros,Operações,"Pago/assinado, enviado ao BD sem integrar",1,1,29.9
+2026-11,Outros,Operações,"Pago/assinado, não enviado ao BD",1,0,29.9
+2026-11,Outros,Vendedor,Contrato não assinado (folha),2,1,59.8
+2026-11,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),5,4,179.6
+2026-11,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),2,2,64.9
+2026-11,Outros,—,Venda cancelada,2,2,59.8
+2026-12,Jefferson,Operações,"Pago/assinado, enviado ao BD sem integrar",3,1,103.15
+2026-12,Jefferson,Vendedor,Contrato não assinado (folha),1,1,18.25
+2026-12,Jefferson,Vendedor,Pagamento não confirmado (cartão/PIX),4,2,131.28
+2026-12,Jefferson,—,Venda cancelada,1,1,29.9
+2026-12,Lizandra,Operações,"Pago/assinado, enviado ao BD sem integrar",6,5,272.75
+2026-12,Lizandra,Operações,"Pago/assinado, não enviado ao BD",5,2,165.46
+2026-12,Lizandra,Vendedor,Contrato não assinado (folha),1,0,30
+2026-12,Lizandra,Vendedor,Pagamento não confirmado (cartão/PIX),4,2,139.6
+2026-12,Milena,Operações,"Pago/assinado, enviado ao BD sem integrar",13,5,429.45
+2026-12,Milena,Operações,"Pago/assinado, não enviado ao BD",4,0,120
+2026-12,Milena,Vendedor,Contrato não assinado (folha),3,2,100.39
+2026-12,Milena,Vendedor,Pagamento não confirmado (cartão/PIX),12,6,500.98
+2026-12,Natalia,Operações,"Pago/assinado, enviado ao BD sem integrar",4,2,113.15
+2026-12,Natalia,Vendedor,Pagamento não confirmado (cartão/PIX),3,2,144.7
+2026-12,Natalia,—,Venda cancelada,1,1,29.9
+2026-12,Outros,Operações,"Pago/assinado, enviado ao BD sem integrar",1,1,34.9
+2026-12,Outros,Operações,"Pago/assinado, não enviado ao BD",5,2,189.5
+2026-12,Outros,Vendedor,Pagamento não confirmado (cartão/PIX),1,1,29.9
+2026-12,Outros,Vendedor,Sem forma de pagamento (checkout incompleto),3,3,119.8
