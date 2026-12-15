@@ -10,6 +10,6 @@ Painel executivo de performance (vidas, vendas, MRR, praças, funil e eficiênci
   - SimplusSys (Simplus): `simp_*.csv`
   - Atto (discador): `atto_agentes.csv`
   - HubSpot (retrato diário): `hs_*.json`, gerados por `tools/hubspot_tsv_to_json.py`
-- `middleware.js`: exige usuário e senha (`DASH_USER` e `DASH_PASS` nas variáveis do Vercel).
+- `middleware.js`: o painel é aberto; bloqueia arquivos internos. Só a área do administrador (`/admin`) pede login.
 
 Repositório privado. Não publique este conteúdo em repositório público.
