@@ -27,10 +27,10 @@ function mostrarLogin(texto) {
 async function entrar(me) {
   eu = me; $('#tela-login').hidden = true; $('#tela-app').hidden = false;
   $('#quem').textContent = `${me.nome} · ${me.papel === 'admin' ? 'administrador' : 'leitura'}`;
-  $('#tab-users').hidden = me.papel !== 'admin';
+  $('#tab-users').hidden = me.papel !== 'admin'; $('#tab-portal').hidden = me.papel !== 'admin';
   $('#aviso-senha').hidden = !me.trocar_senha;
   abrir(me.trocar_senha ? 'senha' : 'pend');
-  carregarPendencias(); carregarQualidade(); if (me.papel === 'admin') carregarUsuarios();
+  carregarPendencias(); carregarQualidade(); if (me.papel === 'admin') { carregarUsuarios(); carregarPortal(); }
 }
 function abrir(id) {
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
@@ -75,14 +75,21 @@ function desenharLista() {
     const tr = el('tr', { className: 'click' });
     const tag = el('span', { className: 'tag ' + (r.responsavel === 'Vendedor' ? 'v' : 'o'), textContent: r.responsavel });
     const bdTag = r.situacao_bd ? el('span', { className: 'tag ' + (/^Ativa/.test(r.situacao_bd) ? 'a' : 'o'), textContent: r.situacao_bd, style: 'margin-left:6px' }) : null;
-    tr.append(el('td', { textContent: fmtData(r.data_adesao) }), el('td', { textContent: r.nome }), el('td', { textContent: r.vendedor }), el('td', {}, ...[tag, bdTag].filter(Boolean)), el('td', { textContent: r.motivo }), el('td', { className: 'n', textContent: fmtInt(r.vidas_pendentes) }), el('td', { textContent: r.celular }));
+    const bxTag = r.baixa ? el('span', { className: 'tag a', textContent: 'baixa dada', style: 'margin-left:6px' }) : null;
+    tr.append(el('td', { textContent: fmtData(r.data_adesao) }), el('td', {}, r.nome, bxTag), el('td', { textContent: r.vendedor }), el('td', {}, ...[tag, bdTag].filter(Boolean)), el('td', { textContent: r.motivo }), el('td', { className: 'n', textContent: fmtInt(r.vidas_pendentes) }), el('td', { textContent: r.celular }));
     tr.onclick = () => { estado.aberta = estado.aberta === id ? '' : id; desenharLista(); };
     tb.append(tr);
     if (estado.aberta === id) {
       const dl = el('dl');
       [['CPF', r.cpf], ['Celular', r.celular], ['E-mail', r.email], ['Plano', r.plano], ['Forma de pagamento', r.forma_pagamento], ['Status do pagamento', r.status_pagamento], ['Status da assinatura', r.status_assinatura], ['Contas na venda', r.tipo], ['Enviado ao BD', r.enviado_bd], ['Situação no BD Connect', r.situacao_bd]].forEach(([k, v]) => dl.append(el('dt', { textContent: k }), el('dd', { textContent: v || '—' })));
       if (/^https?:\/\//.test(r.link_pagamento || '')) dl.append(el('dt', { textContent: 'Link de pagamento' }), el('dd', {}, el('a', { href: r.link_pagamento, target: '_blank', rel: 'noopener noreferrer', textContent: 'abrir' })));
-      tb.append(el('tr', { className: 'det' }, el('td', { colSpan: 7 }, dl)));
+      const extra = [];
+      if (eu && eu.papel === 'admin' && r.responsavel === 'Vendedor') {
+        extra.push(r.baixa
+          ? el('div', { className: 'row', style: 'margin-top:8px' }, el('span', { className: 'tag a', textContent: `Baixa dada em ${new Date(r.baixa.em).toLocaleDateString('pt-BR')}${r.baixa.obs ? ' · ' + r.baixa.obs : ''}` }), el('button', { className: 'btn', textContent: 'Desfazer baixa', onclick: (e) => { e.stopPropagation(); baixa(r, false); } }))
+          : el('div', { className: 'row', style: 'margin-top:8px' }, el('button', { className: 'btn primary', textContent: 'Dar baixa (pendência resolvida)', onclick: (e) => { e.stopPropagation(); baixa(r, true); } }), el('span', { className: 'note', textContent: 'Tira a conta da lista do vendedor e conta as vidas como efetivadas no portal até o Exacttus atualizar.' })));
+      }
+      tb.append(el('tr', { className: 'det' }, el('td', { colSpan: 7 }, dl, ...extra)));
     }
   });
   t.append(thead, tb);
@@ -148,7 +155,7 @@ async function carregarUsuarios() {
         acoes.append(el('button', { className: 'btn', textContent: 'Redefinir senha', onclick: () => redefinir(u) }), ' ', el('button', { className: 'btn danger', textContent: 'Remover', onclick: () => remover(u) }));
       }
       const quando = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
-      tb.append(el('tr', {}, el('td', { textContent: u.nome }), el('td', { textContent: u.usuario }), el('td', {}, el('span', { className: 'tag ' + (u.papel === 'admin' ? 'a' : 'o'), textContent: u.papel === 'admin' ? 'administrador' : 'leitura' })), el('td', { textContent: quando(u.criado_em) }), el('td', { textContent: quando(u.ultimo_login) + (u.trocar_senha ? ' · troca de senha pendente' : '') }), acoes));
+      tb.append(el('tr', {}, el('td', { textContent: u.nome }), el('td', { textContent: u.usuario }), el('td', {}, el('span', { className: 'tag ' + (u.papel === 'admin' ? 'a' : u.papel === 'vendedor' ? 'v' : 'o'), textContent: u.papel === 'admin' ? 'administrador' : u.papel === 'vendedor' ? 'vendedor · ' + (u.vendedor || '?') : 'leitura' })), el('td', { textContent: quando(u.criado_em) }), el('td', { textContent: quando(u.ultimo_login) + (u.trocar_senha ? ' · troca de senha pendente' : '') }), acoes));
     });
     t.append(el('thead', {}, h), tb); $('#users-lista').replaceChildren(t);
   } catch (e) { msg('#users-msg', e.message); }
@@ -157,7 +164,7 @@ const senhaAleatoria = () => { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQR
 $('#gerar').addEventListener('click', () => { $('#f-novo').senha.value = senhaAleatoria(); });
 $('#f-novo').addEventListener('submit', async (ev) => {
   ev.preventDefault(); const f = new FormData(ev.target);
-  try { await api('usuarios', { method: 'POST', body: { acao: 'criar', nome: f.get('nome'), usuario: f.get('usuario'), senha: f.get('senha') } }); msg('#novo-msg', `Usuário ${f.get('usuario')} criado. Senha inicial: ${f.get('senha')} (anote agora; ela não aparece de novo).`, 'ok'); ev.target.reset(); carregarUsuarios(); }
+  try { await api('usuarios', { method: 'POST', body: { acao: 'criar', nome: f.get('nome'), usuario: f.get('usuario'), senha: f.get('senha'), papel: f.get('papel'), vendedor: f.get('vendedor') } }); msg('#novo-msg', `Usuário ${f.get('usuario')} criado. Senha inicial: ${f.get('senha')} (anote agora; ela não aparece de novo).` + (f.get('papel') === 'vendedor' ? ' Endereço de acesso: ' + location.origin + '/vendedor' : ''), 'ok'); ev.target.reset(); carregarUsuarios(); }
   catch (e) { msg('#novo-msg', e.message); }
 });
 async function redefinir(u) {
@@ -171,6 +178,60 @@ async function remover(u) {
   try { await api('usuarios', { method: 'POST', body: { acao: 'remover', usuario: u.usuario } }); msg('#users-msg', `Acesso de ${u.usuario} removido.`, 'ok'); carregarUsuarios(); }
   catch (e) { msg('#users-msg', e.message); }
 }
+
+// ---------- Portal dos vendedores ----------
+let portal = null;
+const TIPO_ROT = { fechadas: 'Vidas fechadas', efetivadas: 'Vidas efetivadas', pendentes: 'Vidas pendentes', autocontratacao: 'Autocontratação atribuída', fora_target: 'Fora target (SBC)' };
+const quando = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—');
+const mesAtual = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
+async function portalAcao(body, alvo, ok) { try { const j = await api('portal', { method: 'POST', body }); if (ok) msg(alvo, typeof ok === 'function' ? ok(j) : ok, 'ok'); await carregarPortal(); return true; } catch (e) { msg(alvo, e.message); return false; } }
+async function carregarPortal() {
+  try { portal = await api('portal'); } catch (e) { msg('#metas-msg', e.message); return; }
+  const V = portal.vendedores;
+  const opts = (sel, extra = []) => { const s = $(sel), atual = s.value; s.replaceChildren(...extra.map(([v, t]) => el('option', { value: v, textContent: t })), ...V.map((v) => el('option', { value: v, textContent: v }))); if (atual) s.value = atual; };
+  opts('#novo-vend'); opts('#aj-vend'); opts('#rec-alvo', [['todos', 'Todo o time']]);
+  if (!$('#aj-mes').value) $('#aj-mes').value = mesAtual();
+  $('#metas').replaceChildren(...V.map((v) => { const i = el('input', { type: 'number', min: 1, max: 4999, value: portal.metas[v] || 135, style: 'width:90px' }); return el('label', {}, v, el('div', { className: 'row' }, i, el('button', { className: 'btn', type: 'button', textContent: 'Salvar', onclick: () => portalAcao({ acao: 'meta', vendedor: v, meta: +i.value }, '#metas-msg', `Meta de ${v}: ${i.value} vidas.`) }), el('a', { className: 'btn', href: '/vendedor/?v=' + encodeURIComponent(v), target: '_blank', rel: 'noopener', textContent: 'Ver portal' }))); }));
+  const rec = Object.values(portal.recados || {});
+  $('#rec-lista').replaceChildren(rec.length ? tabela(['Para', 'Recado', 'Publicado', ''], rec.map((r) => [r.alvo === 'todos' ? 'Todo o time' : r.alvo, r.texto, quando(r.em), el('button', { className: 'btn danger', textContent: 'Apagar', onclick: () => portalAcao({ acao: 'recado', alvo: r.alvo, texto: '' }, '#rec-msg', 'Recado apagado.') })])) : el('p', { className: 'note', textContent: 'Nenhum recado publicado.' }));
+  const aj = Object.entries(portal.ajustes || {}).map(([id, a]) => ({ id, ...a })).sort((a, b) => (a.em < b.em ? 1 : -1));
+  $('#aj-lista').replaceChildren(aj.length ? tabela(['Mês', 'Vendedor', 'Número', 'Vidas', 'Motivo', 'Origem', 'Quando', ''], aj.map((a) => [mesNome(a.mes), a.vendedor, TIPO_ROT[a.tipo] || a.tipo, (a.vidas > 0 ? '+' : '') + a.vidas + (a.titulares != null ? ` (${Math.abs(a.titulares)} tit.)` : ''), a.motivo, a.origem === 'planilha' ? 'planilha' : 'manual', quando(a.em), el('button', { className: 'btn danger', textContent: 'Remover', onclick: () => { if (confirm('Remover este ajuste?')) portalAcao({ acao: 'ajuste_remover', id: a.id }, '#aj-msg', 'Ajuste removido.'); } })])) : el('p', { className: 'note', textContent: 'Nenhum ajuste cadastrado.' }));
+  const bx = Object.entries(portal.resolvidas || {}).map(([chave, b]) => ({ chave, ...b })).sort((a, b) => (a.em < b.em ? 1 : -1));
+  $('#bx-lista').replaceChildren(bx.length ? tabela(['Adesão', 'Vendedor', 'Observação', 'Baixa em', ''], bx.map((b) => [fmtData(b.chave.slice(0, 10)) + '/' + b.chave.slice(0, 4), b.vendedor, b.obs || '—', quando(b.em), el('button', { className: 'btn', textContent: 'Desfazer', onclick: () => portalAcao({ acao: 'baixa_desfazer', chave: b.chave }, '#bx-msg', 'Baixa desfeita.').then(carregarPendencias) })])) : el('p', { className: 'note', textContent: 'Nenhuma baixa dada.' }));
+}
+function tabela(cab, linhas) {
+  const t = el('table'), h = el('tr'); cab.forEach((c) => h.append(el('th', { textContent: c })));
+  const tb = el('tbody'); linhas.forEach((l) => { const tr = el('tr'); l.forEach((c) => tr.append(c instanceof Node ? el('td', {}, c) : el('td', { textContent: c, style: 'white-space:normal' }))); tb.append(tr); });
+  t.append(el('thead', {}, h), tb); return t;
+}
+async function baixa(r, dar) {
+  if (dar) { const obs = prompt(`Dar baixa na pendência de ${r.nome} (${r.vendedor})? Escreva uma observação (opcional):`, ''); if (obs === null) return; await portalAcao({ acao: 'baixa', chave: r.chave, vendedor: r.vendedor, obs }, '#pend-copy', 'Baixa dada. A conta saiu da lista do vendedor.'); }
+  else await portalAcao({ acao: 'baixa_desfazer', chave: r.chave }, '#pend-copy', 'Baixa desfeita.');
+  await carregarPendencias();
+}
+$('#novo-papel').addEventListener('change', () => { $('#novo-vend-l').hidden = $('#novo-papel').value !== 'vendedor'; });
+$('#f-recado').addEventListener('submit', (ev) => { ev.preventDefault(); const f = new FormData(ev.target); portalAcao({ acao: 'recado', alvo: f.get('alvo'), texto: f.get('texto') }, '#rec-msg', f.get('texto').trim() ? 'Recado publicado no portal.' : 'Recado apagado.').then((ok) => { if (ok) $('#rec-texto').value = ''; }); });
+$('#f-ajuste').addEventListener('submit', (ev) => { ev.preventDefault(); const f = new FormData(ev.target); portalAcao({ acao: 'ajuste', mes: f.get('mes'), vendedor: f.get('vendedor'), tipo: f.get('tipo'), vidas: +f.get('vidas'), titulares: f.get('titulares'), motivo: f.get('motivo') }, '#aj-msg', 'Ajuste adicionado. Já aparece no portal do vendedor.').then((ok) => { if (ok) { ev.target.vidas.value = ''; ev.target.titulares.value = ''; ev.target.motivo.value = ''; } }); });
+let loteUp = [];
+$('#b-modelo').addEventListener('click', () => {
+  const txt = 'vendedor;mes;tipo;vidas;titulares;motivo\nLizandra;' + mesAtual() + ';efetivadas;2;1;Venda registrada com o vendedor errado no Exacttus\nJefferson;' + mesAtual() + ';autocontratacao;3;1;Cliente fechou no app pelo link do Jefferson\n';
+  const url = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/csv;charset=utf-8' })); const a = el('a', { href: url, download: 'modelo-ajustes-portal.csv' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 3000);
+});
+function lerCsvTexto(t) {
+  t = t.replace(/^\ufeff/, ''); const sep = (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
+  const linhas = t.split(/\r?\n/).filter((l) => l.trim()); if (linhas.length < 2) return [];
+  const cab = linhas[0].split(sep).map((c) => c.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^"|"$/g, ''));
+  return linhas.slice(1).map((l) => { const c = l.split(sep).map((x) => x.trim().replace(/^"|"$/g, '')); const o = {}; cab.forEach((h, i) => { o[h] = c[i] || ''; }); return { vendedor: o.vendedor, mes: o.mes, tipo: (o.tipo || '').toLowerCase(), vidas: +String(o.vidas).replace(',', '.'), titulares: o.titulares || '', motivo: o.motivo }; });
+}
+$('#up-arq').addEventListener('change', async (ev) => {
+  const f = ev.target.files[0]; loteUp = []; $('#b-up').disabled = true; msg('#up-msg', ''); $('#up-prev').replaceChildren(); if (!f) return;
+  if (f.size > 200000) return msg('#up-msg', 'Arquivo grande demais (máx. 200 KB).');
+  loteUp = lerCsvTexto(await f.text());
+  if (!loteUp.length) return msg('#up-msg', 'Não encontrei linhas. Confira se o arquivo tem o cabeçalho vendedor, mes, tipo, vidas, titulares, motivo.');
+  $('#up-prev').replaceChildren(el('p', { className: 'note', textContent: `${loteUp.length} linhas lidas. Confira e clique em "Enviar ajustes".` }), tabela(['Vendedor', 'Mês', 'Tipo', 'Vidas', 'Titulares', 'Motivo'], loteUp.slice(0, 50).map((l) => [l.vendedor, l.mes, l.tipo, String(l.vidas), l.titulares || 'todas', l.motivo])));
+  $('#b-up').disabled = false;
+});
+$('#b-up').addEventListener('click', async () => { if (!loteUp.length) return; $('#b-up').disabled = true; const ok = await portalAcao({ acao: 'ajustes_lote', linhas: loteUp }, '#up-msg', (j) => `${j.criados} ajustes criados a partir da planilha.`); if (ok) { loteUp = []; $('#up-arq').value = ''; $('#up-prev').replaceChildren(); } else $('#b-up').disabled = false; });
 
 // ---------- Minha senha ----------
 $('#f-senha').addEventListener('submit', async (ev) => {

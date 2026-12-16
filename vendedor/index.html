@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b4f40">
+<title>Portal do vendedor · Prevident</title>
+<link rel="stylesheet" href="/vendedor/vendedor.css">
+</head>
+<body>
+<div id="tela-login" class="login-wrap" hidden>
+  <div class="login-card">
+    <div class="marca"><span class="marca-p">Prev</span><span class="marca-d">ident</span></div>
+    <h1>Portal do vendedor</h1>
+    <p class="sub">Suas vendas, sua meta e o que falta resolver, num lugar só.</p>
+    <form id="f-login">
+      <label>Usuário<input name="usuario" autocomplete="username" required autocapitalize="none"></label>
+      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <button class="btn primario grande" type="submit">Entrar</button>
+      <div id="login-msg" class="msg-area"></div>
+    </form>
+    <p class="mini">Esqueceu a senha? Fale com o seu gestor.</p>
+  </div>
+</div>
+
+<div id="tela-senha" class="login-wrap" hidden>
+  <div class="login-card">
+    <div class="marca"><span class="marca-p">Prev</span><span class="marca-d">ident</span></div>
+    <h1>Crie a sua senha</h1>
+    <p class="sub">É o seu primeiro acesso ou a sua senha foi redefinida. Escolha uma senha só sua, com pelo menos 10 caracteres.</p>
+    <form id="f-senha">
+      <label>Senha atual (a que você recebeu)<input name="atual" type="password" autocomplete="current-password" required></label>
+      <label>Nova senha<input name="nova" type="password" autocomplete="new-password" required minlength="10"></label>
+      <label>Repita a nova senha<input name="nova2" type="password" autocomplete="new-password" required minlength="10"></label>
+      <button class="btn primario grande" type="submit">Salvar e entrar</button>
+      <div id="senha-msg" class="msg-area"></div>
+    </form>
+  </div>
+</div>
+
+<div id="tela-app" hidden>
+  <header class="topo">
+    <div class="topo-in">
+      <div class="marca pequena"><span class="marca-p">Prev</span><span class="marca-d">ident</span><span class="marca-s">Portal do vendedor</span></div>
+      <div class="topo-acoes">
+        <label class="ver-como" id="ver-como" hidden>Ver como<select id="sel-vend"></select></label>
+        <button class="btn fantasma" id="b-senha" type="button">Minha senha</button>
+        <button class="btn fantasma" id="b-sair" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <section class="saudacao">
+      <div>
+        <h1 id="ola">Olá</h1>
+        <p id="periodo" class="sub"></p>
+      </div>
+      <div id="badge-pos" class="badge-pos"></div>
+    </section>
+
+    <div id="recados"></div>
+
+    <section class="hero" aria-labelledby="hero-t">
+      <div class="hero-anel"><svg id="anel" viewBox="0 0 200 200" role="img" aria-labelledby="anel-t"><title id="anel-t">Progresso da meta</title></svg></div>
+      <div class="hero-txt">
+        <span class="eyebrow" id="hero-t">Sua meta do mês</span>
+        <div class="hero-pct"><b id="h-pct">—</b><span>da meta de <b id="h-meta">—</b> vidas efetivadas</span></div>
+        <ul class="hero-lista">
+          <li><span class="ico i-alvo" aria-hidden="true"></span><span id="h-falta"></span></li>
+          <li><span class="ico i-ritmo" aria-hidden="true"></span><span id="h-ritmo"></span></li>
+          <li><span class="ico i-cal" aria-hidden="true"></span><span id="h-dias"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bigs">
+      <article class="big azul">
+        <span class="big-rot">Vidas fechadas</span>
+        <b class="big-num" id="b-fech">—</b>
+        <span class="big-sub" id="b-fech-s"></span>
+      </article>
+      <a class="big ambar" href="#resolver">
+        <span class="big-rot">Pendentes com você</span>
+        <b class="big-num" id="b-pend">—</b>
+        <span class="big-sub" id="b-pend-s"></span>
+        <span class="big-cta">Resolver agora →</span>
+      </a>
+      <article class="big verde">
+        <span class="big-rot">Vidas efetivadas</span>
+        <b class="big-num" id="b-efet">—</b>
+        <span class="big-sub" id="b-efet-s"></span>
+      </article>
+    </section>
+
+    <section class="card apur" aria-labelledby="ap-t">
+      <div class="card-h"><h3 id="ap-t">Apuração do mês</h3><span class="card-s">cada vida em uma linha só · titulares, dependentes e total</span></div>
+      <div id="ap-resumo" class="ap-resumo"></div>
+      <div id="apuracao"></div>
+    </section>
+
+    <h2 class="sec-t">Suas vendas no mês</h2>
+    <section class="grade">
+      <article class="card largo">
+        <div class="card-h"><h3>Vidas fechadas por dia</h3><span class="card-s">dias úteis do mês</span></div>
+        <div id="g-dia" class="grafico"></div>
+      </article>
+      <article class="card">
+        <div class="card-h"><h3>Onde estão as suas vidas</h3><span class="card-s">todas as vidas fechadas no mês</span></div>
+        <div id="g-status"></div>
+      </article>
+      <article class="card">
+        <div class="card-h"><h3>Tipo de venda</h3><span class="card-s">fechadas e, em verde, efetivadas</span></div>
+        <div id="g-comp"></div>
+      </article>
+    </section>
+
+    <div id="ajustes"></div>
+
+    <h2 class="sec-t" id="resolver">Para resolver</h2>
+    <section class="card">
+      <div class="card-h"><h3 id="res-t">Contas com pendência sua</h3><span class="card-s" id="res-s"></span></div>
+      <div id="chips" class="chips" role="group" aria-label="Filtrar por motivo"></div>
+      <div id="dica" class="dica" hidden></div>
+      <div id="contas" class="contas"></div>
+      <p class="nota" id="ops-nota"></p>
+    </section>
+
+    <footer class="rodape">
+      <p><b>Como contamos.</b> A venda é efetivada quando o Exacttus integra no BD ou quando já está paga (cartão ou PIX) ou assinada (desconto em folha) esperando Operações. Até estar paga ou assinada, a pendência é sua. Vendas do convênio Prefeitura de São Bernardo do Campo aparecem como "fora target": contam para a comissão, não para a meta. Autocontratação (vendas feitas pelo cliente no app) entra nos seus números quando o gestor credita a venda a você.</p>
+      <p id="atualizado"></p>
+    </footer>
+  </main>
+</div>
+
+<div id="modal-senha" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ms-t">
+    <h2 id="ms-t">Trocar minha senha</h2>
+    <form id="f-senha2">
+      <label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
+      <label>Nova senha (mín. 10)<input name="nova" type="password" autocomplete="new-password" required minlength="10"></label>
+      <label>Repita a nova senha<input name="nova2" type="password" autocomplete="new-password" required minlength="10"></label>
+      <div class="linha"><button class="btn primario" type="submit">Salvar</button><button class="btn" type="button" id="ms-fechar">Cancelar</button></div>
+      <div id="senha2-msg" class="msg-area"></div>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/vendedor/vendedor.js"></script>
+</body>
+</html>
