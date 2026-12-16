@@ -4,7 +4,7 @@
       "includeFiles": "{secure,data}/**",
       "maxDuration": 10
     },
-    "api/vendedor/*.js": {
+    "api/vendedor/[acao].js": {
       "includeFiles": "{secure,data}/**",
       "maxDuration": 10
     }
