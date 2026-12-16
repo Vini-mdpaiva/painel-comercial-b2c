@@ -4,7 +4,7 @@ import { next } from '@vercel/functions';
 
 export const config = { matcher: '/:path*' };
 
-const BLOQUEADOS = ['/secure', '/tools', '/api/_lib', '/api/_vendas', '/middleware', '/package', '/vercel.json', '/README', '/page.html', '/.git'];
+const BLOQUEADOS = ['/secure', '/tools', '/api/_lib', '/middleware', '/package', '/vercel.json', '/README', '/page.html', '/.git'];
 
 export default function middleware(request) {
   const { pathname } = new URL(request.url);

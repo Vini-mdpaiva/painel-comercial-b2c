@@ -73,7 +73,6 @@ ul { margin: 0; padding-left: 18px; line-height: 1.6; }
     <nav class="tabs" role="tablist">
       <button class="tab" data-tab="pend" aria-selected="true">Contas pendentes</button>
       <button class="tab" data-tab="qual" aria-selected="false">Qualidade dos dados</button>
-      <button class="tab" data-tab="portal" aria-selected="false" id="tab-portal" hidden>Portal dos vendedores</button>
       <button class="tab" data-tab="users" aria-selected="false" id="tab-users" hidden>Usuários</button>
       <button class="tab" data-tab="senha" aria-selected="false">Minha senha</button>
     </nav>
@@ -97,60 +96,18 @@ ul { margin: 0; padding-left: 18px; line-height: 1.6; }
       <div class="card"><h2>Lacunas que limitam o painel hoje</h2><ul id="qual-lacunas"></ul></div>
     </div>
 
-    <div id="sec-portal" class="sec" hidden style="flex-direction:column;gap:16px">
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><div><h2>Metas individuais do mês</h2><div class="note">Vidas efetivadas. Sem meta cadastrada, vale 135.</div></div><a class="btn" href="/vendedor/" target="_blank" rel="noopener">Abrir o portal (ver como vendedor)</a></div>
-        <div class="row" id="metas"></div><div id="metas-msg"></div>
-      </div>
-      <div class="card">
-        <h2>Recados no portal</h2>
-        <form id="f-recado" class="row">
-          <label>Para<select name="alvo" id="rec-alvo"></select></label>
-          <label style="flex:1;min-width:280px">Recado (deixe vazio para apagar)<textarea name="texto" maxlength="600" style="min-height:70px" id="rec-texto"></textarea></label>
-          <button class="btn primary" type="submit">Publicar</button>
-        </form>
-        <div id="rec-msg"></div><div class="tw" id="rec-lista"></div>
-      </div>
-      <div class="card">
-        <h2>Ajustes manuais de números</h2>
-        <div class="note"><b>Autocontratação atribuída:</b> vendas que o cliente fechou sozinho no app (Digital) e que você credita a um vendedor. Entram na meta e nos números dele e aparecem na linha "Autocontratação" da apuração. <b>Fora target:</b> só se precisar corrigir as vendas de São Bernardo (contam para comissão, não para meta); normalmente elas vêm do Exacttus.</div>
-        <form id="f-ajuste" class="row">
-          <label>Mês<input name="mes" id="aj-mes" placeholder="2026-12" required pattern="20[0-9]{2}-(0[1-9]|1[0-2])" size="8"></label>
-          <label>Vendedor<select name="vendedor" id="aj-vend"></select></label>
-          <label>Número<select name="tipo"><option value="efetivadas">Vidas efetivadas</option><option value="fechadas">Vidas fechadas</option><option value="pendentes">Vidas pendentes</option><option value="autocontratacao">Autocontratação atribuída</option><option value="fora_target">Fora target (São Bernardo)</option></select></label>
-          <label>Vidas (+ soma, − tira)<input name="vidas" type="number" required step="1" min="-500" max="500" size="6"></label>
-          <label>Dessas, titulares<input name="titulares" type="number" step="1" min="-500" max="500" size="6" placeholder="todas"></label>
-          <label style="flex:1;min-width:220px">Motivo (aparece para o vendedor)<input name="motivo" required maxlength="200"></label>
-          <button class="btn primary" type="submit">Adicionar ajuste</button>
-        </form>
-        <div id="aj-msg"></div><div class="tw" id="aj-lista"></div>
-      </div>
-      <div class="card">
-        <div class="row" style="justify-content:space-between"><div><h2>Subir planilha de ajustes</h2><div class="note">CSV com as colunas <b>vendedor, mes, tipo, vidas, titulares, motivo</b> (tipo: fechadas, efetivadas, pendentes, autocontratacao ou fora_target; titulares pode ficar em branco). No Excel: Arquivo → Salvar como → CSV. Cada linha vira um ajuste.</div></div><button class="btn" id="b-modelo" type="button">Baixar modelo</button></div>
-        <div class="row"><input type="file" id="up-arq" accept=".csv,text/csv"><button class="btn primary" id="b-up" type="button" disabled>Enviar ajustes</button></div>
-        <div id="up-msg"></div><div class="tw" id="up-prev"></div>
-      </div>
-      <div class="card">
-        <h2>Baixas de pendências</h2>
-        <div class="note">Para dar baixa, abra uma conta na aba "Contas pendentes" e clique em "Dar baixa". A conta sai da lista do vendedor e as vidas passam a contar como efetivadas no portal até o Exacttus atualizar.</div>
-        <div id="bx-msg"></div><div class="tw" id="bx-lista"></div>
-      </div>
-    </div>
-
     <div id="sec-users" class="sec" hidden style="flex-direction:column;gap:16px">
       <div class="card">
         <h2>Novo usuário</h2>
         <form id="f-novo" class="row">
           <label>Nome<input name="nome" required maxlength="80"></label>
           <label>Usuário<input name="usuario" required pattern="[a-z0-9._\-]{3,32}" title="3 a 32 letras minúsculas, números, ponto, hífen ou sublinhado"></label>
-          <label>Acesso<select name="papel" id="novo-papel"><option value="vendedor">Vendedor (portal do vendedor)</option><option value="leitor">Leitura (área do administrador)</option></select></label>
-          <label id="novo-vend-l">Vendas de<select name="vendedor" id="novo-vend"></select></label>
           <label>Senha inicial (mín. 10)<input name="senha" required minlength="10"></label>
           <button class="btn" type="button" id="gerar">Gerar senha</button>
           <button class="btn primary" type="submit">Criar usuário</button>
         </form>
         <div id="novo-msg"></div>
-        <p class="note">Vendedor entra em <b>/vendedor</b> e vê só as próprias vendas e pendências; leitura entra aqui e vê tudo, sem mexer em usuários. O usuário novo entra com a senha inicial e é convidado a trocá-la. Envie a senha por um canal diferente do usuário (ex.: usuário por e-mail, senha por mensagem).</p>
+        <p class="note">O usuário novo entra com a senha inicial e é convidado a trocá-la. Envie a senha por um canal diferente do usuário (ex.: usuário por e-mail, senha por mensagem).</p>
       </div>
       <div class="card"><h2>Usuários com acesso</h2><div id="users-msg"></div><div class="tw" id="users-lista"></div></div>
     </div>

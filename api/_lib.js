@@ -63,8 +63,7 @@ export function sessionCookie(u) {
 }
 export const clearCookie = 'adm_sess=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0';
 
-// admin: só administrador. portal: área do vendedor (vendedor ou administrador). Sem opção: área do administrador (administrador ou leitura; vendedor nunca entra).
-export async function requireSession(req, { admin = false, portal = false } = {}) {
+export async function requireSession(req, { admin = false } = {}) {
   const c = (req.headers.get('cookie') || '').split(/;\s*/).find((x) => x.startsWith('adm_sess='));
   if (!c) throw new HttpError(401, 'Faça login.');
   const [payload, sig] = c.slice(9).split('.');
@@ -76,8 +75,6 @@ export async function requireSession(req, { admin = false, portal = false } = {}
   if (!rec) throw new HttpError(401, 'Usuário não encontrado.');
   if (rec.sessao_minima && !(s.iat >= rec.sessao_minima)) throw new HttpError(401, 'Sua senha foi alterada. Faça login de novo.');
   if (admin && rec.papel !== 'admin') throw new HttpError(403, 'Só o administrador pode fazer isso.');
-  if (portal && !['vendedor', 'admin'].includes(rec.papel)) throw new HttpError(403, 'Seu usuário não tem acesso ao portal do vendedor.');
-  if (!portal && rec.papel === 'vendedor') throw new HttpError(403, 'Seu acesso é pelo portal do vendedor.');
   return { usuario: s.u, ...rec };
 }
 
@@ -91,7 +88,7 @@ export async function corpo(req) {
   try { return await req.json(); } catch { throw new HttpError(400, 'Pedido inválido.'); }
 }
 
-export const publico = (u, rec) => ({ usuario: u, nome: rec.nome || u, papel: rec.papel, vendedor: rec.vendedor || null, criado_em: rec.criado_em || null, ultimo_login: rec.ultimo_login || null, trocar_senha: !!rec.trocar_senha });
+export const publico = (u, rec) => ({ usuario: u, nome: rec.nome || u, papel: rec.papel, criado_em: rec.criado_em || null, ultimo_login: rec.ultimo_login || null, trocar_senha: !!rec.trocar_senha });
 
 // ---------- Arquivos do projeto ----------
 export const arquivo = (...p) => fs.readFile(path.join(process.cwd(), ...p), 'utf8');
@@ -120,50 +117,3 @@ export async function lerPendencias() {
   const csv = Buffer.concat([d.update(Buffer.from(raw.ct, 'base64')), d.final()]).toString('utf8');
   return { gerado_em: raw.gerado_em, linhas: parseCsv(csv) };
 }
-
-// ---------- Login (área do administrador e portal do vendedor) ----------
-export async function fazerLogin(req, { portal = false } = {}) {
-  mesmaOrigem(req);
-  const { usuario, senha } = await corpo(req);
-  const u = String(usuario || '').trim().toLowerCase();
-  if (!u || !senha) throw new HttpError(400, 'Informe usuário e senha.');
-  // Limite de tentativas: 8 erros em 15 minutos por usuário (30 por IP) bloqueiam o login
-  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'sem-ip';
-  const chave = `tent:${u}`, chaveIp = `tentip:${ip}`;
-  const [erros, errosIp] = await Promise.all([redis('GET', chave), redis('GET', chaveIp)]);
-  if (+erros >= 8 || +errosIp >= 30) throw new HttpError(429, 'Muitas tentativas. Espere 15 minutos e tente de novo.');
-  let rec = await getUser(u);
-  // Primeiro acesso: sem nenhum usuário cadastrado, o administrador entra com a senha inicial do Vercel
-  if (!portal && !rec && u === 'vinicius' && +(await redis('HLEN', 'users')) === 0) {
-    const ini = process.env.ADMIN_INITIAL_PASSWORD;
-    if (ini && senha === ini) {
-      rec = { nome: 'Vinicius Paiva', papel: 'admin', ...hashPass(ini), trocar_senha: true, criado_em: new Date().toISOString() };
-      await putUser(u, rec);
-    }
-  }
-  if (!rec || !checkPass(senha, rec)) {
-    await Promise.all([redis('INCR', chave), redis('EXPIRE', chave, 900), redis('INCR', chaveIp), redis('EXPIRE', chaveIp, 900)]);
-    throw new HttpError(401, 'Usuário ou senha incorretos.');
-  }
-  if (portal && !['vendedor', 'admin'].includes(rec.papel)) throw new HttpError(403, 'Seu usuário não tem acesso ao portal do vendedor.');
-  if (!portal && rec.papel === 'vendedor') throw new HttpError(403, 'Seu acesso é pelo portal do vendedor: painel-comercial-diretoria.vercel.app/vendedor');
-  await redis('DEL', chave);
-  rec.ultimo_login = new Date().toISOString();
-  await putUser(u, rec);
-  return json(publico(u, rec), 200, { 'Set-Cookie': sessionCookie(u) });
-}
-
-// Troca da própria senha (qualquer área)
-export async function trocarSenha(req, opts) {
-  mesmaOrigem(req);
-  const s = await requireSession(req, opts);
-  const { atual, nova } = await corpo(req);
-  if (!checkPass(atual, s)) throw new HttpError(400, 'A senha atual não confere.');
-  validaSenha(nova);
-  if (nova === atual) throw new HttpError(400, 'A nova senha precisa ser diferente da atual.');
-  const { usuario, ...rec } = s;
-  await putUser(usuario, { ...rec, ...hashPass(nova), trocar_senha: false, sessao_minima: Date.now() });
-  return json({ ok: true }, 200, { 'Set-Cookie': sessionCookie(usuario) });
-}
-
-export const VENDEDORES = ['Jefferson', 'Lizandra', 'Milena', 'Natalia'];

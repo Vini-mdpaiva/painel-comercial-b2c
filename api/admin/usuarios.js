@@ -1,4 +1,4 @@
-import { handle, json, corpo, mesmaOrigem, requireSession, redis, getUser, putUser, hashPass, validaSenha, validaUsuario, publico, HttpError, VENDEDORES } from '../_lib.js';
+import { handle, json, corpo, mesmaOrigem, requireSession, redis, getUser, putUser, hashPass, validaSenha, validaUsuario, publico, HttpError } from '../_lib.js';
 
 // Lista os usuários (só administrador)
 export const GET = handle(async (req) => {
@@ -14,7 +14,7 @@ export const GET = handle(async (req) => {
 export const POST = handle(async (req) => {
   mesmaOrigem(req);
   const adm = await requireSession(req, { admin: true });
-  const { acao, usuario, nome, senha, papel, vendedor } = await corpo(req);
+  const { acao, usuario, nome, senha } = await corpo(req);
   const u = String(usuario || '').trim().toLowerCase();
   validaUsuario(u);
   const atual = await getUser(u);
@@ -24,9 +24,7 @@ export const POST = handle(async (req) => {
     validaSenha(senha);
     const n = String(nome || '').trim().slice(0, 80);
     if (!n) throw new HttpError(400, 'Informe o nome da pessoa.');
-    const p = papel === 'vendedor' ? 'vendedor' : 'leitor';
-    if (p === 'vendedor' && !VENDEDORES.includes(vendedor)) throw new HttpError(400, 'Escolha de qual vendedor são as vendas: ' + VENDEDORES.join(', ') + '.');
-    await putUser(u, { nome: n, papel: p, ...(p === 'vendedor' ? { vendedor } : {}), ...hashPass(senha), trocar_senha: true, criado_em: new Date().toISOString(), criado_por: adm.usuario });
+    await putUser(u, { nome: n, papel: 'leitor', ...hashPass(senha), trocar_senha: true, criado_em: new Date().toISOString(), criado_por: adm.usuario });
     return json({ ok: true });
   }
   if (!atual) throw new HttpError(404, 'Usuário não encontrado.');
