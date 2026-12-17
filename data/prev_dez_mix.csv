@@ -1,12 +1,12 @@
 dimensao,categoria,vidas,contratos,mrr
-Plano,Referência,76,41,2790.23
-Forma de pagamento,Pix,4,4,166.33
+Plano,Referência,82,45,3006.32
+Forma de pagamento,Pix,5,5,207.92
 Status de pagamento,Pago,63,39,2682.97
 Forma de pagamento,Cartão De Crédito,79,46,3343.5
-Plano,Special,101,46,3026
-Status de pagamento,Pagamento Não Realizado,24,13,971.47
-Forma de pagamento,Desconto Em Folha,160,64,6029.7
-Status de pagamento,Pendente,162,66,6114.6
+Plano,Special,110,51,3296
+Status de pagamento,Pagamento Não Realizado,25,14,1013.05
+Forma de pagamento,Desconto Em Folha,176,74,6584
+Status de pagamento,Pendente,178,76,6668.9
 Forma de pagamento,Não Informado,2,2,84.9
-Plano,Ortodôntico,72,31,3952.8
+Plano,Ortodôntico,74,33,4062.6
 Forma de pagamento,Margem,4,2,144.6

@@ -1,17 +1,17 @@
 uf,cidade,vidas,contratos,mrr
-DF,Brasília,106,40,4019.2
+DF,Brasília,116,46,4358.8
 GO,Aparecida de Goiânia,25,12,997.5
 SP,São Paulo,16,11,638.6
-GO,Goiânia,9,1,319.1
-PR,Curitiba,9,6,359.4
+PR,Curitiba,11,7,419.4
+GO,Goiânia,10,2,374
+BA,Salvador,9,6,409.1
 SP,São Bernardo do Campo,8,3,344.2
-BA,Salvador,7,5,339.3
 SP,Francisco Morato,7,1,209.3
 GO,Valparaíso de Goiás,6,1,209.4
 PR,Fazenda Rio Grande,5,2,199.5
+SP,Miracatu,4,4,163.07
 PR,Londrina,4,2,120
 PR,São José dos Pinhais,4,1,139.6
-SP,Miracatu,3,3,121.48
 MT,Cuiabá,3,2,139.7
 PR,Ponta Grossa,3,2,99.8
 PR,Campo Magro,3,1,164.7
@@ -35,6 +35,7 @@ MS,Ponta Porã,1,1,41.58
 SP,Carapicuíba,1,1,41.58
 MS,Campo Grande,1,1,54.9
 PR,Maringá,1,1,30
-MT,Tangará da Serra,1,1,41.58
 AL,Maceió,1,1,45
 MG,Belo Horizonte,1,1,54.9
+MT,Tangará da Serra,1,1,41.58
+GO,Novo Gama,1,1,30
